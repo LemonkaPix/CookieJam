@@ -35,6 +35,93 @@ namespace DutchGame
 
         private const float DefaultShakeIntensity = 2.0f;
 
+        /// <summary>
+        /// Full CSS/X11 named color palette + game-friendly aliases resolved to #RRGGBB
+        /// so any color name works in UnityEngine.UI.Text (not just Unity's default 22 names).
+        /// </summary>
+        private static readonly Dictionary<string, string> NamedColors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            // Reds & Pinks
+            { "red", "#FF3B3B" }, { "crimson", "#DC143C" }, { "darkred", "#8B0000" },
+            { "firebrick", "#B22222" }, { "indianred", "#CD5C5C" }, { "lightcoral", "#F08080" },
+            { "salmon", "#FA8072" }, { "darksalmon", "#E9967A" }, { "lightsalmon", "#FFA07A" },
+            { "scarlet", "#FF2400" }, { "blood", "#9E1B1B" }, { "ruby", "#E0115F" },
+            { "wine", "#722F37" }, { "maroon", "#800000" }, { "pink", "#FFC0CB" },
+            { "lightpink", "#FFB6C1" }, { "hotpink", "#FF69B4" }, { "deeppink", "#FF1493" },
+            { "rose", "#FF6688" }, { "palevioletred", "#DB7093" }, { "mediumvioletred", "#C71585" },
+
+            // Oranges, Golds & Yellows
+            { "orange", "#FFA500" }, { "darkorange", "#FF8C00" }, { "orangered", "#FF4500" },
+            { "coral", "#FF7F50" }, { "tomato", "#FF6347" }, { "amber", "#FFBF00" },
+            { "gold", "#FFD700" }, { "yellow", "#FFFF00" }, { "lightyellow", "#FFFFE0" },
+            { "lemonchiffon", "#FFFACD" }, { "lightgoldenrodyellow", "#FAFAD2" },
+            { "papayawhip", "#FFEFD5" }, { "moccasin", "#FFE4B5" }, { "peach", "#FFDAB9" },
+            { "peachpuff", "#FFDAB9" }, { "palegoldenrod", "#EEE8AA" }, { "khaki", "#F0E68C" },
+            { "darkkhaki", "#BDB76B" }, { "goldenrod", "#DAA520" }, { "darkgoldenrod", "#B8860B" },
+            { "bronze", "#CD7F32" }, { "copper", "#D97B43" }, { "cream", "#FFFDD0" },
+
+            // Greens
+            { "green", "#2ECC71" }, { "lime", "#7AE09B" }, { "limegreen", "#32CD32" },
+            { "emerald", "#50C878" }, { "mint", "#98FF98" }, { "jade", "#00A86B" },
+            { "forestgreen", "#228B22" }, { "darkgreen", "#006400" }, { "seagreen", "#2E8B57" },
+            { "mediumseagreen", "#3CB371" }, { "lightseagreen", "#20B2AA" },
+            { "springgreen", "#00FF7F" }, { "mediumspringgreen", "#00FA9A" },
+            { "palegreen", "#98FB98" }, { "lightgreen", "#90EE90" }, { "darkseagreen", "#8FBC8F" },
+            { "greenyellow", "#ADFF2F" }, { "chartreuse", "#7FFF00" }, { "lawngreen", "#7CFC00" },
+            { "olive", "#808000" }, { "olivedrab", "#6B8E23" }, { "darkolivegreen", "#556B2F" },
+            { "yellowgreen", "#9ACD32" },
+
+            // Cyans & Blues
+            { "cyan", "#00FFFF" }, { "aqua", "#00FFFF" }, { "lightcyan", "#E0FFFF" },
+            { "aquamarine", "#7FFFD4" }, { "turquoise", "#40E0D0" }, { "mediumturquoise", "#48D1CC" },
+            { "darkturquoise", "#00CED1" }, { "paleturquoise", "#AFEEEE" }, { "teal", "#008080" },
+            { "darkcyan", "#008B8B" }, { "cadetblue", "#5F9EA0" },
+            { "blue", "#4DA6FF" }, { "lightblue", "#8CCBFF" }, { "skyblue", "#87CEEB" },
+            { "lightskyblue", "#87CEFA" }, { "deepskyblue", "#00BFFF" }, { "dodgerblue", "#1E90FF" },
+            { "cornflowerblue", "#6495ED" }, { "steelblue", "#4682B4" }, { "lightsteelblue", "#B0C4DE" },
+            { "powderblue", "#B0E0E6" }, { "royalblue", "#4169E1" }, { "sapphire", "#2E5CE6" },
+            { "mediumblue", "#0000CD" }, { "darkblue", "#00008B" }, { "navy", "#000080" },
+            { "midnightblue", "#191970" }, { "aliceblue", "#F0F8FF" }, { "azure", "#F0FFFF" },
+
+            // Purples & Violets
+            { "purple", "#B46CE6" }, { "violet", "#EE82EE" }, { "magenta", "#C892E6" },
+            { "fuchsia", "#FF00FF" }, { "orchid", "#DA70D6" }, { "mediumorchid", "#BA55D3" },
+            { "darkorchid", "#9932CC" }, { "darkviolet", "#9400D3" }, { "blueviolet", "#8A2BE2" },
+            { "indigo", "#4B0082" }, { "slateblue", "#6A5ACD" }, { "mediumslateblue", "#7B68EE" },
+            { "darkslateblue", "#483D8B" }, { "mediumpurple", "#9370DB" }, { "plum", "#DDA0DD" },
+            { "thistle", "#D8BFD8" }, { "lavender", "#E6E6FA" }, { "rebeccapurple", "#663399" },
+            { "darkmagenta", "#8B008B" },
+
+            // Browns & Neutrals
+            { "brown", "#A52A2A" }, { "saddlebrown", "#8B4513" }, { "sienna", "#A0522D" },
+            { "chocolate", "#D2691E" }, { "peru", "#CD853F" }, { "sandybrown", "#F4A460" },
+            { "burlywood", "#DEB887" }, { "tan", "#D2B48C" }, { "rosybrown", "#BC8F8F" },
+            { "wheat", "#F5DEB3" }, { "navajowhite", "#FFDEAD" }, { "bisque", "#FFE4C4" },
+            { "blanchedalmond", "#FFEBCD" }, { "cornsilk", "#FFF8DC" }, { "beige", "#F5F5DC" },
+            { "parchment", "#E8DCC2" }, { "ivory", "#FFFFF0" }, { "linen", "#FAF0E6" },
+            { "antiquewhite", "#FAEBD7" }, { "oldlace", "#FDF5E6" }, { "seashell", "#FFF5EE" },
+            { "snow", "#FFFAFA" }, { "white", "#FFFFFF" }, { "whitesmoke", "#F5F5F5" },
+            { "gainsboro", "#DCDCDC" }, { "lightgrey", "#D3D3D3" }, { "lightgray", "#D3D3D3" },
+            { "silver", "#C0C0C0" }, { "darkgray", "#A9A9A9" }, { "darkgrey", "#A9A9A9" },
+            { "gray", "#808080" }, { "grey", "#808080" }, { "ash", "#9E9E9E" },
+            { "dimgray", "#696969" }, { "dimgrey", "#696969" }, { "lightslategray", "#778899" },
+            { "lightslategrey", "#778899" }, { "slategray", "#708090" }, { "slategrey", "#708090" },
+            { "darkslategray", "#2F4F4F" }, { "darkslategrey", "#2F4F4F" },
+            { "charcoal", "#36454F" }, { "black", "#000000" }
+        };
+
+        public static string ResolveColor(string colorValue)
+        {
+            if (string.IsNullOrWhiteSpace(colorValue))
+                return null;
+
+            string trimmed = colorValue.Trim().Trim('"', '\'');
+            if (NamedColors.TryGetValue(trimmed, out string hex))
+                return hex;
+
+            return trimmed;
+        }
+
         public static ParsedDialogue Parse(string raw)
         {
             ParsedDialogue parsed = new ParsedDialogue();
@@ -81,6 +168,37 @@ namespace DutchGame
         }
 
         /// <summary>
+        /// Newlines separate consecutive subtitle pages within one dialogue.
+        /// Parse styling first so tags spanning a page break remain active on both pages.
+        /// </summary>
+        public static List<ParsedDialogue> ParsePages(string raw)
+        {
+            string normalized = (raw ?? string.Empty)
+                .Replace("\r\n", "\n").Replace('\r', '\n').Replace("\\n", "\n");
+            ParsedDialogue parsed = Parse(normalized);
+            List<ParsedDialogue> pages = new List<ParsedDialogue>();
+            ParsedDialogue page = new ParsedDialogue();
+
+            for (int i = 0; i <= parsed.Length; i++)
+            {
+                if (i == parsed.Length || parsed.Chars[i].Char == '\n')
+                {
+                    if (page.Chars.Exists(c => !char.IsWhiteSpace(c.Char)))
+                        pages.Add(page);
+                    page = new ParsedDialogue();
+                    continue;
+                }
+
+                StyledChar character = parsed.Chars[i];
+                page.Chars.Add(character);
+                if (character.ShakeIntensity > 0f)
+                    page.HasAnyShake = true;
+            }
+
+            return pages;
+        }
+
+        /// <summary>
         /// Builds a valid Unity rich-text string for the first <paramref name="visibleCount"/> characters
         /// and fills <paramref name="shakePerIndex"/> with a 1-to-1 per-character shake intensity array.
         /// </summary>
@@ -104,18 +222,20 @@ namespace DutchGame
 
                 if (styleChanged)
                 {
-                    CloseTags(sb, shakePerIndex, curBold, curItalic, curColor);
-                    OpenTags(sb, shakePerIndex, sc.Bold, sc.Italic, sc.Color);
+                    CloseTags(sb, curBold, curItalic, curColor);
+                    OpenTags(sb, sc.Bold, sc.Italic, sc.Color);
                     curBold = sc.Bold;
                     curItalic = sc.Italic;
                     curColor = sc.Color;
                 }
 
                 sb.Append(sc.Char);
-                shakePerIndex.Add(sc.ShakeIntensity);
+                // UnityEngine.UI.Text only generates vertex quads for non-whitespace glyphs (and never for rich-text tags)
+                if (!char.IsWhiteSpace(sc.Char))
+                    shakePerIndex.Add(sc.ShakeIntensity);
             }
 
-            CloseTags(sb, shakePerIndex, curBold, curItalic, curColor);
+            CloseTags(sb, curBold, curItalic, curColor);
             return sb.ToString();
         }
 
@@ -169,7 +289,7 @@ namespace DutchGame
             }
             if (lower.StartsWith("color=", StringComparison.Ordinal))
             {
-                string colorVal = tag.Substring(6).Trim();
+                string colorVal = ResolveColor(tag.Substring(6));
                 if (!string.IsNullOrEmpty(colorVal))
                 {
                     colorStack.Push(colorVal);
@@ -186,25 +306,18 @@ namespace DutchGame
             return false;
         }
 
-        private static void OpenTags(StringBuilder sb, List<float> shakePerIndex, bool bold, bool italic, string color)
+        private static void OpenTags(StringBuilder sb, bool bold, bool italic, string color)
         {
-            if (bold) AppendTag(sb, shakePerIndex, "<b>");
-            if (italic) AppendTag(sb, shakePerIndex, "<i>");
-            if (!string.IsNullOrEmpty(color)) AppendTag(sb, shakePerIndex, $"<color={color}>");
+            if (bold) sb.Append("<b>");
+            if (italic) sb.Append("<i>");
+            if (!string.IsNullOrEmpty(color)) sb.Append($"<color={color}>");
         }
 
-        private static void CloseTags(StringBuilder sb, List<float> shakePerIndex, bool bold, bool italic, string color)
+        private static void CloseTags(StringBuilder sb, bool bold, bool italic, string color)
         {
-            if (!string.IsNullOrEmpty(color)) AppendTag(sb, shakePerIndex, "</color>");
-            if (italic) AppendTag(sb, shakePerIndex, "</i>");
-            if (bold) AppendTag(sb, shakePerIndex, "</b>");
-        }
-
-        private static void AppendTag(StringBuilder sb, List<float> shakePerIndex, string tag)
-        {
-            sb.Append(tag);
-            for (int i = 0; i < tag.Length; i++)
-                shakePerIndex.Add(0f);
+            if (!string.IsNullOrEmpty(color)) sb.Append("</color>");
+            if (italic) sb.Append("</i>");
+            if (bold) sb.Append("</b>");
         }
     }
 

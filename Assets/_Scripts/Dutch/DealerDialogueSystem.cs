@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace DutchGame
@@ -45,26 +46,41 @@ namespace DutchGame
         private CanvasGroup _panelGroup;
         private RectTransform _panelRect;
         private Text _bodyText;
+        private Text _advanceHint;
         private DialogueTextShakeEffect _shakeEffect;
         private readonly List<float> _shakeMaskBuffer = new List<float>();
 
         // Playback state & non-interrupting queue
         private struct QueuedDialogueLine
         {
+            public DealerDialogueTrigger? Trigger;
             public string Text;
             public DialogueTone Tone;
             public int Priority;
             public float ExtraHoldSeconds;
             public bool PersistUntilNext;
+            public bool BlockSkipping;
         }
+
+        public event Action<DealerDialogueTrigger?, DialogueTone, int> OnLineStarted;
+        public event Action OnAllLinesFinished;
+        public event Action OnVoiceTick;
 
         private const int MaxQueueSize = 2;
         private const float MinHoldWhenQueued = 1.15f;
+        private const float AdvanceHintDuration = 5f;
 
         private readonly List<QueuedDialogueLine> _queue = new List<QueuedDialogueLine>();
         private Coroutine _playRoutine;
         private bool _isShowing;
         private bool _isTyping;
+        private bool _hasRemainingPages;
+        private bool _blockSkipping;
+        private bool _acceptsAdvance;
+        private bool _revealPageRequested;
+        private bool _advancePageRequested;
+        private bool _advanceHintShown;
+        private float _advanceHintHideAt;
         private int _currentPriority;
         private float _lastAmbientShownTime = -999f;
 
@@ -76,6 +92,8 @@ namespace DutchGame
 
         public bool IsShowing => _isShowing;
         public bool IsTyping => _isTyping;
+        public bool HasQueuedLines => _queue.Count > 0;
+        public bool IsTypingOrQueued => _isTyping || _hasRemainingPages || _queue.Count > 0;
 
         private void Awake()
         {
@@ -169,7 +187,8 @@ namespace DutchGame
             if (!_entries.TryGetValue(trigger, out DealerDialogueEntry entry))
                 return false;
 
-            if (entry.lines == null || entry.lines.Length == 0)
+            string[] lines = entry.GetLines(context.HasValue ? context.Value.DealerIntoxicationStage : 0);
+            if (lines == null || lines.Length == 0)
                 return false;
 
             float now = Time.unscaledTime;
@@ -197,7 +216,7 @@ namespace DutchGame
                     return false;
             }
 
-            string rawLine = PickRandomLine(trigger, entry.lines);
+            string rawLine = PickRandomLine(trigger, lines);
             if (string.IsNullOrWhiteSpace(rawLine))
                 return false;
 
@@ -207,17 +226,39 @@ namespace DutchGame
             if (entry.priority <= 2)
                 _lastAmbientShownTime = now;
 
-            EnqueueOrPlayLine(finalLine, entry.GetTone(), entry.priority, extraHoldSeconds, persistUntilNext);
+            EnqueueOrPlayLine(trigger, finalLine, entry.GetTone(), entry.priority, extraHoldSeconds, persistUntilNext, entry.blockSkipping);
             return true;
         }
 
         /// <summary>
         /// Directly displays (or queues) a custom line from code without cutting off the current line.
         /// </summary>
-        public void SpeakCustom(string text, DialogueTone tone = DialogueTone.Normal, int priority = 4, float extraHoldSeconds = 0f, bool persistUntilNext = false)
+        public void SpeakCustom(string text, DialogueTone tone = DialogueTone.Normal, int priority = 4, float extraHoldSeconds = 0f, bool persistUntilNext = false, bool blockSkipping = false)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
-            EnqueueOrPlayLine(text, tone, priority, extraHoldSeconds, persistUntilNext);
+            EnqueueOrPlayLine(null, text, tone, priority, extraHoldSeconds, persistUntilNext, blockSkipping);
+        }
+
+        public void AdvanceDialogue()
+        {
+            if (!_isShowing || _blockSkipping || !_acceptsAdvance) return;
+            _advanceHint?.gameObject.SetActive(false);
+            if (_isTyping)
+                _revealPageRequested = true;
+            else
+                _advancePageRequested = true;
+        }
+
+        private void SetAdvanceAvailable(bool available)
+        {
+            _acceptsAdvance = available;
+            // Once per game session, including across pages, rounds and rematches.
+            if (available && !_blockSkipping && !_advanceHintShown && _advanceHint != null)
+            {
+                _advanceHintShown = true;
+                _advanceHintHideAt = Time.unscaledTime + AdvanceHintDuration;
+                _advanceHint.gameObject.SetActive(true);
+            }
         }
 
         public void HideImmediately()
@@ -228,8 +269,13 @@ namespace DutchGame
                 StopCoroutine(_playRoutine);
                 _playRoutine = null;
             }
+            bool wasShowing = _isShowing;
             _isShowing = false;
             _isTyping = false;
+            _hasRemainingPages = false;
+            _revealPageRequested = false;
+            _advancePageRequested = false;
+            SetAdvanceAvailable(false);
             _currentPriority = 0;
             _shakeEffect?.ClearShake();
             if (_panelGroup != null)
@@ -237,6 +283,8 @@ namespace DutchGame
                 _panelGroup.alpha = 0f;
                 _panelGroup.gameObject.SetActive(false);
             }
+            if (wasShowing)
+                OnAllLinesFinished?.Invoke();
         }
 
         private string PickRandomLine(DealerDialogueTrigger trigger, string[] lines)
@@ -273,15 +321,17 @@ namespace DutchGame
             return lines[chosenIdx];
         }
 
-        private void EnqueueOrPlayLine(string text, DialogueTone tone, int priority, float extraHoldSeconds = 0f, bool persistUntilNext = false)
+        private void EnqueueOrPlayLine(DealerDialogueTrigger? trigger, string text, DialogueTone tone, int priority, float extraHoldSeconds = 0f, bool persistUntilNext = false, bool blockSkipping = false)
         {
             QueuedDialogueLine item = new QueuedDialogueLine
             {
+                Trigger = trigger,
                 Text = text,
                 Tone = tone,
                 Priority = priority,
                 ExtraHoldSeconds = extraHoldSeconds,
-                PersistUntilNext = persistUntilNext
+                PersistUntilNext = persistUntilNext,
+                BlockSkipping = blockSkipping
             };
 
             if (_isShowing)
@@ -298,7 +348,12 @@ namespace DutchGame
 
         private void StartLinePlayback(QueuedDialogueLine item)
         {
+            _blockSkipping = item.BlockSkipping;
+            _revealPageRequested = false;
+            _advancePageRequested = false;
+            SetAdvanceAvailable(false);
             _currentPriority = item.Priority;
+            OnLineStarted?.Invoke(item.Trigger, item.Tone, item.Priority);
             _playRoutine = StartCoroutine(TypewriterRoutine(item.Text, item.Tone, item.ExtraHoldSeconds, item.PersistUntilNext));
         }
 
@@ -307,8 +362,7 @@ namespace DutchGame
             _isShowing = true;
             _isTyping = true;
 
-            DialogueRichTextParser.ParsedDialogue parsed = DialogueRichTextParser.Parse(fullText);
-            float baseToneShake = (tone == DialogueTone.Cheat && !parsed.HasAnyShake) ? 0.85f : 0f;
+            List<DialogueRichTextParser.ParsedDialogue> pages = DialogueRichTextParser.ParsePages(fullText);
 
             ApplyToneVisuals(tone);
             _shakeEffect?.ClearShake();
@@ -337,50 +391,85 @@ namespace DutchGame
                 : _normalCharsPerSecond;
             float baseCharDelay = 1f / Mathf.Max(10f, cps);
 
-            int voicedChars = 0;
-            for (int i = 0; i < parsed.Length; i++)
+            // Pages belong to one queue item and keep its trigger, tone and priority.
+            for (int pageIndex = 0; pageIndex < pages.Count; pageIndex++)
             {
-                char ch = parsed.Chars[i].Char;
-                string rendered = DialogueRichTextParser.BuildVisibleRichText(parsed, i + 1, _shakeMaskBuffer);
-
+                DialogueRichTextParser.ParsedDialogue parsed = pages[pageIndex];
+                _hasRemainingPages = pageIndex < pages.Count - 1;
+                _isTyping = true;
+                _revealPageRequested = false;
+                _advancePageRequested = false;
+                SetAdvanceAvailable(true);
+                _shakeEffect?.ClearShake();
                 if (_bodyText != null)
-                    _bodyText.text = rendered;
-                _shakeEffect?.SetShakeMask(_shakeMaskBuffer, baseToneShake);
+                    _bodyText.text = string.Empty;
+                float baseToneShake = (tone == DialogueTone.Cheat && !parsed.HasAnyShake) ? 0.85f : 0f;
 
-                if (!char.IsWhiteSpace(ch) && !char.IsPunctuation(ch))
+                int voicedChars = 0;
+                for (int i = 0; i < parsed.Length; i++)
                 {
-                    voicedChars++;
-                    if (voicedChars == 1 || voicedChars % Mathf.Max(1, _voiceTickCharStep) == 0)
+                    if (_revealPageRequested) break;
+                    char ch = parsed.Chars[i].Char;
+                    string rendered = DialogueRichTextParser.BuildVisibleRichText(parsed, i + 1, _shakeMaskBuffer);
+
+                    if (_bodyText != null)
+                        _bodyText.text = rendered;
+                    _shakeEffect?.SetShakeMask(_shakeMaskBuffer, baseToneShake);
+
+                    if (!char.IsWhiteSpace(ch) && !char.IsPunctuation(ch))
                     {
-                        _audio?.PlayDealerVoiceTick(tone);
+                        voicedChars++;
+                        if (voicedChars == 1 || voicedChars % Mathf.Max(1, _voiceTickCharStep) == 0)
+                        {
+                            _audio?.PlayDealerVoiceTick(tone);
+                            OnVoiceTick?.Invoke();
+                        }
                     }
+
+                    float delay = baseCharDelay;
+                    if (ch == '.' || ch == '!' || ch == '?' || ch == '…')
+                        delay += 0.18f;
+                    else if (ch == ',' || ch == ';' || ch == ':' || ch == '—' || ch == '-')
+                        delay += 0.08f;
+
+                    float delayUntil = Time.unscaledTime + delay;
+                    while (Time.unscaledTime < delayUntil && !_revealPageRequested)
+                        yield return null;
                 }
 
-                float delay = baseCharDelay;
-                if (ch == '.' || ch == '!' || ch == '?' || ch == '…')
-                    delay += 0.18f;
-                else if (ch == ',' || ch == ';' || ch == ':' || ch == '—' || ch == '-')
-                    delay += 0.08f;
+                if (_revealPageRequested)
+                {
+                    string rendered = DialogueRichTextParser.BuildVisibleRichText(parsed, parsed.Length, _shakeMaskBuffer);
+                    if (_bodyText != null)
+                        _bodyText.text = rendered;
+                    _shakeEffect?.SetShakeMask(_shakeMaskBuffer, baseToneShake);
+                }
+                _revealPageRequested = false;
+                _isTyping = false;
+                SetAdvanceAvailable(true);
 
-                yield return new WaitForSecondsRealtime(delay);
+                // Every page gets reading time unless the player advances it. Only the
+                // final page can persist (tutorial) or yield early to a queued dialogue.
+                float holdTime = Mathf.Clamp(1.85f + parsed.Length * 0.045f, 2.5f, 5.5f);
+                if (!_hasRemainingPages)
+                    holdTime += Mathf.Max(0f, extraHoldSeconds);
+                if (tone == DialogueTone.Cheat)
+                    holdTime += 0.7f;
+
+                float holdElapsed = 0f;
+                while (!_advancePageRequested && ((!_hasRemainingPages && persistUntilNext) || holdElapsed < holdTime))
+                {
+                    holdElapsed += Time.unscaledDeltaTime;
+                    if (!_hasRemainingPages && _queue.Count > 0 && holdElapsed >= MinHoldWhenQueued)
+                        break;
+                    yield return null;
+                }
+                SetAdvanceAvailable(false);
+                _advancePageRequested = false;
             }
 
             _isTyping = false;
-
-            // Reading hold time proportional to visible sentence length (excluding tags).
-            // When persistUntilNext is true (e.g. Tutorial), stay visible indefinitely until the next line is queued!
-            float holdTime = Mathf.Clamp(1.85f + parsed.Length * 0.045f, 2.5f, 5.5f) + Mathf.Max(0f, extraHoldSeconds);
-            if (tone == DialogueTone.Cheat)
-                holdTime += 0.7f;
-
-            float holdElapsed = 0f;
-            while (persistUntilNext || holdElapsed < holdTime)
-            {
-                holdElapsed += Time.unscaledDeltaTime;
-                if (_queue.Count > 0 && holdElapsed >= MinHoldWhenQueued)
-                    break;
-                yield return null;
-            }
+            _hasRemainingPages = false;
 
             // Smooth fade-out
             fadeT = 0f;
@@ -413,10 +502,15 @@ namespace DutchGame
             _isShowing = false;
             _currentPriority = 0;
             _playRoutine = null;
+            OnAllLinesFinished?.Invoke();
         }
 
         private void Update()
         {
+            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+                AdvanceDialogue();
+            if (_advanceHint != null && _advanceHint.gameObject.activeSelf && Time.unscaledTime >= _advanceHintHideAt)
+                _advanceHint.gameObject.SetActive(false);
             if (_isShowing && _bodyText != null && _shakeEffect != null && _shakeEffect.HasActiveShake)
             {
                 _bodyText.SetVerticesDirty();
@@ -499,6 +593,22 @@ namespace DutchGame
             Shadow bodyShadowSoft = bodyGo.AddComponent<Shadow>();
             bodyShadowSoft.effectColor = new Color(0f, 0f, 0f, 0.72f);
             bodyShadowSoft.effectDistance = new Vector2(-1.2f, 1.2f);
+
+            GameObject hintGo = new GameObject("DialogueAdvanceHint", typeof(RectTransform), typeof(Text));
+            hintGo.transform.SetParent(canvasGo.transform, false);
+            RectTransform hintRect = hintGo.GetComponent<RectTransform>();
+            hintRect.anchorMin = hintRect.anchorMax = new Vector2(0.5f, 1f);
+            hintRect.pivot = new Vector2(0.5f, 1f);
+            hintRect.anchoredPosition = new Vector2(0f, _topOffsetY - _panelRect.sizeDelta.y - 8f);
+            hintRect.sizeDelta = new Vector2(400f, 32f);
+            _advanceHint = hintGo.GetComponent<Text>();
+            _advanceHint.font = font;
+            _advanceHint.fontSize = 17;
+            _advanceHint.color = TextNormal;
+            _advanceHint.alignment = TextAnchor.MiddleCenter;
+            _advanceHint.raycastTarget = false;
+            _advanceHint.text = "F, aby pominąć";
+            hintGo.SetActive(false);
 
             panelGo.SetActive(false);
         }

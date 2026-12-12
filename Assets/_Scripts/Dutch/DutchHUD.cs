@@ -256,18 +256,10 @@ namespace DutchGame
 
             RectTransform root = canvasGo.GetComponent<RectTransform>();
 
-            // 1. TOP-LEFT SCOREBOARD
-            GameObject scorePanel = CreatePanel(root, "Scoreboard", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(510f, 134f), PanelBg);
-            AddOutline(scorePanel, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.45f));
-
-            _roundTitleText = CreateText(scorePanel.transform, "RoundTitle", "DUTCH  •  RUNDA 1", 19, FontStyle.Bold, GoldAccent, TextAnchor.MiddleLeft, new Vector2(16f, -10f), new Vector2(478f, 30f));
-            _playerScoreText = CreateText(scorePanel.transform, "PlayerScore", "GRACZ  ♥♥♥  |  0 pkt  |  Kart: 4", 17, FontStyle.Bold, TextLight, TextAnchor.MiddleLeft, new Vector2(16f, -48f), new Vector2(478f, 30f));
-            _dealerScoreText = CreateText(scorePanel.transform, "DealerScore", "DEALER ♥♥♥  |  0 pkt  |  Kart: 4", 17, FontStyle.Normal, TextMuted, TextAnchor.MiddleLeft, new Vector2(16f, -84f), new Vector2(478f, 30f));
-
-            // Dutch status pill under scoreboard
-            GameObject dutchPill = CreatePanel(root, "DutchStatusPill", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -168f), new Vector2(510f, 44f), new Color(0.68f, 0.14f, 0.18f, 0.94f));
+            // 1. TOP-LEFT SCOREBOARD removed per user request; keep Dutch status pill cleanly at top-left
+            GameObject dutchPill = CreatePanel(root, "DutchStatusPill", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(360f, 44f), new Color(0.68f, 0.14f, 0.18f, 0.94f));
             _dutchStatusBg = dutchPill.GetComponent<Image>();
-            _dutchStatusText = CreateText(dutchPill.transform, "DutchStatusText", "OGŁOSZONO DUTCH!", 19, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, new Vector2(490f, 40f), stretch: true);
+            _dutchStatusText = CreateText(dutchPill.transform, "DutchStatusText", "OGŁOSZONO DUTCH!", 19, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, new Vector2(340f, 40f), stretch: true);
             dutchPill.SetActive(false);
 
             // Top-center info panels (PhaseBanner & Toast) intentionally omitted:

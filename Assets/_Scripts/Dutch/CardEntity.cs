@@ -131,6 +131,8 @@ namespace DutchGame
             transform.rotation = rot;
         }
 
+        private const float AnimationDurationScale = 1.45f;
+
         public void MoveTo(Vector3 pos, Quaternion rot, float duration = 0.28f, float arcHeight = 0.06f)
         {
             _basePos = pos;
@@ -147,7 +149,7 @@ namespace DutchGame
             _usingArc = true;
             _arcStartPos = transform.position;
             _arcStartRot = transform.rotation;
-            _arcDuration = duration;
+            _arcDuration = duration * AnimationDurationScale;
             _arcElapsed = 0f;
             _arcHeight = arcHeight;
         }
