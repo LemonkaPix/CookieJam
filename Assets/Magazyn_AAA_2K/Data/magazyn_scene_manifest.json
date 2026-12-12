@@ -1,0 +1,2017 @@
+{
+  "lights": [
+    {
+      "name": "Area",
+      "marker": "__U_LIGHT__Area",
+      "type": "AREA",
+      "pos_unity": [
+        -37.77709197998047,
+        4.171230316162109,
+        1.3270111083984375
+      ],
+      "fwd_unity": [
+        0.9750543832778931,
+        -0.22196625173091888,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        0.6,
+        0.81,
+        1.0
+      ],
+      "energy": 260.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 3.4,
+      "size_y": 1.0,
+      "use_shadow": true
+    },
+    {
+      "name": "Area.001",
+      "marker": "__U_LIGHT__Area.001",
+      "type": "AREA",
+      "pos_unity": [
+        -37.77709197998047,
+        4.171230316162109,
+        -6.22854471206665
+      ],
+      "fwd_unity": [
+        0.9750543832778931,
+        -0.22196625173091888,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        0.58,
+        0.79,
+        1.0
+      ],
+      "energy": 210.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 3.4,
+      "size_y": 1.0,
+      "use_shadow": true
+    },
+    {
+      "name": "Area.002",
+      "marker": "__U_LIGHT__Area.002",
+      "type": "AREA",
+      "pos_unity": [
+        -25.41836166381836,
+        4.171230316162109,
+        -2.3158462047576904
+      ],
+      "fwd_unity": [
+        -0.9750543832778931,
+        -0.22196625173091888,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        0.54,
+        0.74,
+        0.94
+      ],
+      "energy": 55.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 3.2,
+      "size_y": 1.0,
+      "use_shadow": true
+    },
+    {
+      "name": "Area.003",
+      "marker": "__U_LIGHT__Area.003",
+      "type": "AREA",
+      "pos_unity": [
+        -31.597726821899414,
+        8.043452262878418,
+        -0.9666398167610168
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        0.58,
+        0.76,
+        0.95
+      ],
+      "energy": 65.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 4.0,
+      "size_y": 1.0,
+      "use_shadow": true
+    },
+    {
+      "name": "EXT_StreetLamp_Spot",
+      "marker": "__U_LIGHT__EXT_StreetLamp_Spot",
+      "type": "SPOT",
+      "pos_unity": [
+        17.350000381469727,
+        8.449999809265137,
+        -31.149999618530273
+      ],
+      "fwd_unity": [
+        0.26961401104927063,
+        -0.9402558207511902,
+        0.20791170001029968
+      ],
+      "up_unity": [
+        0.05730823054909706,
+        -0.19985754787921906,
+        -0.9781476259231567
+      ],
+      "color": [
+        1.0,
+        0.7,
+        0.34
+      ],
+      "energy": 3200.0,
+      "spot_deg": 115.0,
+      "spot_blend": 0.6,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "EXT_WallSconce_FarR_Spot",
+      "marker": "__U_LIGHT__EXT_WallSconce_FarR_Spot",
+      "type": "SPOT",
+      "pos_unity": [
+        0.6800000071525574,
+        5.269999980926514,
+        -18.549999237060547
+      ],
+      "fwd_unity": [
+        0.24192190170288086,
+        -0.9702957272529602,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.72,
+        0.36
+      ],
+      "energy": 620.0,
+      "spot_deg": 118.0,
+      "spot_blend": 0.55,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "EXT_WallSconce_L_Spot",
+      "marker": "__U_LIGHT__EXT_WallSconce_L_Spot",
+      "type": "SPOT",
+      "pos_unity": [
+        0.6800000071525574,
+        5.269999980926514,
+        -29.100000381469727
+      ],
+      "fwd_unity": [
+        0.24192190170288086,
+        -0.9702957272529602,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.72,
+        0.36
+      ],
+      "energy": 620.0,
+      "spot_deg": 118.0,
+      "spot_blend": 0.55,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "EXT_WallSconce_R_Spot",
+      "marker": "__U_LIGHT__EXT_WallSconce_R_Spot",
+      "type": "SPOT",
+      "pos_unity": [
+        0.6800000071525574,
+        5.269999980926514,
+        -23.799999237060547
+      ],
+      "fwd_unity": [
+        0.24192190170288086,
+        -0.9702957272529602,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.72,
+        0.36
+      ],
+      "energy": 620.0,
+      "spot_deg": 118.0,
+      "spot_blend": 0.55,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Hero_Lampa_Halo",
+      "marker": "__U_LIGHT__Hero_Lampa_Halo",
+      "type": "POINT",
+      "pos_unity": [
+        -31.125505447387695,
+        4.14910364151001,
+        1.7992331981658936
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "energy": 195.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Hero_Lampa_Spot",
+      "marker": "__U_LIGHT__Hero_Lampa_Spot",
+      "type": "SPOT",
+      "pos_unity": [
+        -31.125505447387695,
+        4.215484142303467,
+        1.7992331981658936
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.71,
+        0.36
+      ],
+      "energy": 1350.0,
+      "spot_deg": 138.0,
+      "spot_blend": 0.7,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Hero_Lampa_Tyl_Fill",
+      "marker": "__U_LIGHT__Hero_Lampa_Tyl_Fill",
+      "type": "POINT",
+      "pos_unity": [
+        -31.192964553833008,
+        4.613770008087158,
+        -5.958703517913818
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        0.85,
+        0.76,
+        0.64
+      ],
+      "energy": 75.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Slonce_Pochmurne_AAA",
+      "marker": "__U_LIGHT__Slonce_Pochmurne_AAA",
+      "type": "SUN",
+      "pos_unity": [
+        -0.0,
+        60.0,
+        -0.0
+      ],
+      "fwd_unity": [
+        -0.5252519845962524,
+        -0.5533528923988342,
+        0.6464602947235107
+      ],
+      "up_unity": [
+        -0.7051665186882019,
+        0.7082594037055969,
+        0.03330022841691971
+      ],
+      "color": [
+        0.76,
+        0.85,
+        1.0
+      ],
+      "energy": 2.65,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Dziedziniec_Kinkiet_0",
+      "marker": "__U_LIGHT__Swiatlo_Dziedziniec_Kinkiet_0",
+      "type": "SPOT",
+      "pos_unity": [
+        -23.553712844848633,
+        5.300000190734863,
+        -7.641242980957031
+      ],
+      "fwd_unity": [
+        -0.30901700258255005,
+        -0.9510565400123596,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "energy": 680.0,
+      "spot_deg": 105.0,
+      "spot_blend": 0.65,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Dziedziniec_Kinkiet_1",
+      "marker": "__U_LIGHT__Swiatlo_Dziedziniec_Kinkiet_1",
+      "type": "SPOT",
+      "pos_unity": [
+        -23.598217010498047,
+        5.300000190734863,
+        3.8587570190429688
+      ],
+      "fwd_unity": [
+        -0.30901700258255005,
+        -0.9510565400123596,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "energy": 680.0,
+      "spot_deg": 105.0,
+      "spot_blend": 0.65,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Dziedziniec_Kinkiet_2",
+      "marker": "__U_LIGHT__Swiatlo_Dziedziniec_Kinkiet_2",
+      "type": "SPOT",
+      "pos_unity": [
+        -23.64078712463379,
+        5.300000190734863,
+        14.858757019042969
+      ],
+      "fwd_unity": [
+        -0.30901700258255005,
+        -0.9510565400123596,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "energy": 680.0,
+      "spot_deg": 105.0,
+      "spot_blend": 0.65,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_0",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_0",
+      "type": "AREA",
+      "pos_unity": [
+        -2.4219789505004883,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_1",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_1",
+      "type": "AREA",
+      "pos_unity": [
+        -6.028216361999512,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_2",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_2",
+      "type": "AREA",
+      "pos_unity": [
+        -9.634453773498535,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_3",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_3",
+      "type": "AREA",
+      "pos_unity": [
+        -13.240691184997559,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_4",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_4",
+      "type": "AREA",
+      "pos_unity": [
+        -16.8469295501709,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_5",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_5",
+      "type": "AREA",
+      "pos_unity": [
+        -20.453166961669922,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_6",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_6",
+      "type": "AREA",
+      "pos_unity": [
+        -24.059404373168945,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_01_Wejsciowy_7",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_01_Wejsciowy_7",
+      "type": "AREA",
+      "pos_unity": [
+        -27.66564178466797,
+        4.969301700592041,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.2,
+      "size_y": 0.9,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_02_DoPokoju_0",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_02_DoPokoju_0",
+      "type": "AREA",
+      "pos_unity": [
+        -31.597728729248047,
+        4.969301700592041,
+        -22.487627029418945
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.9,
+      "size_y": 1.2,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_02_DoPokoju_1",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_02_DoPokoju_1",
+      "type": "AREA",
+      "pos_unity": [
+        -31.597728729248047,
+        4.969301700592041,
+        -18.938329696655273
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.9,
+      "size_y": 1.2,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Korytarz_02_DoPokoju_2",
+      "marker": "__U_LIGHT__Swiatlo_Korytarz_02_DoPokoju_2",
+      "type": "AREA",
+      "pos_unity": [
+        -31.597728729248047,
+        4.969301700592041,
+        -15.389032363891602
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 105.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 0.9,
+      "size_y": 1.2,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Naroznik",
+      "marker": "__U_LIGHT__Swiatlo_Naroznik",
+      "type": "AREA",
+      "pos_unity": [
+        -31.597728729248047,
+        4.949301719665527,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.76
+      ],
+      "energy": 115.0,
+      "spot_deg": null,
+      "spot_blend": null,
+      "size": 1.4,
+      "size_y": 1.0,
+      "use_shadow": true
+    },
+    {
+      "name": "Swiatlo_Wejscie_AAA",
+      "marker": "__U_LIGHT__Swiatlo_Wejscie_AAA",
+      "type": "SPOT",
+      "pos_unity": [
+        0.44999998807907104,
+        3.4200000762939453,
+        -26.399999618530273
+      ],
+      "fwd_unity": [
+        -0.27563735842704773,
+        -0.9612616896629333,
+        -0.0
+      ],
+      "up_unity": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.74,
+        0.38
+      ],
+      "energy": 1250.0,
+      "spot_deg": 118.0,
+      "spot_blend": 0.65,
+      "size": 0.5,
+      "size_y": 0.5,
+      "use_shadow": true
+    }
+  ],
+  "cameras": [
+    {
+      "name": "KAMERA_Wejscie_AAA",
+      "marker": "__U_CAM__KAMERA_Wejscie_AAA",
+      "pos_unity": [
+        16.131139755249023,
+        2.200000047683716,
+        -23.591243743896484
+      ],
+      "fwd_unity": [
+        -0.9858347773551941,
+        0.011949656531214714,
+        -0.16729310154914856
+      ],
+      "up_unity": [
+        0.011781231500208378,
+        0.9999285936355591,
+        0.0019992152228951454
+      ],
+      "lens": 35.0,
+      "vfov": 32.27,
+      "active": false
+    },
+    {
+      "name": "KAMERA_Wnetrze_Korytarz01_AAA",
+      "marker": "__U_CAM__KAMERA_Wnetrze_Korytarz01_AAA",
+      "pos_unity": [
+        -2.8688602447509766,
+        1.649999976158142,
+        -26.39124298095703
+      ],
+      "fwd_unity": [
+        -0.9999939203262329,
+        -0.003480741288512945,
+        4.37111253859257e-08
+      ],
+      "up_unity": [
+        -0.003480741288512945,
+        0.9999939203262329,
+        1.521480441635248e-10
+      ],
+      "lens": 28.0,
+      "vfov": 39.76,
+      "active": false
+    },
+    {
+      "name": "KAMERA_Wnetrze_PrzejscieDoPokoju_AAA",
+      "marker": "__U_CAM__KAMERA_Wnetrze_PrzejscieDoPokoju_AAA",
+      "pos_unity": [
+        -31.597728729248047,
+        1.7000000476837158,
+        -21.294384002685547
+      ],
+      "fwd_unity": [
+        5.087593457631101e-09,
+        0.07967929542064667,
+        0.9968205690383911
+      ],
+      "up_unity": [
+        1.5107075057585462e-07,
+        0.9968205690383911,
+        -0.07967929542064667
+      ],
+      "lens": 28.0,
+      "vfov": 39.76,
+      "active": true
+    }
+  ],
+  "bounds": {
+    "room_floor": {
+      "min": [
+        -38.749,
+        0.786,
+        -14.189
+      ],
+      "max": [
+        -24.447,
+        0.963,
+        10.906
+      ],
+      "center": [
+        -31.598,
+        0.874,
+        -1.641
+      ],
+      "size": [
+        14.302,
+        0.177,
+        25.095
+      ]
+    },
+    "room_volume": {
+      "min": [
+        -38.141,
+        1.018,
+        -13.514
+      ],
+      "max": [
+        -25.054,
+        8.431,
+        10.232
+      ],
+      "center": [
+        -31.598,
+        4.724,
+        -1.641
+      ],
+      "size": [
+        13.087,
+        7.413,
+        23.746
+      ]
+    },
+    "lamp_fog": {
+      "min": [
+        -33.217,
+        2.147,
+        -0.292
+      ],
+      "max": [
+        -29.034,
+        5.576,
+        3.891
+      ],
+      "center": [
+        -31.126,
+        3.861,
+        1.799
+      ],
+      "size": [
+        4.183,
+        3.43,
+        4.183
+      ]
+    },
+    "exterior_courtyard": {
+      "min": [
+        -24.3,
+        -0.15,
+        -38.0
+      ],
+      "max": [
+        32.0,
+        0.071,
+        18.0
+      ],
+      "center": [
+        3.85,
+        -0.04,
+        -10.0
+      ],
+      "size": [
+        56.3,
+        0.221,
+        56.0
+      ]
+    }
+  },
+  "materials": {
+    "Beton_Posadzka_Kaluze": {
+      "orig_name": "Beton_Posadzka_Kałuże",
+      "safe_name": "Beton_Posadzka_Kaluze",
+      "images": {
+        "albedo": "Beton_Posadzka_Kaluze_Col.png",
+        "orm": "Beton_Posadzka_Kaluze_ORM.png",
+        "normal": "Beton_Posadzka_Kaluze_Nrm.png",
+        "unity_ms": "Beton_Posadzka_Kaluze_ORM_UnityMS.png",
+        "unity_ao": "Beton_Posadzka_Kaluze_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.012,
+      "normal_strength": 1.0
+    },
+    "Gruz_Tynk_2K": {
+      "orig_name": "Gruz_Tynk_2K",
+      "safe_name": "Gruz_Tynk_2K",
+      "images": {
+        "albedo": "Mur_Fabryczny_Fotoreal_Col.png",
+        "orm": "Mur_Fabryczny_Fotoreal_ORM.png",
+        "normal": "Mur_Fabryczny_Fotoreal_Nrm.png",
+        "unity_ms": "Mur_Fabryczny_Fotoreal_ORM_UnityMS.png",
+        "unity_ao": "Mur_Fabryczny_Fotoreal_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.2
+    },
+    "Lampa_Klosz_Emalia_2K": {
+      "orig_name": "Lampa_Klosz_Emalia_2K",
+      "safe_name": "Lampa_Klosz_Emalia_2K",
+      "images": {
+        "albedo": "Lampa_Klosz_Emalia_2K_Col.png",
+        "orm": "Lampa_Klosz_Emalia_2K_ORM.png",
+        "normal": "Lampa_Klosz_Emalia_2K_Nrm.png",
+        "unity_ms": "Lampa_Klosz_Emalia_2K_ORM_UnityMS.png",
+        "unity_ao": "Lampa_Klosz_Emalia_2K_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        0.72,
+        0.34,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 0.95
+    },
+    "Lampa_Zarowka_Emisja": {
+      "orig_name": "Lampa_Zarowka_Emisja",
+      "safe_name": "Lampa_Zarowka_Emisja",
+      "images": {},
+      "base_color": [
+        1.0,
+        0.84,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        0.84,
+        0.5,
+        1.0
+      ],
+      "emission_strength": 48.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.05,
+      "normal_strength": 1.0
+    },
+    "Lamperia_Olejna_PRL": {
+      "orig_name": "Lamperia_Olejna_PRL",
+      "safe_name": "Lamperia_Olejna_PRL",
+      "images": {
+        "albedo": "Lamperia_Olejna_PRL_Col.png",
+        "orm": "Lamperia_Olejna_PRL_ORM.png",
+        "normal": "Lamperia_Olejna_PRL_Nrm.png",
+        "unity_ms": "Lamperia_Olejna_PRL_ORM_UnityMS.png",
+        "unity_ao": "Lamperia_Olejna_PRL_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.35
+    },
+    "MAT_Beczka_Rdza_AAA_2K": {
+      "orig_name": "MAT_Beczka_Rdza_AAA_2K",
+      "safe_name": "MAT_Beczka_Rdza_AAA_2K",
+      "images": {
+        "albedo": "aaa_magazyn_rdza_2k_albedo_v9.png",
+        "bump": "aaa_magazyn_sciana_2k_bump_v9.png",
+        "normal": "aaa_magazyn_sciana_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.45,
+      "roughness": 0.68,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_BHP_Zolty_2K": {
+      "orig_name": "MAT_BHP_Zolty_2K",
+      "safe_name": "MAT_BHP_Zolty_2K",
+      "images": {},
+      "base_color": [
+        0.58,
+        0.4,
+        0.04,
+        1.0
+      ],
+      "metallic": 0.22,
+      "roughness": 0.55,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_Bollard_AAA_2K": {
+      "orig_name": "MAT_EXT_Bollard_AAA_2K",
+      "safe_name": "MAT_EXT_Bollard_AAA_2K",
+      "images": {
+        "albedo": "ext_hazard_bollard_2k_col.png",
+        "orm": "ext_hazard_bollard_2k_orm.png",
+        "normal": "ext_hazard_bollard_2k_nrm.png",
+        "unity_ms": "ext_hazard_bollard_2k_orm_UnityMS.png",
+        "unity_ao": "ext_hazard_bollard_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.15,
+      "coat_roughness": 0.22,
+      "normal_strength": 1.05
+    },
+    "MAT_EXT_Brick_AAA_2K": {
+      "orig_name": "MAT_EXT_Brick_AAA_2K",
+      "safe_name": "MAT_EXT_Brick_AAA_2K",
+      "images": {
+        "albedo": "ext_brick_plinth_2k_col.png",
+        "orm": "ext_brick_plinth_2k_orm.png",
+        "normal": "ext_brick_plinth_2k_nrm.png",
+        "unity_ms": "ext_brick_plinth_2k_orm_UnityMS.png",
+        "unity_ao": "ext_brick_plinth_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.15,
+      "coat_roughness": 0.25,
+      "normal_strength": 1.3
+    },
+    "MAT_EXT_Bulb_Warm_AAA": {
+      "orig_name": "MAT_EXT_Bulb_Warm_AAA",
+      "safe_name": "MAT_EXT_Bulb_Warm_AAA",
+      "images": {},
+      "base_color": [
+        1.0,
+        0.85,
+        0.6,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "emission_color": [
+        1.0,
+        0.72,
+        0.34,
+        1.0
+      ],
+      "emission_strength": 26.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_Concrete_AAA_2K": {
+      "orig_name": "MAT_EXT_Concrete_AAA_2K",
+      "safe_name": "MAT_EXT_Concrete_AAA_2K",
+      "images": {
+        "albedo": "ext_concrete_facade_2k_col.png",
+        "orm": "ext_concrete_facade_2k_orm.png",
+        "normal": "ext_concrete_facade_2k_nrm.png",
+        "unity_ms": "ext_concrete_facade_2k_orm_UnityMS.png",
+        "unity_ao": "ext_concrete_facade_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.12,
+      "coat_roughness": 0.22,
+      "normal_strength": 1.25
+    },
+    "MAT_EXT_Corrugated_AAA_2K": {
+      "orig_name": "MAT_EXT_Corrugated_AAA_2K",
+      "safe_name": "MAT_EXT_Corrugated_AAA_2K",
+      "images": {
+        "albedo": "ext_corrugated_roof_2k_col.png",
+        "orm": "ext_corrugated_roof_2k_orm.png",
+        "normal": "ext_corrugated_roof_2k_nrm.png",
+        "unity_ms": "ext_corrugated_roof_2k_orm_UnityMS.png",
+        "unity_ao": "ext_corrugated_roof_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.22,
+      "coat_roughness": 0.15,
+      "normal_strength": 1.35
+    },
+    "MAT_EXT_Glass_Broken_AAA": {
+      "orig_name": "MAT_EXT_Glass_Broken_AAA",
+      "safe_name": "MAT_EXT_Glass_Broken_AAA",
+      "images": {},
+      "base_color": [
+        0.004,
+        0.005,
+        0.007,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.92,
+      "coat_roughness": 0.045,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_Glass_Cool_AAA": {
+      "orig_name": "MAT_EXT_Glass_Cool_AAA",
+      "safe_name": "MAT_EXT_Glass_Cool_AAA",
+      "images": {},
+      "base_color": [
+        0.03,
+        0.045,
+        0.062,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        0.42,
+        0.58,
+        0.74,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.92,
+      "coat_roughness": 0.045,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_Glass_Dark_AAA": {
+      "orig_name": "MAT_EXT_Glass_Dark_AAA",
+      "safe_name": "MAT_EXT_Glass_Dark_AAA",
+      "images": {},
+      "base_color": [
+        0.018,
+        0.025,
+        0.035,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        0.18,
+        0.28,
+        0.38,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.92,
+      "coat_roughness": 0.045,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_Glass_Warm_AAA": {
+      "orig_name": "MAT_EXT_Glass_Warm_AAA",
+      "safe_name": "MAT_EXT_Glass_Warm_AAA",
+      "images": {},
+      "base_color": [
+        0.055,
+        0.038,
+        0.02,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        0.6,
+        0.22,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.92,
+      "coat_roughness": 0.045,
+      "normal_strength": 1.0
+    },
+    "MAT_EXT_RustSteel_AAA_2K": {
+      "orig_name": "MAT_EXT_RustSteel_AAA_2K",
+      "safe_name": "MAT_EXT_RustSteel_AAA_2K",
+      "images": {
+        "albedo": "ext_rust_steel_2k_col.png",
+        "orm": "ext_rust_steel_2k_orm.png",
+        "normal": "ext_rust_steel_2k_nrm.png",
+        "unity_ms": "ext_rust_steel_2k_orm_UnityMS.png",
+        "unity_ao": "ext_rust_steel_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.18,
+      "coat_roughness": 0.18,
+      "normal_strength": 1.15
+    },
+    "MAT_Gruz_Betonowy_AAA_2K": {
+      "orig_name": "MAT_Gruz_Betonowy_AAA_2K",
+      "safe_name": "MAT_Gruz_Betonowy_AAA_2K",
+      "images": {
+        "albedo": "aaa_korytarz_skos_2k_albedo_v9.png",
+        "roughness": "aaa_korytarz_skos_2k_roughness_v9.png",
+        "bump": "aaa_korytarz_skos_2k_bump_v9.png",
+        "unity_ms": "aaa_korytarz_skos_2k_roughness_v9_UnityMS.png",
+        "normal": "aaa_korytarz_skos_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Belki_Stal_2K": {
+      "orig_name": "MAT_Korytarz_Belki_Stal_2K",
+      "safe_name": "MAT_Korytarz_Belki_Stal_2K",
+      "images": {},
+      "base_color": [
+        0.035,
+        0.038,
+        0.04,
+        1.0
+      ],
+      "metallic": 0.88,
+      "roughness": 0.32,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Cokol_Stal_2K": {
+      "orig_name": "MAT_Korytarz_Cokol_Stal_2K",
+      "safe_name": "MAT_Korytarz_Cokol_Stal_2K",
+      "images": {},
+      "base_color": [
+        0.06,
+        0.065,
+        0.062,
+        1.0
+      ],
+      "metallic": 0.55,
+      "roughness": 0.52,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Podloga_Spekana_2K": {
+      "orig_name": "MAT_Korytarz_Podloga_Spekana_2K",
+      "safe_name": "MAT_Korytarz_Podloga_Spekana_2K",
+      "images": {
+        "albedo": "aaa_korytarz_podloga_2k_albedo_v9.png",
+        "roughness": "aaa_korytarz_podloga_2k_roughness_v9.png",
+        "bump": "aaa_korytarz_podloga_2k_bump_v9.png",
+        "unity_ms": "aaa_korytarz_podloga_2k_roughness_v9_UnityMS.png",
+        "normal": "aaa_korytarz_podloga_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Rury_CiemnaStal_2K": {
+      "orig_name": "MAT_Korytarz_Rury_CiemnaStal_2K",
+      "safe_name": "MAT_Korytarz_Rury_CiemnaStal_2K",
+      "images": {},
+      "base_color": [
+        0.045,
+        0.048,
+        0.046,
+        1.0
+      ],
+      "metallic": 0.86,
+      "roughness": 0.34,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Sciana_Omszala_2K": {
+      "orig_name": "MAT_Korytarz_Sciana_Omszala_2K",
+      "safe_name": "MAT_Korytarz_Sciana_Omszala_2K",
+      "images": {
+        "albedo": "aaa_korytarz_sciana_2k_albedo_v9.png",
+        "roughness": "aaa_korytarz_sciana_2k_roughness_v9.png",
+        "bump": "aaa_korytarz_sciana_2k_bump_v9.png",
+        "unity_ms": "aaa_korytarz_sciana_2k_roughness_v9_UnityMS.png",
+        "normal": "aaa_korytarz_sciana_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Skos_Beton_2K": {
+      "orig_name": "MAT_Korytarz_Skos_Beton_2K",
+      "safe_name": "MAT_Korytarz_Skos_Beton_2K",
+      "images": {
+        "albedo": "aaa_korytarz_skos_2k_albedo_v9.png",
+        "roughness": "aaa_korytarz_skos_2k_roughness_v9.png",
+        "bump": "aaa_korytarz_skos_2k_bump_v9.png",
+        "unity_ms": "aaa_korytarz_skos_2k_roughness_v9_UnityMS.png",
+        "normal": "aaa_korytarz_skos_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Skrzynia_2K": {
+      "orig_name": "MAT_Korytarz_Skrzynia_2K",
+      "safe_name": "MAT_Korytarz_Skrzynia_2K",
+      "images": {},
+      "base_color": [
+        0.16,
+        0.14,
+        0.11,
+        1.0
+      ],
+      "metallic": 0.15,
+      "roughness": 0.82,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Skrzynka_Czerwona_2K": {
+      "orig_name": "MAT_Korytarz_Skrzynka_Czerwona_2K",
+      "safe_name": "MAT_Korytarz_Skrzynka_Czerwona_2K",
+      "images": {
+        "albedo": "aaa_korytarz_skrzynka_2k_albedo_v9.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.35,
+      "roughness": 0.58,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Sufit_Kratownica_2K": {
+      "orig_name": "MAT_Korytarz_Sufit_Kratownica_2K",
+      "safe_name": "MAT_Korytarz_Sufit_Kratownica_2K",
+      "images": {
+        "albedo": "aaa_korytarz_sufit_2k_albedo_v9.png",
+        "metallic": "aaa_korytarz_sufit_2k_metallic_v9.png",
+        "roughness": "aaa_korytarz_sufit_2k_roughness_v9.png",
+        "bump": "aaa_korytarz_sufit_2k_bump_v9.png",
+        "unity_ms": "aaa_korytarz_sufit_2k_roughness_v9_UnityMS.png",
+        "normal": "aaa_korytarz_sufit_2k_bump_v9_UnityNrm.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Korytarz_Swietlowka_LED_2K": {
+      "orig_name": "MAT_Korytarz_Swietlowka_LED_2K",
+      "safe_name": "MAT_Korytarz_Swietlowka_LED_2K",
+      "images": {},
+      "base_color": [
+        0.98,
+        0.96,
+        0.9,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "emission_color": [
+        0.98,
+        0.96,
+        0.9,
+        1.0
+      ],
+      "emission_strength": 22.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Magazyn_AAA_Photoreal_2K": {
+      "orig_name": "MAT_Magazyn_AAA_Photoreal_2K",
+      "safe_name": "MAT_Magazyn_AAA_Photoreal_2K",
+      "images": {
+        "albedo": "ext_asphalt_wet_2k_col.png",
+        "orm": "ext_asphalt_wet_2k_orm.png",
+        "normal": "ext_asphalt_wet_2k_nrm.png",
+        "unity_ms": "ext_asphalt_wet_2k_orm_UnityMS.png",
+        "unity_ao": "ext_asphalt_wet_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "MAT_Stal_Przemyslowa_2K": {
+      "orig_name": "MAT_Stal_Przemyslowa_2K",
+      "safe_name": "MAT_Stal_Przemyslowa_2K",
+      "images": {
+        "albedo": "ext_rust_steel_2k_col.png",
+        "orm": "ext_rust_steel_2k_orm.png",
+        "normal": "ext_rust_steel_2k_nrm.png",
+        "unity_ms": "ext_rust_steel_2k_orm_UnityMS.png",
+        "unity_ao": "ext_rust_steel_2k_orm_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.15,
+      "coat_roughness": 0.2,
+      "normal_strength": 1.1
+    },
+    "MAT_Szyba_GorneOkna_AAA_2K": {
+      "orig_name": "MAT_Szyba_GorneOkna_AAA_2K",
+      "safe_name": "MAT_Szyba_GorneOkna_AAA_2K",
+      "images": {},
+      "base_color": [
+        0.022,
+        0.032,
+        0.045,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        0.35,
+        0.5,
+        0.66,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.92,
+      "coat_roughness": 0.045,
+      "normal_strength": 1.0
+    },
+    "MAT_Zarowka_Zewnetrzna_AAA": {
+      "orig_name": "MAT_Zarowka_Zewnetrzna_AAA",
+      "safe_name": "MAT_Zarowka_Zewnetrzna_AAA",
+      "images": {},
+      "base_color": [
+        1.0,
+        0.72,
+        0.34,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "emission_color": [
+        1.0,
+        0.78,
+        0.44,
+        1.0
+      ],
+      "emission_strength": 22.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    },
+    "Mur_Fabryczny_Fotoreal": {
+      "orig_name": "Mur_Fabryczny_Fotoreal",
+      "safe_name": "Mur_Fabryczny_Fotoreal",
+      "images": {
+        "albedo": "Mur_Fabryczny_Fotoreal_Col.png",
+        "orm": "Mur_Fabryczny_Fotoreal_ORM.png",
+        "normal": "Mur_Fabryczny_Fotoreal_Nrm.png",
+        "unity_ms": "Mur_Fabryczny_Fotoreal_ORM_UnityMS.png",
+        "unity_ao": "Mur_Fabryczny_Fotoreal_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.45
+    },
+    "Stal_Rdzawa_Konstrukcja": {
+      "orig_name": "Stal_Rdzawa_Konstrukcja",
+      "safe_name": "Stal_Rdzawa_Konstrukcja",
+      "images": {
+        "albedo": "Stal_Rdzawa_Konstrukcja_Col.png",
+        "orm": "Stal_Rdzawa_Konstrukcja_ORM.png",
+        "normal": "Stal_Rdzawa_Konstrukcja_Nrm.png",
+        "unity_ms": "Stal_Rdzawa_Konstrukcja_ORM_UnityMS.png",
+        "unity_ao": "Stal_Rdzawa_Konstrukcja_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.3
+    },
+    "Stare_Drewno_Palety": {
+      "orig_name": "Stare_Drewno_Palety",
+      "safe_name": "Stare_Drewno_Palety",
+      "images": {
+        "albedo": "Stare_Drewno_Palety_Col.png",
+        "orm": "Stare_Drewno_Palety_ORM.png",
+        "normal": "Stare_Drewno_Palety_Nrm.png",
+        "unity_ms": "Stare_Drewno_Palety_ORM_UnityMS.png",
+        "unity_ao": "Stare_Drewno_Palety_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.1
+    },
+    "Sufit_Beton_2K": {
+      "orig_name": "Sufit_Beton_2K",
+      "safe_name": "Sufit_Beton_2K",
+      "images": {
+        "albedo": "Sufit_Beton_2K_Col.png",
+        "orm": "Sufit_Beton_2K_ORM.png",
+        "normal": "Sufit_Beton_2K_Nrm.png",
+        "unity_ms": "Sufit_Beton_2K_ORM_UnityMS.png",
+        "unity_ao": "Sufit_Beton_2K_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.1
+    },
+    "Szklo_Brudne": {
+      "orig_name": "Szklo_Brudne",
+      "safe_name": "Szklo_Brudne",
+      "images": {
+        "albedo": "Szklo_Brudne_Col.png",
+        "orm": "Szklo_Brudne_ORM.png",
+        "unity_ms": "Szklo_Brudne_ORM_UnityMS.png",
+        "unity_ao": "Szklo_Brudne_ORM_UnityAO.png"
+      },
+      "base_color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emission_color": [
+        0.34,
+        0.48,
+        0.64,
+        1.0
+      ],
+      "emission_strength": 0.25,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.03,
+      "normal_strength": 1.0
+    }
+  },
+  "texture_files": {},
+  "skybox_exr": "Warehouse_StormyDusk_Skybox_2K.exr"
+}
