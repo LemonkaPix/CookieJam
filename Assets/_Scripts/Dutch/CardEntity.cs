@@ -20,7 +20,7 @@ namespace DutchGame
         [Header("Visual References")]
         [SerializeField] private MeshRenderer _frontRenderer;
         [SerializeField] private MeshRenderer _backRenderer;
-        [SerializeField] private MeshRenderer _highlightRenderer;
+        [SerializeField] private MeshRenderer _outlineRenderer;
 
         private MaterialPropertyBlock _frontMpb;
         private MaterialPropertyBlock _backMpb;
@@ -49,9 +49,12 @@ namespace DutchGame
         private float _arcHeight;
 
         private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
-        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+        private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
+        private static readonly int UvPaddingXId = Shader.PropertyToID("_UvPaddingX");
+        private static readonly int UvPaddingYId = Shader.PropertyToID("_UvPaddingY");
+        private static readonly int AspectRatioId = Shader.PropertyToID("_AspectRatio");
+
+        private const float OutlineQuadPad = 0.011f;
 
         private void Awake()
         {
@@ -64,13 +67,12 @@ namespace DutchGame
             _baseRot = transform.rotation;
         }
 
-        public void InitializeVisuals(MeshRenderer front, MeshRenderer back, MeshRenderer highlight)
+        public void InitializeVisuals(MeshRenderer front, MeshRenderer back, MeshRenderer outlineRenderer)
         {
             _frontRenderer = front;
             _backRenderer = back;
-            _highlightRenderer = highlight;
-            if (_highlightRenderer != null)
-                _highlightRenderer.enabled = false;
+            _outlineRenderer = outlineRenderer;
+            if (_outlineRenderer != null) _outlineRenderer.enabled = false;
         }
 
         public void SetupCard(CardData data, CardFaceGenerator generator)
@@ -80,21 +82,40 @@ namespace DutchGame
 
             if (_frontMpb == null) _frontMpb = new MaterialPropertyBlock();
             if (_backMpb == null) _backMpb = new MaterialPropertyBlock();
+            if (_highlightMpb == null) _highlightMpb = new MaterialPropertyBlock();
 
-            if (_frontRenderer != null && generator != null)
+            Texture2D faceTex = generator != null ? generator.GetCardFaceTexture(data) : null;
+            Texture2D backTex = generator != null ? generator.GetCardBackTexture() : null;
+
+            if (_frontRenderer != null && faceTex != null)
             {
-                Texture2D faceTex = generator.GetCardFaceTexture(data);
                 _frontRenderer.GetPropertyBlock(_frontMpb);
                 _frontMpb.SetTexture(BaseMapId, faceTex);
                 _frontRenderer.SetPropertyBlock(_frontMpb);
             }
 
-            if (_backRenderer != null && generator != null)
+            if (_backRenderer != null && backTex != null)
             {
-                Texture2D backTex = generator.GetCardBackTexture();
                 _backRenderer.GetPropertyBlock(_backMpb);
                 _backMpb.SetTexture(BaseMapId, backTex);
                 _backRenderer.SetPropertyBlock(_backMpb);
+            }
+
+            // Pass card alpha silhouette + exact padding metrics to the Dutch/CardOutline shader
+            Texture2D maskTex = faceTex != null ? faceTex : backTex;
+            if (_outlineRenderer != null && maskTex != null)
+            {
+                float w = CardDimensions.x;
+                float h = CardDimensions.y;
+                float quadW = w + 2f * OutlineQuadPad;
+                float quadH = h + 2f * OutlineQuadPad;
+
+                _outlineRenderer.GetPropertyBlock(_highlightMpb);
+                _highlightMpb.SetTexture(BaseMapId, maskTex);
+                _highlightMpb.SetFloat(UvPaddingXId, OutlineQuadPad / quadW);
+                _highlightMpb.SetFloat(UvPaddingYId, OutlineQuadPad / quadH);
+                _highlightMpb.SetFloat(AspectRatioId, w / h);
+                _outlineRenderer.SetPropertyBlock(_highlightMpb);
             }
         }
 
@@ -162,17 +183,15 @@ namespace DutchGame
 
         private void RefreshHighlight()
         {
-            if (_highlightRenderer == null) return;
+            if (_outlineRenderer == null) return;
             bool show = _isHovered || _isSelected || _highlightActive;
-            _highlightRenderer.enabled = show;
+            _outlineRenderer.enabled = show;
             if (show)
             {
                 if (_highlightMpb == null) _highlightMpb = new MaterialPropertyBlock();
-                _highlightRenderer.GetPropertyBlock(_highlightMpb);
-                _highlightMpb.SetColor(BaseColorId, _highlightColor);
-                _highlightMpb.SetColor(ColorId, _highlightColor);
-                _highlightMpb.SetColor(EmissionColorId, _highlightColor * 1.4f);
-                _highlightRenderer.SetPropertyBlock(_highlightMpb);
+                _outlineRenderer.GetPropertyBlock(_highlightMpb);
+                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.25f);
+                _outlineRenderer.SetPropertyBlock(_highlightMpb);
             }
         }
 
@@ -216,7 +235,8 @@ namespace DutchGame
         }
 
         /// <summary>
-        /// Builds a clean 3D Card GameObject procedurally so no external mesh is needed.
+        /// Builds a clean 3D Card GameObject using alpha-clipped quads so rounded corners
+        /// from the spritesheet are 100% transparent (no square white cube corners!).
         /// </summary>
         public static CardEntity CreateCardObject(Transform parent, Material cardFaceMat, Material cardBackMat, Material cardEdgeMat, Material highlightMat)
         {
@@ -225,22 +245,13 @@ namespace DutchGame
 
             float w = CardDimensions.x;
             float h = CardDimensions.y;
-            float thick = CardThickness;
-
-            // Core slim body (gives visible thin ivory side edges)
-            GameObject body = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            body.name = "Body";
-            body.transform.SetParent(root.transform, false);
-            body.transform.localScale = new Vector3(w, thick, h);
-            Object.Destroy(body.GetComponent<Collider>());
-            MeshRenderer bodyMr = body.GetComponent<MeshRenderer>();
-            if (cardEdgeMat != null) bodyMr.sharedMaterial = cardEdgeMat;
+            float halfThick = CardThickness * 0.5f;
 
             // Front face quad (+Y normal, top toward +Z)
             GameObject front = GameObject.CreatePrimitive(PrimitiveType.Quad);
             front.name = "FrontFace";
             front.transform.SetParent(root.transform, false);
-            front.transform.localPosition = new Vector3(0f, thick * 0.5f + 0.0002f, 0f);
+            front.transform.localPosition = new Vector3(0f, halfThick, 0f);
             front.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             front.transform.localScale = new Vector3(w, h, 1f);
             Object.Destroy(front.GetComponent<Collider>());
@@ -251,23 +262,26 @@ namespace DutchGame
             GameObject back = GameObject.CreatePrimitive(PrimitiveType.Quad);
             back.name = "BackFace";
             back.transform.SetParent(root.transform, false);
-            back.transform.localPosition = new Vector3(0f, -thick * 0.5f - 0.0002f, 0f);
+            back.transform.localPosition = new Vector3(0f, -halfThick, 0f);
             back.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
             back.transform.localScale = new Vector3(w, h, 1f);
             Object.Destroy(back.GetComponent<Collider>());
             MeshRenderer backMr = back.GetComponent<MeshRenderer>();
             if (cardBackMat != null) backMr.sharedMaterial = cardBackMat;
 
-            // Subtle outline halo slightly bigger than the card
-            GameObject halo = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            halo.name = "HighlightRim";
-            halo.transform.SetParent(root.transform, false);
-            halo.transform.localScale = new Vector3(w + 0.011f, thick * 0.65f, h + 0.011f);
-            Object.Destroy(halo.GetComponent<Collider>());
-            MeshRenderer haloMr = halo.GetComponent<MeshRenderer>();
-            if (highlightMat != null) haloMr.sharedMaterial = highlightMat;
-            haloMr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            haloMr.enabled = false;
+            // Single double-sided (Cull Off) shader-driven contour outline quad (draws ONLY the outer rounded border, discards card interior)
+            GameObject outlineQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            outlineQuad.name = "OutlineShaderQuad";
+            outlineQuad.transform.SetParent(root.transform, false);
+            outlineQuad.transform.localPosition = Vector3.zero;
+            outlineQuad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            outlineQuad.transform.localScale = new Vector3(w + 2f * OutlineQuadPad, h + 2f * OutlineQuadPad, 1f);
+            Object.Destroy(outlineQuad.GetComponent<Collider>());
+            MeshRenderer outlineMr = outlineQuad.GetComponent<MeshRenderer>();
+            if (highlightMat != null) outlineMr.sharedMaterial = highlightMat;
+            outlineMr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            outlineMr.receiveShadows = false;
+            outlineMr.enabled = false;
 
             // Single clean raycast collider on root
             BoxCollider col = root.AddComponent<BoxCollider>();
@@ -275,7 +289,7 @@ namespace DutchGame
             col.center = Vector3.zero;
 
             CardEntity entity = root.AddComponent<CardEntity>();
-            entity.InitializeVisuals(frontMr, backMr, haloMr);
+            entity.InitializeVisuals(frontMr, backMr, outlineMr);
             return entity;
         }
     }

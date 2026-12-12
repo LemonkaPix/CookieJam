@@ -31,7 +31,7 @@ MonoBehaviour:
   - {fileID: 2135977705122251639, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
   - {fileID: -205559773612201730, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
   - {fileID: 1039167017713323734, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
-  ArtAce: {fileID: 444644908375979439, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
+  CardFrontBase: {fileID: 3486994589962081013, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
   ArtJack: {fileID: 7199683071666412022, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
   ArtQueen: {fileID: -3844488417835873185, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}
   ArtKing: {fileID: -8793010335946204845, guid: 6ab062b43c9c77e7389ea8dee7a0f8f6, type: 3}

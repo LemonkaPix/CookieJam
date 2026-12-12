@@ -39,16 +39,15 @@ All gameplay scripts live in `Assets/_Scripts/Dutch/` under `namespace DutchGame
 ## 3. Single-Spritesheet Card Pipeline
 
 ### Design Invariant
-Cards are **never** stored as 52 pre-rendered card images. All card visuals are dynamically composed at runtime from a single sliced spritesheet: **`Assets/Images/CardsSpritesheet.png` (`2560 × 1536`, RGBA32)**.
+Cards are **never** stored as 52 pre-rendered card images. All card visuals are dynamically composed at runtime from a single sliced spritesheet: **`Assets/Images/CardsSpritesheet.png` (`2616 × 1568`, RGBA32)**.
 
-### Spritesheet Layout (Unity Bottom-Up Coordinates)
+### Spritesheet Layout (Unity Bottom-Up Coordinates, Centered on Alpha Bounds)
 
-| Band | Unity `y` | Cell Size | Slices |
-|---|---|---|---|
-| **Suits (4)** | `1280` | `256 × 256` | `Suit_Hearts` (`x=0`), `Suit_Diamonds` (`x=256`), `Suit_Clubs` (`x=512`), `Suit_Spades` (`x=768`) |
-| **Ranks Row 1 (8)** | `1024` | `256 × 256` | `Rank_A`..`Rank_8` (`x = col * 256`) — pure white glyphs tinted red/black at runtime |
-| **Ranks Row 2 (5)** | `768` | `256 × 256` | `Rank_9`, `Rank_10`, `Rank_J`, `Rank_Q`, `Rank_K` (`x = col * 256`) — pure white glyphs |
-| **Art & CardBack (5)** | `0` | `512 × 768` | `Art_Ace` (`x=0`), `Art_Jack` (`x=512`), `Art_Queen` (`x=1024`), `Art_King` (`x=1536`), `CardBack` (`x=2048`) |
+| Band | Slice Size | Slices |
+|---|---|---|
+| **Suits (4)** | `244 × 244` (centered squares) | `Suit_Hearts`, `Suit_Diamonds`, `Suit_Clubs`, `Suit_Spades` |
+| **Ranks (13)** | `216 × 216` (centered squares) | `Rank_A`..`Rank_8` (row 1), `Rank_9`, `Rank_10`, `Rank_J`, `Rank_Q`, `Rank_K` (row 2) — tinted red/black at runtime |
+| **Base, Face Art & CardBack (5)** | `489–524 × 748–786` (tightly centered) | `CardFrontBase` (`17, 17, 489×748`), `Art_Jack` (`538, 17, 490×748`), `Art_Queen` (`1062, 17, 489×748`), `Art_King` (`1588, 17, 490×748`), `CardBack` (`2092, 0, 524×786`) |
 
 ### Texture Importer Requirements (`CardsSpritesheet.png`)
 - `TextureType = Sprite`, `SpriteMode = Multiple` (22 named slices)
@@ -57,10 +56,11 @@ Cards are **never** stored as 52 pre-rendered card images. All card visuals are 
 - `textureCompression = Uncompressed`
 
 ### Dynamic Card Composition (`CardFaceGenerator`)
+- **Card Front Background**: Blits `CardSpriteAtlas.CardFrontBase` (`512 × 768`) as the base background of every card face (falls back to `CardPaperColor` if unassigned).
 - **Corner indices**: Top-left rank + small suit; bottom-right rank + small suit rotated `180°`.
+- **Aces (`A`)**: Stamps a single large suit symbol centered on `CardFrontBase` (no separate Ace artwork).
 - **Number cards (`2`–`10`)**: Dynamically blits exact `N` suit pips using `PipLayouts` (bottom-half pips rotated `180°`).
-- **Aces (`A`)**: Blits `Art_Ace` medallion + stamps the card's suit symbol in the center.
-- **Face cards (`J`, `Q`, `K`)**: Blits `Art_Jack`/`Art_Queen`/`Art_King` + stamps suit symbols in the inner corners. Red Kings (`K♥`, `K♦`) also get a subtle gold border trim to signify `0 pkt`.
+- **Face cards (`J`, `Q`, `K`)**: Blits `Art_Jack`/`Art_Queen`/`Art_King` + stamps suit symbols in the inner corners.
 - **Card Back**: Blits `CardSpriteAtlas.CardBack` directly from the spritesheet (procedural fallback only if unassigned).
 - Textures are cached per `CardData` and assigned via `MaterialPropertyBlock` (`_BaseMap`) on URP Lit quads.
 
