@@ -3,7 +3,157 @@ guid: c1c41ceb309e72f42afd1a1d4be3595a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Beton_Posadzka_Ka\u0142u\u017Ce"
+    second: {fileID: 2100000, guid: 12f6ee086cc9c62dc84afc59d5c3cdb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gruz_Tynk_2K
+    second: {fileID: 2100000, guid: c2329ef4e1d63acfc8f1d87f6183938d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lampa_Klosz_Emalia_2K
+    second: {fileID: 2100000, guid: b9ab9ae2987744d2baa72ec20ef2dba9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lampa_Zarowka_Emisja
+    second: {fileID: 2100000, guid: b7c7d83b5041204fb93ce3d02d73b79d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lamperia_Olejna_PRL
+    second: {fileID: 2100000, guid: 9380bc58dfc00c43ba9d609580bf829a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BHP_Zolty_2K
+    second: {fileID: 2100000, guid: c2095cf2147536f508c0b695a77dccb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Beczka_Rdza_AAA_2K
+    second: {fileID: 2100000, guid: 1f42b4d80032b5a6e985925c4dc16467, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Gruz_Betonowy_AAA_2K
+    second: {fileID: 2100000, guid: 67bfe83751d88a1929c81a3aa10f16e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Belki_Stal_2K
+    second: {fileID: 2100000, guid: 55abf48daadb9ed949fc216b5f4baec1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Cokol_Stal_2K
+    second: {fileID: 2100000, guid: 1aeea36342c06abcfa157ff63e8dfaf4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Podloga_Spekana_2K
+    second: {fileID: 2100000, guid: b3c324f2defd028cb84dee28d0ec01ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Rury_CiemnaStal_2K
+    second: {fileID: 2100000, guid: f8d882d5595dfede38a0e9a2289c65d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Sciana_Omszala_2K
+    second: {fileID: 2100000, guid: aea89ac0221ac58a4989279becd19595, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Skos_Beton_2K
+    second: {fileID: 2100000, guid: 52edfc9eb0173498e8d270294f607e6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Skrzynia_2K
+    second: {fileID: 2100000, guid: dd9f57f919597be92b4a88dda069017b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Skrzynka_Czerwona_2K
+    second: {fileID: 2100000, guid: 8e67d7493cc3c11faa497a89e0556ea0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Sufit_Kratownica_2K
+    second: {fileID: 2100000, guid: 7fae564e251ca2a9999f9f1876eceaff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Korytarz_Swietlowka_LED_2K
+    second: {fileID: 2100000, guid: 152cecd71d2d52097920a8779ee6cb76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Magazyn_AAA_Photoreal_2K
+    second: {fileID: 2100000, guid: f8dc462708667e6fb8d9005d45c6c34f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Mgla_Atmosferyczna_AAA
+    second: {fileID: 2100000, guid: 369ef3f5e7f434a88b18f4309ddaefd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Stal_Przemyslowa_2K
+    second: {fileID: 2100000, guid: 9a970a12632135b73a189f986ede1927, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Szyba_GorneOkna_AAA_2K
+    second: {fileID: 2100000, guid: b7ce45d158dd443108928473627dbfbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Zarowka_Zewnetrzna_AAA
+    second: {fileID: 2100000, guid: d67407481c607aeba9ed5d757b5ff640, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mgla_Fabryka_Vol
+    second: {fileID: 2100000, guid: 93b82ab83a30d83b3b00ba255f477521, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mgla_Kolo_Lampy_Vol
+    second: {fileID: 2100000, guid: 9e7984a8a2d030ef19812f82a8750b2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mur_Fabryczny_Fotoreal
+    second: {fileID: 2100000, guid: 655e50c0ccce7f44caaa0778e431f39f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stal_Rdzawa_Konstrukcja
+    second: {fileID: 2100000, guid: f783874d4ed161ceb99cb7ddf8c0d3e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stare_Drewno_Palety
+    second: {fileID: 2100000, guid: f1fe33fc07c6e22beb52573d73d79198, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sufit_Beton_2K
+    second: {fileID: 2100000, guid: 746191ef84914443faac8984dc5b3173, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Szklo_Brudne
+    second: {fileID: 2100000, guid: 419ed50ae625c46128b15f0f44824dab, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
