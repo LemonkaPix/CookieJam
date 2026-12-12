@@ -11,7 +11,7 @@ namespace DutchGame
     /// - Toast Event Notifications
     /// - Contextual Action Buttons (Zakończ turę, Odrzuć, Zakryj, Pomiń)
     /// - Round Over / Match Over Breakdown Modal
-    /// (Dutch call = [D] / physical Brass Bell; Match throw = PPM; Rules = physical paper sheet on the table.)
+    /// (Dutch call = [D] / physical Brass Bell; Match throw = LPM; Rules = physical paper sheet on the table.)
     /// </summary>
     public class DutchHUD : MonoBehaviour
     {
@@ -21,6 +21,9 @@ namespace DutchGame
         public event Action OnSkipAbilityClicked;
         public event Action OnNextRoundClicked;
         public event Action OnResetMatchClicked;
+        public event Action OnStartTutorialClicked;
+        public event Action OnSkipTutorialClicked;
+        public event Action OnAbortTutorialClicked;
 
         private Font _uiFont;
         private Canvas _canvas;
@@ -55,7 +58,13 @@ namespace DutchGame
         private Text _roundOverTitle;
         private Text _roundOverSubtitle;
         private Text _roundOverBreakdown;
+        private Button _btnNextRound;
         private Text _btnNextRoundLabel;
+        private Button _btnResetMatch;
+
+        // Startup Tutorial Prompt & Active Tutorial UI
+        private GameObject _startupTutorialOverlay;
+        private Button _btnAbortTutorial;
 
         private static readonly Color PanelBg = new Color(0.06f, 0.065f, 0.08f, 0.86f);
         private static readonly Color GoldAccent = new Color(0.86f, 0.69f, 0.30f, 1f);
@@ -94,11 +103,16 @@ namespace DutchGame
             int dealerTotalPts,
             int playerCardCount,
             int dealerCardCount,
-            int deckCount)
+            int deckCount,
+            bool isTutorial = false)
         {
             string starterStr = playerStartsRound ? "Gracz" : "Dealer";
             if (_roundTitleText != null)
-                _roundTitleText.text = $"DUTCH  •  RUNDA {roundNum}  (Start: {starterStr} | Talia: {deckCount})";
+            {
+                _roundTitleText.text = isTutorial
+                    ? $"TUTORIAL  •  BEZ UTRATY ŻYĆ  (Talia: {deckCount})"
+                    : $"DUTCH  •  RUNDA {roundNum}  (Start: {starterStr} | Talia: {deckCount})";
+            }
 
             string pHearts = FormatLives(playerLives, maxLives);
             string dHearts = FormatLives(dealerLives, maxLives);
@@ -170,14 +184,34 @@ namespace DutchGame
             if (_btnSkipAbility != null) _btnSkipAbility.gameObject.SetActive(showSkipAbility);
         }
 
-        public void ShowRoundOver(string title, string subtitle, string breakdown, bool isMatchOver = false)
+        public void ShowRoundOver(
+            string title,
+            string subtitle,
+            string breakdown,
+            bool isMatchOver = false,
+            string primaryButtonLabel = null,
+            bool hideResetButton = false)
         {
             if (_roundOverPanel == null) return;
             _roundOverTitle.text = title;
             _roundOverSubtitle.text = subtitle;
             _roundOverBreakdown.text = breakdown;
+
             if (_btnNextRoundLabel != null)
-                _btnNextRoundLabel.text = isMatchOver ? "NOWY MECZ" : "NASTĘPNA RUNDA";
+                _btnNextRoundLabel.text = !string.IsNullOrEmpty(primaryButtonLabel)
+                    ? primaryButtonLabel
+                    : (isMatchOver ? "NOWY MECZ" : "NASTĘPNA RUNDA");
+
+            if (_btnResetMatch != null)
+                _btnResetMatch.gameObject.SetActive(!hideResetButton);
+
+            if (_btnNextRound != null)
+            {
+                RectTransform rt = _btnNextRound.GetComponent<RectTransform>();
+                rt.anchoredPosition = hideResetButton ? new Vector2(0f, 18f) : new Vector2(-120f, 18f);
+                rt.sizeDelta = hideResetButton ? new Vector2(300f, 48f) : new Vector2(220f, 48f);
+            }
+
             _roundOverPanel.SetActive(true);
         }
 
@@ -185,6 +219,24 @@ namespace DutchGame
         {
             if (_roundOverPanel != null)
                 _roundOverPanel.SetActive(false);
+        }
+
+        public void ShowStartupTutorialPrompt()
+        {
+            if (_startupTutorialOverlay != null)
+                _startupTutorialOverlay.SetActive(true);
+        }
+
+        public void HideStartupTutorialPrompt()
+        {
+            if (_startupTutorialOverlay != null)
+                _startupTutorialOverlay.SetActive(false);
+        }
+
+        public void SetTutorialUI(bool active, string stepInstruction = "")
+        {
+            if (_btnAbortTutorial != null)
+                _btnAbortTutorial.gameObject.SetActive(active);
         }
 
         private void BuildUI()
@@ -218,19 +270,8 @@ namespace DutchGame
             _dutchStatusText = CreateText(dutchPill.transform, "DutchStatusText", "OGŁOSZONO DUTCH!", 19, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, new Vector2(490f, 40f), stretch: true);
             dutchPill.SetActive(false);
 
-            // 2. TOP-CENTER PHASE BANNER
-            GameObject banner = CreatePanel(root, "PhaseBanner", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(760f, 92f), PanelBg);
-            AddOutline(banner, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.4f));
-
-            _phaseTitleText = CreateText(banner.transform, "PhaseTitle", "ROZDAWANIE KART", 23, FontStyle.Bold, GoldAccent, TextAnchor.MiddleCenter, new Vector2(0f, -8f), new Vector2(730f, 34f), anchorTopCenter: true);
-            _instructionText = CreateText(banner.transform, "Instruction", "Przygotowanie stołu...", 18, FontStyle.Normal, TextLight, TextAnchor.MiddleCenter, new Vector2(0f, -46f), new Vector2(730f, 36f), anchorTopCenter: true);
-
-            // Toast notification beneath banner
-            GameObject toastGo = CreatePanel(root, "Toast", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -128f), new Vector2(680f, 48f), new Color(0.18f, 0.14f, 0.08f, 0.95f));
-            AddOutline(toastGo, GoldAccent);
-            _toastBg = toastGo.GetComponent<Image>();
-            _toastText = CreateText(toastGo.transform, "ToastText", "", 19, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, Vector2.zero, Vector2.zero, stretch: true);
-            toastGo.SetActive(false);
+            // Top-center info panels (PhaseBanner & Toast) intentionally omitted:
+            // that space is now reserved for the borderless Dealer Dialogue overlay.
 
             // 3. HOVER TOOLTIP (ABOVE BOTTOM BUTTONS)
             GameObject hoverGo = CreatePanel(root, "HoverTooltip", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 102f), new Vector2(680f, 38f), new Color(0.05f, 0.055f, 0.07f, 0.84f));
@@ -271,11 +312,51 @@ namespace DutchGame
             _roundOverSubtitle = CreateText(_roundOverPanel.transform, "ROSubtitle", "Gracz: 8 pkt   vs   Dealer: 15 pkt", 22, FontStyle.Bold, TextLight, TextAnchor.MiddleCenter, new Vector2(0f, -56f), new Vector2(740f, 34f), anchorTopCenter: true);
             _roundOverBreakdown = CreateText(_roundOverPanel.transform, "ROBreakdown", "", 16, FontStyle.Normal, TextMuted, TextAnchor.UpperCenter, new Vector2(0f, -94f), new Vector2(740f, 80f), anchorTopCenter: true);
 
-            Button nextBtn = CreateButton(_roundOverPanel.transform, "BtnNextRound", "NASTĘPNA RUNDA", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-120f, 18f), new Vector2(220f, 48f), EmeraldAccent, Color.white, () => OnNextRoundClicked?.Invoke());
-            _btnNextRoundLabel = nextBtn.GetComponentInChildren<Text>();
-            CreateButton(_roundOverPanel.transform, "BtnReset", "NOWY MECZ", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(120f, 18f), new Vector2(210f, 48f), new Color(0.24f, 0.24f, 0.28f, 0.95f), TextLight, () => OnResetMatchClicked?.Invoke());
+            _btnNextRound = CreateButton(_roundOverPanel.transform, "BtnNextRound", "NASTĘPNA RUNDA", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-120f, 18f), new Vector2(220f, 48f), EmeraldAccent, Color.white, () => OnNextRoundClicked?.Invoke());
+            _btnNextRoundLabel = _btnNextRound.GetComponentInChildren<Text>();
+            _btnResetMatch = CreateButton(_roundOverPanel.transform, "BtnReset", "NOWY MECZ", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(120f, 18f), new Vector2(210f, 48f), new Color(0.24f, 0.24f, 0.28f, 0.95f), TextLight, () => OnResetMatchClicked?.Invoke());
 
             _roundOverPanel.SetActive(false);
+
+            // 6. TOP-RIGHT SKIP TUTORIAL BUTTON
+            _btnAbortTutorial = CreateButton(root, "BtnAbortTutorial", "POMIŃ TUTORIAL", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(210f, 44f), new Color(0.20f, 0.16f, 0.16f, 0.92f), TextLight, () => OnAbortTutorialClicked?.Invoke());
+            AddOutline(_btnAbortTutorial.gameObject, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.45f));
+            _btnAbortTutorial.gameObject.SetActive(false);
+
+            // 7. STARTUP TUTORIAL CHOICE MODAL
+            _startupTutorialOverlay = new GameObject("StartupTutorialOverlay", typeof(RectTransform), typeof(Image));
+            _startupTutorialOverlay.transform.SetParent(root, false);
+            RectTransform ovRt = _startupTutorialOverlay.GetComponent<RectTransform>();
+            ovRt.anchorMin = Vector2.zero;
+            ovRt.anchorMax = Vector2.one;
+            ovRt.offsetMin = Vector2.zero;
+            ovRt.offsetMax = Vector2.zero;
+            _startupTutorialOverlay.GetComponent<Image>().color = new Color(0.02f, 0.02f, 0.03f, 0.72f);
+
+            GameObject modal = CreatePanel(_startupTutorialOverlay.transform, "StartupTutorialModal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(740f, 310f), new Color(0.055f, 0.055f, 0.07f, 0.97f));
+            modal.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0.5f);
+            AddOutline(modal, GoldAccent);
+
+            CreateText(modal.transform, "TutTitle", "PIERWSZY RAZ PRZY STOLE?", 30, FontStyle.Bold, GoldAccent, TextAnchor.MiddleCenter, new Vector2(0f, -26f), new Vector2(680f, 44f), anchorTopCenter: true);
+            CreateText(
+                modal.transform,
+                "TutDesc",
+                "Czy chcesz rozegrać krótki, interaktywny Tutorial z Dealerem?\nPoznasz wszystkie zasady w jednej rundzie treningowej —\ncałkowicie za darmo, bez utraty żyć.",
+                19,
+                FontStyle.Normal,
+                TextLight,
+                TextAnchor.MiddleCenter,
+                new Vector2(0f, -84f),
+                new Vector2(660f, 110f),
+                anchorTopCenter: true
+            );
+
+            Button btnYes = CreateButton(modal.transform, "BtnYesTutorial", "TAK — ZAGRAJ TUTORIAL", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-148f, 34f), new Vector2(280f, 54f), EmeraldAccent, Color.white, () => OnStartTutorialClicked?.Invoke());
+            AddOutline(btnYes.gameObject, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.55f));
+            Button btnNo = CreateButton(modal.transform, "BtnNoTutorial", "NIE — ZACZNIJ GRĘ", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(158f, 34f), new Vector2(250f, 54f), new Color(0.22f, 0.22f, 0.26f, 0.96f), TextLight, () => OnSkipTutorialClicked?.Invoke());
+            AddOutline(btnNo.gameObject, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.35f));
+
+            _startupTutorialOverlay.SetActive(false);
         }
 
         private GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 size, Color color)

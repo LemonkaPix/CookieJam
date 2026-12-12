@@ -10,6 +10,7 @@ namespace DutchGame
     public class DutchAudio : MonoBehaviour
     {
         private AudioSource _source;
+        private AudioSource _voiceSource;
         private AudioClip _cardSlideClip;
         private AudioClip _cardPlaceClip;
         private AudioClip _bellClip;
@@ -18,6 +19,7 @@ namespace DutchGame
         private AudioClip _winClip;
         private AudioClip _loseClip;
         private AudioClip _cheatClip;
+        private AudioClip[] _dealerVoiceClips;
 
         private const int SampleRate = 44100;
 
@@ -27,6 +29,10 @@ namespace DutchGame
             _source.spatialBlend = 0f;
             _source.playOnAwake = false;
 
+            _voiceSource = gameObject.AddComponent<AudioSource>();
+            _voiceSource.spatialBlend = 0f;
+            _voiceSource.playOnAwake = false;
+
             _cardSlideClip = CreateCardSlideClip();
             _cardPlaceClip = CreateCardPlaceClip();
             _bellClip = CreateBellClip();
@@ -35,6 +41,7 @@ namespace DutchGame
             _winClip = CreateChordClip(new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.65f);
             _loseClip = CreateChordClip(new[] { 311.13f, 293.66f, 233.08f }, 0.7f);
             _cheatClip = CreateCheatClip();
+            _dealerVoiceClips = CreateDealerVoiceClips();
         }
 
         public void PlayCardSlide() => Play(_cardSlideClip, 0.35f, Random.Range(0.94f, 1.07f));
@@ -45,6 +52,28 @@ namespace DutchGame
         public void PlayWin() => Play(_winClip, 0.45f, 1.0f);
         public void PlayLose() => Play(_loseClip, 0.45f, 1.0f);
         public void PlayDealerCheat() => Play(_cheatClip, 0.60f, 1.0f);
+
+        /// <summary>
+        /// Plays a single low, gravelly Inscryption-inspired syllable tick for the Dealer's typewriter dialogue.
+        /// </summary>
+        public void PlayDealerVoiceTick(DialogueTone tone = DialogueTone.Normal)
+        {
+            if (_voiceSource == null || _dealerVoiceClips == null || _dealerVoiceClips.Length == 0)
+                return;
+
+            AudioClip clip = _dealerVoiceClips[Random.Range(0, _dealerVoiceClips.Length)];
+            float basePitch = tone switch
+            {
+                DialogueTone.Cheat => 0.76f,
+                DialogueTone.Ominous => 0.88f,
+                DialogueTone.Mocking => 1.06f,
+                _ => 0.96f
+            };
+            float volume = tone == DialogueTone.Cheat ? 0.34f : 0.25f;
+
+            _voiceSource.pitch = basePitch + Random.Range(-0.07f, 0.07f);
+            _voiceSource.PlayOneShot(clip, volume);
+        }
 
         private void Play(AudioClip clip, float volume, float pitch)
         {
@@ -195,6 +224,54 @@ namespace DutchGame
             AudioClip clip = AudioClip.Create("DealerCheat", samples, 1, SampleRate, false);
             clip.SetData(data, 0);
             return clip;
+        }
+
+        private AudioClip[] CreateDealerVoiceClips()
+        {
+            float[] fundamentals = { 92f, 100f, 108f, 96f, 115f, 86f };
+            float[] formants = { 260f, 320f, 290f, 360f, 240f, 310f };
+            AudioClip[] clips = new AudioClip[fundamentals.Length];
+
+            for (int c = 0; c < fundamentals.Length; c++)
+            {
+                float duration = 0.058f;
+                int samples = (int)(SampleRate * duration);
+                float[] data = new float[samples];
+                System.Random rng = new System.Random(900 + c * 37);
+
+                float f0 = fundamentals[c];
+                float fFormant = formants[c];
+                float lpNoise = 0f;
+
+                for (int i = 0; i < samples; i++)
+                {
+                    float norm = i / (float)samples;
+                    float t = i / (float)SampleRate;
+
+                    // Smooth window with quick warm onset and natural syllable decay (no clicks)
+                    float env = Mathf.Sin(Mathf.PI * Mathf.Pow(norm, 0.72f));
+
+                    // Gravelly low fundamental with slight downward pitch bend
+                    float freq = f0 * (1f - norm * 0.14f);
+                    float glottal = Mathf.Sin(2f * Mathf.PI * freq * t)
+                                  + 0.45f * Mathf.Sin(2f * Mathf.PI * freq * 2f * t)
+                                  + 0.22f * Mathf.Sin(2f * Mathf.PI * fFormant * t);
+                    // Soft saturation for raspy timbre
+                    float voice = (float)System.Math.Tanh(glottal * 1.15f);
+
+                    // Filtered breath/rasp texture
+                    float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                    lpNoise = Mathf.Lerp(lpNoise, white, 0.14f);
+
+                    data[i] = (voice * 0.62f + lpNoise * 0.28f) * env * 0.72f;
+                }
+
+                AudioClip clip = AudioClip.Create($"DealerVoice_{c}", samples, 1, SampleRate, false);
+                clip.SetData(data, 0);
+                clips[c] = clip;
+            }
+
+            return clips;
         }
     }
 }

@@ -35,6 +35,7 @@ namespace DutchGame
         private bool _isHovered;
         private bool _isSelected;
         private bool _isLevitating;
+        private bool _isTutorialCue;
         private float _levitatePhase;
         private float _hoverLift;
         private Color _highlightColor = new Color(1f, 0.82f, 0.32f, 0.85f);
@@ -181,16 +182,24 @@ namespace DutchGame
             RefreshHighlight();
         }
 
+        public void SetTutorialCue(bool active, Color? color = null)
+        {
+            _isTutorialCue = active;
+            if (color.HasValue)
+                _highlightColor = color.Value;
+            RefreshHighlight();
+        }
+
         private void RefreshHighlight()
         {
             if (_outlineRenderer == null) return;
-            bool show = _isHovered || _isSelected || _highlightActive;
+            bool show = _isHovered || _isSelected || _highlightActive || _isTutorialCue;
             _outlineRenderer.enabled = show;
             if (show)
             {
                 if (_highlightMpb == null) _highlightMpb = new MaterialPropertyBlock();
                 _outlineRenderer.GetPropertyBlock(_highlightMpb);
-                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.25f);
+                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.6f);
                 _outlineRenderer.SetPropertyBlock(_highlightMpb);
             }
         }
