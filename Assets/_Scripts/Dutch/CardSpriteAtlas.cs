@@ -6,7 +6,8 @@ namespace DutchGame
     /// References all sliced sprites from the single CardsSpritesheet.png:
     /// - 4 suit symbols (Hearts, Diamonds, Clubs, Spades)
     /// - 13 rank glyphs (A, 2..10, J, Q, K)
-    /// - 4 center illustrations ONLY for Ace, Jack, Queen, King
+    /// - 1 CardFrontBase sprite (tło awersu karty)
+    /// - 3 center illustrations ONLY for Face Cards (Jack, Queen, King)
     /// - 1 CardBack sprite (rewers karty)
     /// </summary>
     [CreateAssetMenu(fileName = "CardSpriteAtlas", menuName = "Dutch/Card Sprite Atlas")]
@@ -24,8 +25,10 @@ namespace DutchGame
         [Header("13 Numbers / Letters (Index 0 = Ace, 1 = 2 ... 12 = King)")]
         public Sprite[] RankSprites = new Sprite[13];
 
-        [Header("Illustrations ONLY for Ace and Face Cards")]
-        public Sprite ArtAce;
+        [Header("Card Front Background (Tło awersu karty ze Spritesheetu)")]
+        public Sprite CardFrontBase;
+
+        [Header("Illustrations ONLY for Face Cards (Jack, Queen, King)")]
         public Sprite ArtJack;
         public Sprite ArtQueen;
         public Sprite ArtKing;
@@ -62,7 +65,6 @@ namespace DutchGame
         {
             return rank switch
             {
-                CardRank.Ace => ArtAce,
                 CardRank.Jack => ArtJack,
                 CardRank.Queen => ArtQueen,
                 CardRank.King => ArtKing,
