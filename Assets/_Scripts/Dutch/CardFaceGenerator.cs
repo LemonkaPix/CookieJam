@@ -138,29 +138,32 @@ namespace DutchGame
 
         private Texture2D BuildCardFaceTexture(CardData card)
         {
+            // Start fully transparent so rounded card corners from the spritesheet stay alpha = 0
             Color32[] dst = new Color32[CardWidth * CardHeight];
 
-            // 1. Fill warm ivory card stock with subtle aged border & dark edge
-            Color32 paper = _atlas != null ? (Color32)_atlas.CardPaperColor : new Color32(248, 244, 235, 255);
-            Color32 edgeShade = new Color32(226, 218, 202, 255);
-            Color32 redGold = new Color32(198, 152, 54, 255);
+            bool isFaceCard = card.Rank == CardRank.Jack || card.Rank == CardRank.Queen || card.Rank == CardRank.King;
 
-            for (int y = 0; y < CardHeight; y++)
+            // 1. Full-card background:
+            //    - Face cards (J, Q, K) use their own full-card art sprite (Art_Jack/Art_Queen/Art_King) directly (no double frame!)
+            //    - Ace & Number cards (A, 2..10) use CardFrontBase from the spritesheet
+            Sprite bgSprite = null;
+            if (_atlas != null && _sheetPixels != null)
             {
-                for (int x = 0; x < CardWidth; x++)
-                {
-                    // Subtle vignette near border
-                    int dx = Mathf.Min(x, CardWidth - 1 - x);
-                    int dy = Mathf.Min(y, CardHeight - 1 - y);
-                    int d = Mathf.Min(dx, dy);
-                    Color32 col = d < 10 ? edgeShade : paper;
+                bgSprite = isFaceCard
+                    ? (_atlas.GetCenterArtSprite(card.Rank) ?? _atlas.CardFrontBase)
+                    : _atlas.CardFrontBase;
+            }
 
-                    // Subtle gold highlight trim on Red Kings (0 points special card!)
-                    if (card.Rank == CardRank.King && card.IsRed && d >= 10 && d <= 15)
-                        col = redGold;
-
-                    dst[y * CardWidth + x] = col;
-                }
+            if (bgSprite != null)
+            {
+                BlitSprite(dst, bgSprite, CardWidth * 0.5f, CardHeight * 0.5f, CardWidth, CardHeight, Color.white, false);
+            }
+            else
+            {
+                // Fallback opaque paper if sprites are unassigned
+                Color32 paper = _atlas != null ? (Color32)_atlas.CardPaperColor : new Color32(248, 244, 235, 255);
+                for (int i = 0; i < dst.Length; i++)
+                    dst[i] = paper;
             }
 
             if (_atlas != null && _sheetPixels != null)
@@ -171,9 +174,9 @@ namespace DutchGame
 
                 // 2. Corner indices (top-left & rotated bottom-right)
                 // Unity Texture2D y=0 is bottom, y=CardHeight is top
-                float cornerX = 60f;
-                float cornerRankY = CardHeight - 72f;
-                float cornerSuitY = CardHeight - 148f;
+                float cornerX = 62f;
+                float cornerRankY = CardHeight - 74f;
+                float cornerSuitY = CardHeight - 150f;
                 float rankSize = card.Rank == CardRank.Ten ? 90f : 84f;
                 float cornerSuitSize = 60f;
 
@@ -185,11 +188,14 @@ namespace DutchGame
                 BlitSprite(dst, rankSprite, CardWidth - cornerX, CardHeight - cornerRankY, rankSize, rankSize, suitTint, true);
                 BlitSprite(dst, suitSprite, CardWidth - cornerX, CardHeight - cornerSuitY, cornerSuitSize, cornerSuitSize, Color.white, true);
 
-                // 3. Center area: either dynamic pips (2..10) OR center artwork (A, J, Q, K)
+                // 3. Center pips for Ace (1 large) and Numbers (2..10); Face cards already have their full artwork as background!
                 int rankVal = (int)card.Rank;
-                if (rankVal >= 2 && rankVal <= 10)
+                if (card.Rank == CardRank.Ace)
                 {
-                    // Dynamically generate N suit symbols in the center of the card
+                    BlitSprite(dst, suitSprite, CardWidth * 0.5f, CardHeight * 0.5f, 196f, 196f, Color.white, false);
+                }
+                else if (rankVal >= 2 && rankVal <= 10)
+                {
                     if (PipLayouts.TryGetValue(rankVal, out PipPos[] pips))
                     {
                         float centerX = CardWidth * 0.5f;
@@ -204,26 +210,6 @@ namespace DutchGame
                             float py = centerY + pips[i].Y * halfBoxH;
                             BlitSprite(dst, suitSprite, px, py, pipSize, pipSize, Color.white, pips[i].Inverted);
                         }
-                    }
-                }
-                else
-                {
-                    // Ace, Jack, Queen, King illustration from spritesheet
-                    Sprite artSprite = _atlas.GetCenterArtSprite(card.Rank);
-                    float artW = 326f;
-                    float artH = 548f;
-                    BlitSprite(dst, artSprite, CardWidth * 0.5f, CardHeight * 0.5f, artW, artH, Color.white, false);
-
-                    if (card.Rank == CardRank.Ace)
-                    {
-                        // Stamp large crisp suit symbol inside the ornate Ace medallion
-                        BlitSprite(dst, suitSprite, CardWidth * 0.5f, CardHeight * 0.5f, 152f, 152f, Color.white, false);
-                    }
-                    else
-                    {
-                        // For J, Q, K: stamp clear suit pips in the inner top-right & bottom-left corners of the court frame
-                        BlitSprite(dst, suitSprite, CardWidth * 0.5f + 106f, CardHeight * 0.5f + 196f, 54f, 54f, Color.white, false);
-                        BlitSprite(dst, suitSprite, CardWidth * 0.5f - 106f, CardHeight * 0.5f - 196f, 54f, 54f, Color.white, true);
                     }
                 }
             }
@@ -267,21 +253,34 @@ namespace DutchGame
                     float sx = sr.x + u * (sr.width - 1f);
 
                     Color src = SampleBilinear(sx, sy);
-                    if (src.a <= 0.004f) continue;
+                    float srcA = src.a * tint.a;
+                    if (srcA <= 0.004f) continue;
 
-                    src.r *= tint.r;
-                    src.g *= tint.g;
-                    src.b *= tint.b;
-                    float a = src.a * tint.a;
+                    float srcR = src.r * tint.r;
+                    float srcG = src.g * tint.g;
+                    float srcB = src.b * tint.b;
 
                     int idx = y * CardWidth + x;
                     Color32 bg = dst[idx];
-                    float invA = 1f - a;
+                    float bgA = bg.a / 255f;
+                    float outA = srcA + bgA * (1f - srcA);
 
-                    byte r = (byte)Mathf.Clamp(Mathf.RoundToInt((src.r * a + (bg.r / 255f) * invA) * 255f), 0, 255);
-                    byte g = (byte)Mathf.Clamp(Mathf.RoundToInt((src.g * a + (bg.g / 255f) * invA) * 255f), 0, 255);
-                    byte b = (byte)Mathf.Clamp(Mathf.RoundToInt((src.b * a + (bg.b / 255f) * invA) * 255f), 0, 255);
-                    dst[idx] = new Color32(r, g, b, 255);
+                    if (outA <= 0.0001f)
+                    {
+                        dst[idx] = new Color32(0, 0, 0, 0);
+                        continue;
+                    }
+
+                    float bgFactor = bgA * (1f - srcA);
+                    float outR = (srcR * srcA + (bg.r / 255f) * bgFactor) / outA;
+                    float outG = (srcG * srcA + (bg.g / 255f) * bgFactor) / outA;
+                    float outB = (srcB * srcA + (bg.b / 255f) * bgFactor) / outA;
+
+                    byte r = (byte)Mathf.Clamp(Mathf.RoundToInt(outR * 255f), 0, 255);
+                    byte g = (byte)Mathf.Clamp(Mathf.RoundToInt(outG * 255f), 0, 255);
+                    byte b = (byte)Mathf.Clamp(Mathf.RoundToInt(outB * 255f), 0, 255);
+                    byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(outA * 255f), 0, 255);
+                    dst[idx] = new Color32(r, g, b, a);
                 }
             }
         }
@@ -312,13 +311,9 @@ namespace DutchGame
             const int h = CardHeight;
             Color32[] pixels = new Color32[w * h];
 
-            // Primary path: read CardBack directly from the single CardsSpritesheet!
+            // Primary path: read CardBack directly from the single CardsSpritesheet (preserving transparent rounded corners!)
             if (_atlas != null && _atlas.CardBack != null && _sheetPixels != null)
             {
-                Color32 basePaper = (Color32)_atlas.CardPaperColor;
-                for (int i = 0; i < pixels.Length; i++)
-                    pixels[i] = basePaper;
-
                 BlitSprite(pixels, _atlas.CardBack, w * 0.5f, h * 0.5f, w, h, Color.white, false);
 
                 Texture2D sheetBackTex = new Texture2D(w, h, TextureFormat.RGBA32, true);
