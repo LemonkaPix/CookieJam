@@ -51,12 +51,17 @@ namespace DutchGame
         // Playback state & non-interrupting queue
         private struct QueuedDialogueLine
         {
+            public DealerDialogueTrigger? Trigger;
             public string Text;
             public DialogueTone Tone;
             public int Priority;
             public float ExtraHoldSeconds;
             public bool PersistUntilNext;
         }
+
+        public event Action<DealerDialogueTrigger?, DialogueTone, int> OnLineStarted;
+        public event Action OnAllLinesFinished;
+        public event Action OnVoiceTick;
 
         private const int MaxQueueSize = 2;
         private const float MinHoldWhenQueued = 1.15f;
@@ -76,6 +81,8 @@ namespace DutchGame
 
         public bool IsShowing => _isShowing;
         public bool IsTyping => _isTyping;
+        public bool HasQueuedLines => _queue.Count > 0;
+        public bool IsTypingOrQueued => _isTyping || _queue.Count > 0;
 
         private void Awake()
         {
@@ -207,7 +214,7 @@ namespace DutchGame
             if (entry.priority <= 2)
                 _lastAmbientShownTime = now;
 
-            EnqueueOrPlayLine(finalLine, entry.GetTone(), entry.priority, extraHoldSeconds, persistUntilNext);
+            EnqueueOrPlayLine(trigger, finalLine, entry.GetTone(), entry.priority, extraHoldSeconds, persistUntilNext);
             return true;
         }
 
@@ -217,7 +224,7 @@ namespace DutchGame
         public void SpeakCustom(string text, DialogueTone tone = DialogueTone.Normal, int priority = 4, float extraHoldSeconds = 0f, bool persistUntilNext = false)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
-            EnqueueOrPlayLine(text, tone, priority, extraHoldSeconds, persistUntilNext);
+            EnqueueOrPlayLine(null, text, tone, priority, extraHoldSeconds, persistUntilNext);
         }
 
         public void HideImmediately()
@@ -228,6 +235,7 @@ namespace DutchGame
                 StopCoroutine(_playRoutine);
                 _playRoutine = null;
             }
+            bool wasShowing = _isShowing;
             _isShowing = false;
             _isTyping = false;
             _currentPriority = 0;
@@ -237,6 +245,8 @@ namespace DutchGame
                 _panelGroup.alpha = 0f;
                 _panelGroup.gameObject.SetActive(false);
             }
+            if (wasShowing)
+                OnAllLinesFinished?.Invoke();
         }
 
         private string PickRandomLine(DealerDialogueTrigger trigger, string[] lines)
@@ -273,10 +283,11 @@ namespace DutchGame
             return lines[chosenIdx];
         }
 
-        private void EnqueueOrPlayLine(string text, DialogueTone tone, int priority, float extraHoldSeconds = 0f, bool persistUntilNext = false)
+        private void EnqueueOrPlayLine(DealerDialogueTrigger? trigger, string text, DialogueTone tone, int priority, float extraHoldSeconds = 0f, bool persistUntilNext = false)
         {
             QueuedDialogueLine item = new QueuedDialogueLine
             {
+                Trigger = trigger,
                 Text = text,
                 Tone = tone,
                 Priority = priority,
@@ -299,6 +310,7 @@ namespace DutchGame
         private void StartLinePlayback(QueuedDialogueLine item)
         {
             _currentPriority = item.Priority;
+            OnLineStarted?.Invoke(item.Trigger, item.Tone, item.Priority);
             _playRoutine = StartCoroutine(TypewriterRoutine(item.Text, item.Tone, item.ExtraHoldSeconds, item.PersistUntilNext));
         }
 
@@ -353,6 +365,7 @@ namespace DutchGame
                     if (voicedChars == 1 || voicedChars % Mathf.Max(1, _voiceTickCharStep) == 0)
                     {
                         _audio?.PlayDealerVoiceTick(tone);
+                        OnVoiceTick?.Invoke();
                     }
                 }
 
@@ -413,6 +426,7 @@ namespace DutchGame
             _isShowing = false;
             _currentPriority = 0;
             _playRoutine = null;
+            OnAllLinesFinished?.Invoke();
         }
 
         private void Update()

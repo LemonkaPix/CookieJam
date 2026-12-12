@@ -17,6 +17,15 @@ namespace DutchGame
     /// </summary>
     public enum DealerDialogueTrigger
     {
+        // 0. Opening Intro & Baggie Pouring Sequence
+        IntroWakeUpDarkFirst,
+        IntroWakeUpDarkReturning,
+        IntroBeforeEmerge,
+        IntroEmergeTutorial,
+        IntroEmergeSkipTutorial,
+        IntroPouringBaggies,
+        IntroGameBegins,
+
         // 1. Match & Round Start
         MatchStartFirst,
         MatchRematchAfterPlayerWin,
@@ -76,7 +85,9 @@ namespace DutchGame
         PlayerCallDutchEarly,
         DealerCallDutch,
 
-        // 9. Round Over
+        // 9. Round Over & Drug Penalty
+        DealerTakesDrugPenalty,
+        PlayerTakesDrugPenalty,
         RoundOverPlayerWin,
         RoundOverDealerFailedDutch,
         RoundOverDealerWin,

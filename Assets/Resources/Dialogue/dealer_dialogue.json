@@ -1,6 +1,90 @@
 {
   "entries": [
     {
+      "id": "IntroWakeUpDarkFirst",
+      "description": "Intro: Gracz pierwszy raz budzi się przy stole, widać tylko czerwone tęczówki Dealera w ciemności",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Otworzyłeś wreszcie oczy… <i>Głowa jeszcze ciężka, prawda?</i>",
+        "Budzisz się przy moim stole. <i>Nie ruszaj się za gwałtownie — wzrok zaraz wróci.</i>"
+      ]
+    },
+    {
+      "id": "IntroWakeUpDarkReturning",
+      "description": "Intro: Gracz wraca do stołu i budzi się w ciemności przed czerwonymi oczami Dealera",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Znowu otwierasz oczy przy moim stole… <i>Wiedziałam, że wrócisz.</i>",
+        "Kolejne przebudzenie w ciemności. <i>Tym razem wytrzymasz dłużej?</i>"
+      ]
+    },
+    {
+      "id": "IntroBeforeEmerge",
+      "description": "Intro: Tuż przed wyłonieniem się Dealera z mroku",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Widzisz tylko <color=red>czerwone oczy</color> w mroku i zastanawiasz się, gdzie trafiłeś… <i>Pozwól, że się przedstawię.</i>",
+        "Nie bój się ciemności. <i>Prawdziwe zagrożenie dopiero wychodzi z cienia.</i>"
+      ]
+    },
+    {
+      "id": "IntroEmergeTutorial",
+      "description": "Intro: Dealer wyłoniła się z mroku — gracz jeszcze nie przeszedł samouczka",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Nowa twarz przy stole. Zanim wysypię stawkę na sukno — <b><color=orange>nauczę cię zasad</color></b>. Jedna próbna runda, bez kar.",
+        "Pierwszy raz tutaj, co? Zanim zagramy o przytomność, <b><color=orange>przeprowadzę cię przez zasady</color></b>. Obserwuj uważnie."
+      ]
+    },
+    {
+      "id": "IntroEmergeSkipTutorial",
+      "description": "Intro: Dealer wyłoniła się z mroku — gracz już zna samouczek",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "Zasady już znasz. Oszczędźmy sobie wykładów — <i>przejdźmy od razu do stawki.</i>",
+        "Nie jesteś tu pierwszy raz. Wiesz, jak działa stół… <b><color=orange>czas przygotować kreski.</color></b>"
+      ]
+    },
+    {
+      "id": "IntroPouringBaggies",
+      "description": "Intro: Przed pierwszą rundą — wysypywanie kresek z 3 foliowych woreczków na głowę",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=orange>Po trzy woreczki na głowę.</color></b> Trzy dla ciebie, trzy dla mnie.",
+        "Patrz uważnie. <b><color=orange>Trzy foliowe woreczki</color></b> na stronę — dokładnie tyle, ile masz żyć przy tym stole."
+      ]
+    },
+    {
+      "id": "IntroGameBegins",
+      "description": "Intro: Po wysypaniu kresek — oficjalny start pierwszej rundy",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Przegrana runda to <b><color=red>jedna kreska</color></b>. Kto pierwszy odpadnie — przegrywa wszystko. <i>Rozdaję.</i>",
+        "Stawka leży na stole. Trzy szanse, zero litości. <b><color=orange>Zaczynajmy grę.</color></b>"
+      ]
+    },
+    {
       "id": "MatchStartFirst",
       "description": "Rozpoczęcie pierwszej partii (Runda 1)",
       "chance": 1.0,
@@ -603,6 +687,34 @@
         "<b>Wystarczy.</b> Jedna ostatnia tura dla ciebie.",
         "Dzwonek zabrzmiał. Pokaż, na co cię stać w ostatnim ruchu.",
         "To koniec zabawy. Masz <b>jedną szansę</b>, żeby mnie przebić."
+      ]
+    },
+    {
+      "id": "DealerTakesDrugPenalty",
+      "description": "Dealer przegrała rundę i zażywa karę (wciąga kreskę ze stołu)",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Umowa to umowa… <i>Dawaj tę kreskę.</i>",
+        "Przegrałam. Czas na <b><color=crimson>moją dawkę</color></b>.",
+        "Tym razem moja kolej… <shake>Wciągam.</shake>",
+        "Zasady obowiązują wszystkich. <i>Nawet szefową.</i>"
+      ]
+    },
+    {
+      "id": "PlayerTakesDrugPenalty",
+      "description": "Gracz przegrał rundę i Dealer każe mu zażyć karę (narkotyk)",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Przegrałeś. Wiesz, jaka jest kara… <b><color=red>Wciągaj.</color></b>",
+        "Twoja kolej na kreskę. <i>Nie każ mi powtarzać.</i>",
+        "Zasady stołu są proste: przegrywasz — <b><color=red>bierzesz dawkę</color></b>.",
+        "Na stół, głowa w dół. <b><color=crimson><shake>Bierz swoją karę.</shake></color></b>"
       ]
     },
     {

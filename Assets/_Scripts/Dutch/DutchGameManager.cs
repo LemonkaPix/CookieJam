@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -35,6 +36,9 @@ namespace DutchGame
         [SerializeField] private DutchHUD _hud;
         [SerializeField] private DutchAudio _audio;
         [SerializeField] private DealerDialogueSystem _dialogue;
+        [SerializeField] private DealerVisualController _dealerVisual;
+        [SerializeField] private TablePowderLines _powderLines;
+        [SerializeField] private PlayerIntoxicationFX _playerIntoxFX;
         [SerializeField] private Transform _cardsRoot;
 
         [Header("Table Geometry")]
@@ -47,6 +51,10 @@ namespace DutchGame
         private const int MaxLives = 3;
         private const int MaxHandSize = 7;
         private const int FailedDutchPenalty = 10;
+        private const string TutorialCompletedPrefKey = "Dutch_TutorialCompleted_v1";
+
+        private bool HasCompletedTutorial => PlayerPrefs.GetInt(TutorialCompletedPrefKey, 0) == 1;
+        private bool _suppressFirstRoundMatchStartDialogue;
 
         // Runtime card management
         private CardFaceGenerator _faceGenerator;
@@ -116,6 +124,8 @@ namespace DutchGame
         private CardEntity _hoveredCard;
         private bool _hoveredBell;
         private bool _hoveredRulesSheet;
+        private int _hoveredPowderLineIndex = -1;
+        private int _clickedPlayerPowderIndex = -1;
 
         private static readonly Color GoldHighlight = new Color(1f, 0.86f, 0.25f, 1f);
         private static readonly Color CyanHighlight = new Color(0.28f, 0.88f, 1f, 1f);
@@ -129,6 +139,41 @@ namespace DutchGame
             if (_audio == null) _audio = GetComponent<DutchAudio>() ?? gameObject.AddComponent<DutchAudio>();
             if (_dialogue == null) _dialogue = GetComponent<DealerDialogueSystem>() ?? FindAnyObjectByType<DealerDialogueSystem>() ?? gameObject.AddComponent<DealerDialogueSystem>();
             _dialogue.Initialize(_audio);
+            _dialogue.OnLineStarted += HandleDialogueLineStarted;
+            _dialogue.OnAllLinesFinished += HandleDialogueAllFinished;
+            _dialogue.OnVoiceTick += HandleDialogueVoiceTick;
+
+            if (_dealerVisual == null)
+            {
+                _dealerVisual = FindAnyObjectByType<DealerVisualController>();
+                if (_dealerVisual == null)
+                {
+                    GameObject dealerGo = new GameObject("DealerVisual");
+                    _dealerVisual = dealerGo.AddComponent<DealerVisualController>();
+                }
+            }
+            _dealerVisual.SetLives(_dealerLives, snapToIdle: true);
+
+            if (_powderLines == null)
+            {
+                _powderLines = FindAnyObjectByType<TablePowderLines>();
+                if (_powderLines == null)
+                {
+                    GameObject powderGo = new GameObject("TablePowderLines");
+                    _powderLines = powderGo.AddComponent<TablePowderLines>();
+                }
+            }
+
+            if (_playerIntoxFX == null)
+            {
+                _playerIntoxFX = FindAnyObjectByType<PlayerIntoxicationFX>();
+                if (_playerIntoxFX == null)
+                {
+                    GameObject fxGo = new GameObject("PlayerIntoxicationFX");
+                    _playerIntoxFX = fxGo.AddComponent<PlayerIntoxicationFX>();
+                }
+            }
+
             if (_hud == null) _hud = FindAnyObjectByType<DutchHUD>();
             if (_dutchBell == null) _dutchBell = FindAnyObjectByType<DutchBell>();
             if (_rulesSheet == null) _rulesSheet = FindAnyObjectByType<RulesSheet>();
@@ -170,14 +215,34 @@ namespace DutchGame
 
             SpawnDeckObjects();
             StackAllCardsOnDeckVisual();
-            _phase = GamePhase.StartupPrompt;
-            RefreshUI();
-            _hud?.ShowStartupTutorialPrompt();
+            _hud?.HideStartupTutorialPrompt();
+            StartCoroutine(OpeningSequenceRoutine());
         }
 
         private void OnDestroy()
         {
+            if (_dialogue != null)
+            {
+                _dialogue.OnLineStarted -= HandleDialogueLineStarted;
+                _dialogue.OnAllLinesFinished -= HandleDialogueAllFinished;
+                _dialogue.OnVoiceTick -= HandleDialogueVoiceTick;
+            }
             _faceGenerator?.Dispose();
+        }
+
+        private void HandleDialogueLineStarted(DealerDialogueTrigger? trigger, DialogueTone tone, int priority)
+        {
+            _dealerVisual?.OnDialogueStarted(trigger, tone, priority);
+        }
+
+        private void HandleDialogueAllFinished()
+        {
+            _dealerVisual?.ReturnToIdleIfNotMatchOver();
+        }
+
+        private void HandleDialogueVoiceTick()
+        {
+            _dealerVisual?.NotifyVoiceTick();
         }
 
         private void EnsureMaterials()
@@ -279,6 +344,250 @@ namespace DutchGame
             _dialogue.Trigger(trigger, ctx, force: true, persistUntilNext: true);
         }
 
+        private void MarkTutorialCompleted()
+        {
+            PlayerPrefs.SetInt(TutorialCompletedPrefKey, 1);
+            PlayerPrefs.Save();
+        }
+
+        [Button("DEBUG: Resetuj Samouczek (PlayerPrefs)")]
+        private void DebugResetTutorialFlag()
+        {
+            PlayerPrefs.DeleteKey(TutorialCompletedPrefKey);
+            PlayerPrefs.Save();
+            Debug.Log("[DutchGameManager] Zresetowano flagę ukończenia samouczka (Tutorial będzie odtworzony przy następnym starcie).");
+        }
+
+        [Button("DEBUG: Odtwórz Intro od nowa", EButtonEnableMode.Playmode)]
+        private void DebugReplayOpeningIntro()
+        {
+            if (!Application.isPlaying) return;
+            StopAllCoroutines();
+            StartCoroutine(OpeningSequenceRoutine());
+        }
+
+        /// <summary>
+        /// Full cinematic game opening:
+        /// 1) Player wakes up at the table (reverse of pass-out eye-closing effect)
+        /// 2) Dealer is hidden in darkness on the other side of the table — only glowing red irises visible + dialogue
+        /// 3) Dealer emerges from the darkness into the table light
+        /// 4) If player hasn't played the tutorial yet -> guided tutorial round (without powder lines)
+        /// 5) Before Round 1 -> 3 plastic baggies pour out 3 lines for Dealer & 3 lines for Player + dialogue -> Round 1 starts!
+        /// </summary>
+        private IEnumerator OpeningSequenceRoutine()
+        {
+            _phase = GamePhase.IntroSequence;
+            _isResolvingAction = true;
+            _isTutorialActive = false;
+            _suppressFirstRoundMatchStartDialogue = false;
+
+            bool needsTutorial = !HasCompletedTutorial;
+
+            ClearHover();
+            ClearTutorialCueHighlights();
+            _hud?.HideRoundOver();
+            _hud?.HideStartupTutorialPrompt();
+            _hud?.SetDutchBanner(false);
+            _hud?.SetTutorialUI(false);
+            _hud?.SetHoverHint("");
+            _dialogue?.HideImmediately();
+            StackAllCardsOnDeckVisual();
+
+            _playerLives = MaxLives;
+            _dealerLives = MaxLives;
+            _matchOver = false;
+            _powderLines?.HideAllLinesImmediate();
+
+            if (needsTutorial)
+                _rulesSheet?.SetHiddenForTutorial(true);
+            else
+                _rulesSheet?.EnsureVisibleOnTable();
+
+            _dealerVisual?.SetLives(MaxLives, snapToIdle: true);
+            _dealerVisual?.SetHiddenInDarknessImmediate();
+
+            // Dim table lamp while Dealer sits hidden in the shadows
+            if (_tableSpotLight != null)
+            {
+                _tableSpotLight.color = _spotNormalColor;
+                _tableSpotLight.intensity = _spotNormalIntensity * 0.28f;
+            }
+
+            // Start completely pitch-black with eyelids shut and camera slumped over the table
+            _playerIntoxFX?.SetEyesClosedImmediate();
+            _fpCamera?.SetWakeUpPoseImmediate(introPitchOffset: -23f);
+            RefreshUI();
+
+            // 1. Wake up at the table (eyes struggle open, camera lifts toward the glowing red irises in darkness)
+            _audio?.PlayWakeUpBreath();
+            _fpCamera?.PlayWakeUp(duration: 3.1f);
+            if (_playerIntoxFX != null)
+                yield return _playerIntoxFX.PlayWakeUp(speedScale: 1.0f);
+            else
+                yield return new WaitForSeconds(2.6f);
+
+            yield return new WaitForSeconds(0.35f);
+
+            // 2. Dealer speaks from the darkness — only her red irises are visible
+            TriggerDialogue(
+                needsTutorial ? DealerDialogueTrigger.IntroWakeUpDarkFirst : DealerDialogueTrigger.IntroWakeUpDarkReturning,
+                force: true
+            );
+            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.10f));
+
+            if (needsTutorial)
+            {
+                TriggerDialogue(DealerDialogueTrigger.IntroBeforeEmerge, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.85f));
+            }
+
+            // 3. Dealer emerges from the darkness as the table lamp warms up
+            const float emergeDuration = 2.3f;
+            _audio?.PlayDealerEmerge();
+            _dealerVisual?.PlayEmergeFromDarkness(emergeDuration);
+
+            if (_tableSpotLight != null)
+            {
+                float startInt = _tableSpotLight.intensity;
+                float elapsed = 0f;
+                while (elapsed < emergeDuration)
+                {
+                    elapsed += Time.deltaTime;
+                    float u = Mathf.Clamp01(elapsed / emergeDuration);
+                    float smooth = u * u * (3f - 2f * u);
+                    _tableSpotLight.intensity = Mathf.Lerp(startInt, _spotNormalIntensity, smooth);
+                    yield return null;
+                }
+                RestoreLampLighting();
+            }
+            else
+            {
+                yield return new WaitForSeconds(emergeDuration);
+            }
+
+            yield return new WaitForSeconds(0.28f);
+
+            // 4. First-time player -> guided tutorial; returning player -> straight to pouring lines & Round 1
+            if (needsTutorial)
+            {
+                TriggerDialogue(DealerDialogueTrigger.IntroEmergeTutorial, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.25f));
+
+                _fpCamera?.SetIntroLookOffset(0f, 1.0f);
+                yield return new WaitForSeconds(0.45f);
+                StartTutorialRound();
+                yield break;
+            }
+
+            TriggerDialogue(DealerDialogueTrigger.IntroEmergeSkipTutorial, force: true);
+            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.05f));
+
+            yield return StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: true));
+        }
+
+        /// <summary>
+        /// Pre-Round-1 ritual: pours 3 lines for the Dealer and 3 lines for the Player from 3 translucent plastic baggies,
+        /// delivers the kickoff dialogue, and deals Round 1.
+        /// </summary>
+        private IEnumerator PourBaggiesAndBeginRealMatchRoutine(bool playIntroGameBeginsDialogue)
+        {
+            _phase = GamePhase.IntroSequence;
+            _isResolvingAction = true;
+            _isTutorialActive = false;
+
+            ClearHover();
+            ClearTutorialCueHighlights();
+            _hud?.HideRoundOver();
+            _hud?.HideStartupTutorialPrompt();
+            _hud?.SetTutorialUI(false);
+            _hud?.SetDutchBanner(false);
+            _hud?.SetHoverHint("");
+            _dialogue?.SetElevatedForRoundOver(false);
+            _rulesSheet?.EnsureVisibleOnTable();
+
+            _roundNumber = 0;
+            _playerWins = 0;
+            _dealerWins = 0;
+            _playerTotalScore = 0;
+            _dealerTotalScore = 0;
+            _playerLives = MaxLives;
+            _dealerLives = MaxLives;
+            _matchOver = false;
+            _dealerCheatedEverInMatch = false;
+            _rulesReadThisMatch = false;
+            _dealerAI.Difficulty = DealerDifficulty.Shark;
+
+            RestoreLampLighting();
+            _dealerVisual?.SetLives(MaxLives, snapToIdle: true);
+            _dealerVisual?.SetFullyVisibleImmediate();
+            StackAllCardsOnDeckVisual();
+            _powderLines?.HideAllLinesImmediate();
+
+            // Gently frame the whole tabletop so all 3 baggies and all 6 poured lines are clearly visible
+            _fpCamera?.SetIntroLookOffset(-2f, 0.35f);
+            RefreshUI();
+
+            TriggerDialogue(DealerDialogueTrigger.IntroPouringBaggies, force: true);
+            yield return new WaitForSeconds(0.55f);
+
+            if (_powderLines != null)
+                yield return StartCoroutine(_powderLines.PlayPourLinesFromBaggiesRoutine(_audio));
+
+            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.45f));
+
+            // Restore full normal player camera control before dealing
+            _fpCamera?.SetIntroLookOffset(0f, 1.0f);
+
+            if (playIntroGameBeginsDialogue)
+            {
+                TriggerDialogue(DealerDialogueTrigger.IntroGameBegins, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.65f));
+                _suppressFirstRoundMatchStartDialogue = true;
+            }
+
+            StartNextRound();
+        }
+
+        private IEnumerator RematchSequenceRoutine(bool wasPassedOut)
+        {
+            _phase = GamePhase.IntroSequence;
+            _isResolvingAction = true;
+            _isTutorialActive = false;
+
+            ClearHover();
+            ClearTutorialCueHighlights();
+            _hud?.HideRoundOver();
+            _hud?.SetTutorialUI(false);
+            _hud?.SetHoverHint("");
+            _dialogue?.HideImmediately();
+            _dialogue?.SetElevatedForRoundOver(false);
+
+            _dealerVisual?.SetLives(MaxLives, snapToIdle: true);
+            _dealerVisual?.SetFullyVisibleImmediate();
+            StackAllCardsOnDeckVisual();
+            _powderLines?.HideAllLinesImmediate();
+
+            if (wasPassedOut)
+            {
+                // Player just passed out on the previous match — wake up smoothly back at the table
+                _fpCamera?.ResetIntoxication();
+                _fpCamera?.SetWakeUpPoseImmediate(introPitchOffset: -10f);
+                _audio?.PlayWakeUpBreath();
+                _fpCamera?.PlayWakeUp(duration: 2.0f);
+                if (_playerIntoxFX != null)
+                    yield return _playerIntoxFX.PlayWakeUp(speedScale: 1.45f);
+                else
+                    yield return new WaitForSeconds(1.8f);
+            }
+            else
+            {
+                _playerIntoxFX?.ResetEffects();
+                _fpCamera?.ResetIntoxication();
+            }
+
+            yield return StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: false));
+        }
+
         private void StartTutorialRound()
         {
             _hud?.HideStartupTutorialPrompt();
@@ -300,12 +609,20 @@ namespace DutchGame
             _matchOver = false;
             _dealerCheatedEverInMatch = false;
             _rulesReadThisMatch = false;
+            _powderLines?.HideAllLinesImmediate();
+            _playerIntoxFX?.ResetEffects();
+            _fpCamera?.ResetIntoxication();
+            _fpCamera?.SetIntroLookOffset(0f, 1.0f);
+            _dealerVisual?.SetFullyVisibleImmediate();
 
             StartNextRound();
         }
 
         private void StartRealMatchFromScratch()
         {
+            MarkTutorialCompleted();
+            StopAllCoroutines();
+
             _hud?.HideStartupTutorialPrompt();
             _hud?.SetTutorialUI(false);
             ClearTutorialCueHighlights();
@@ -318,8 +635,10 @@ namespace DutchGame
             _tutorialPlayerDrawCount = 0;
             _dealerAI.Difficulty = DealerDifficulty.Shark;
             _hasCompletedAnyMatch = false;
+            _playerIntoxFX?.ResetEffects();
+            _fpCamera?.ResetIntoxication();
 
-            ResetEntireMatch();
+            StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: true));
         }
 
         private void ClearTutorialCueHighlights()
@@ -447,22 +766,9 @@ namespace DutchGame
 
         private void ResetEntireMatch()
         {
-            _isTutorialActive = false;
-            _hud?.SetTutorialUI(false);
-            ClearTutorialCueHighlights();
-
-            _roundNumber = 0;
-            _playerWins = 0;
-            _dealerWins = 0;
-            _playerTotalScore = 0;
-            _dealerTotalScore = 0;
-            _playerLives = MaxLives;
-            _dealerLives = MaxLives;
-            _matchOver = false;
-            _dealerCheatedEverInMatch = false;
-            _rulesReadThisMatch = false;
-            _dialogue?.SetElevatedForRoundOver(false);
-            StartNextRound();
+            bool wasPassedOut = _playerLives <= 0;
+            StopAllCoroutines();
+            StartCoroutine(RematchSequenceRoutine(wasPassedOut));
         }
 
         private void StartNextRound()
@@ -472,6 +778,7 @@ namespace DutchGame
             _hud?.SetDutchBanner(false);
             _dialogue?.SetElevatedForRoundOver(false);
             ClearTutorialCueHighlights();
+            _dealerVisual?.SetLives(_dealerLives, snapToIdle: true);
 
             _roundNumber++;
             _playerStartsThisRound = _isTutorialActive || (_roundNumber % 2 == 1);
@@ -490,6 +797,9 @@ namespace DutchGame
             _matchThrowLockedThisTurn = false;
             _isResolvingAction = false;
             _pendingAbilityFromMatch = false;
+            _hoveredPowderLineIndex = -1;
+            _clickedPlayerPowderIndex = -1;
+            _powderLines?.SetPlayerLinesSelectable(false);
             _initialPeekedCards.Clear();
             _dealerInitialPeekCards.Clear();
             _dealerAI.ResetForRound();
@@ -552,7 +862,7 @@ namespace DutchGame
                 _playerHand.Add(pCard);
                 RepositionHand(_playerHand, true, 0.24f);
                 _audio?.PlayCardSlide();
-                yield return new WaitForSeconds(0.15f);
+                yield return new WaitForSeconds(0.23f);
 
                 CardEntity dCard = PopFromDeck();
                 dCard.Owner = CardOwner.DealerHand;
@@ -560,7 +870,7 @@ namespace DutchGame
                 _dealerHand.Add(dCard);
                 RepositionHand(_dealerHand, false, 0.24f);
                 _audio?.PlayCardSlide();
-                yield return new WaitForSeconds(0.15f);
+                yield return new WaitForSeconds(0.23f);
             }
 
             // Dealer memorizes its starting peek cards and visibly lifts them toward its side
@@ -591,7 +901,11 @@ namespace DutchGame
             }
             else if (_roundNumber == 1)
             {
-                if (!_hasCompletedAnyMatch)
+                if (_suppressFirstRoundMatchStartDialogue)
+                {
+                    _suppressFirstRoundMatchStartDialogue = false;
+                }
+                else if (!_hasCompletedAnyMatch)
                     TriggerDialogue(DealerDialogueTrigger.MatchStartFirst, force: true);
                 else if (_lastMatchPlayerWon)
                     TriggerDialogue(DealerDialogueTrigger.MatchRematchAfterPlayerWin, force: true);
@@ -627,7 +941,7 @@ namespace DutchGame
 
         private void UpdateDialogueIdleTimers()
         {
-            if (_isTutorialActive || _phase == GamePhase.StartupPrompt || (_rulesSheet != null && _rulesSheet.IsReading))
+            if (_isTutorialActive || _phase == GamePhase.IntroSequence || _phase == GamePhase.StartupPrompt || (_rulesSheet != null && _rulesSheet.IsReading))
                 return;
 
             bool anyInput = (Mouse.current != null && (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)) ||
@@ -670,7 +984,7 @@ namespace DutchGame
 
         private void HandleKeyboardShortcuts()
         {
-            if (Keyboard.current == null || _phase == GamePhase.StartupPrompt) return;
+            if (Keyboard.current == null || _phase == GamePhase.IntroSequence || _phase == GamePhase.StartupPrompt) return;
 
             if (Keyboard.current.hKey.wasPressedThisFrame)
             {
@@ -709,7 +1023,7 @@ namespace DutchGame
 
         private void HandleMouseHoverAndClick()
         {
-            if (Mouse.current == null || _mainCamera == null || _phase == GamePhase.StartupPrompt) return;
+            if (Mouse.current == null || _mainCamera == null || _phase == GamePhase.IntroSequence || _phase == GamePhase.StartupPrompt) return;
 
             bool leftClick = Mouse.current.leftButton.wasPressedThisFrame;
             bool rightClick = Mouse.current.rightButton.wasPressedThisFrame;
@@ -719,6 +1033,17 @@ namespace DutchGame
             {
                 if (leftClick || rightClick)
                     ToggleRulesSheet();
+                return;
+            }
+
+            // Round Over: click anywhere on the screen to advance to the next round / new match!
+            if (_phase == GamePhase.RoundOver && !_isResolvingAction)
+            {
+                if (leftClick)
+                {
+                    ClearHover();
+                    HandleNextRoundButton();
+                }
                 return;
             }
 
@@ -735,29 +1060,60 @@ namespace DutchGame
             CardEntity hitCard = null;
             bool hitBell = false;
             bool hitRules = false;
+            int hitPowderIndex = -1;
 
             if (Physics.Raycast(ray, out RaycastHit hit, 10f))
             {
-                hitCard = hit.collider.GetComponentInParent<CardEntity>();
-                if (hitCard != null)
+                if (_phase == GamePhase.PlayerDrugPenalty)
                 {
-                    // Always target the topmost card when hovering/clicking anywhere on the Deck or Discard stack
-                    if (hitCard.Owner == CardOwner.Deck)
-                        hitCard = GetTopDeck();
-                    else if (hitCard.Owner == CardOwner.Discard)
-                        hitCard = GetTopDiscard();
+                    PowderLineTarget powderTarget = hit.collider.GetComponentInParent<PowderLineTarget>();
+                    if (powderTarget != null && !powderTarget.IsDealer && _powderLines != null && _powderLines.IsLineAvailable(false, powderTarget.Index))
+                    {
+                        hitPowderIndex = powderTarget.Index;
+                    }
+                    else if (_rulesSheet != null && hit.collider.GetComponentInParent<RulesSheet>() == _rulesSheet)
+                    {
+                        hitRules = true;
+                    }
                 }
+                else
+                {
+                    hitCard = hit.collider.GetComponentInParent<CardEntity>();
+                    if (hitCard != null)
+                    {
+                        // Always target the topmost card when hovering/clicking anywhere on the Deck or Discard stack
+                        if (hitCard.Owner == CardOwner.Deck)
+                            hitCard = GetTopDeck();
+                        else if (hitCard.Owner == CardOwner.Discard)
+                            hitCard = GetTopDiscard();
+                    }
 
-                if (hitCard == null && _dutchBell != null && hit.collider.GetComponentInParent<DutchBell>() == _dutchBell)
-                    hitBell = true;
-                else if (hitCard == null && _rulesSheet != null && hit.collider.GetComponentInParent<RulesSheet>() == _rulesSheet)
-                    hitRules = true;
+                    if (hitCard == null && _dutchBell != null && hit.collider.GetComponentInParent<DutchBell>() == _dutchBell)
+                        hitBell = true;
+                    else if (hitCard == null && _rulesSheet != null && hit.collider.GetComponentInParent<RulesSheet>() == _rulesSheet)
+                        hitRules = true;
+                }
             }
 
             // Update hover visuals & hint text
-            UpdateHoverState(hitCard, hitBell, hitRules);
+            UpdateHoverState(hitCard, hitBell, hitRules, hitPowderIndex);
 
             if (!leftClick) return;
+
+            // Player drug penalty phase: clicking a highlighted powder line snorts it!
+            if (_phase == GamePhase.PlayerDrugPenalty)
+            {
+                if (hitRules)
+                {
+                    ToggleRulesSheet();
+                    return;
+                }
+                if (hitPowderIndex >= 0)
+                {
+                    _clickedPlayerPowderIndex = hitPowderIndex;
+                }
+                return;
+            }
 
             // Click on physical Rules Sheet on the table -> pick it up to read!
             if (hitRules)
@@ -805,15 +1161,26 @@ namespace DutchGame
                 _rulesSheet.SetHover(false);
                 _hoveredRulesSheet = false;
             }
+            if (_hoveredPowderLineIndex >= 0)
+            {
+                _hoveredPowderLineIndex = -1;
+                _powderLines?.SetHoveredPlayerLine(-1);
+            }
             _hud?.SetHoverHint("");
         }
 
-        private void UpdateHoverState(CardEntity hitCard, bool hitBell, bool hitRules)
+        private void UpdateHoverState(CardEntity hitCard, bool hitBell, bool hitRules, int hitPowderIndex)
         {
             if (_hoveredCard != null && _hoveredCard != hitCard)
                 _hoveredCard.SetHover(false);
 
             _hoveredCard = hitCard;
+
+            if (_hoveredPowderLineIndex != hitPowderIndex)
+            {
+                _hoveredPowderLineIndex = hitPowderIndex;
+                _powderLines?.SetHoveredPlayerLine(hitPowderIndex);
+            }
 
             if (_dutchBell != null)
             {
@@ -826,6 +1193,12 @@ namespace DutchGame
             {
                 _hoveredRulesSheet = hitRules;
                 _rulesSheet.SetHover(hitRules);
+            }
+
+            if (hitPowderIndex >= 0)
+            {
+                _hud?.SetHoverHint("Kreska — Kliknij LPM, aby wciągnąć");
+                return;
             }
 
             if (hitRules)
@@ -1851,6 +2224,7 @@ namespace DutchGame
                 // Dealer peeks at drawn card: front faces Dealer (+Z), back faces Player (-Z)
                 dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.56f), Quaternion.Euler(52f, 0f, 0f), 0.28f, 0.06f);
                 _audio?.PlayCardSlide();
+                _dealerVisual?.ShowHoldingCard(1.1f);
             }
 
             yield return new WaitForSeconds(0.75f);
@@ -1954,6 +2328,22 @@ namespace DutchGame
             }
         }
 
+        private IEnumerator WaitForDialogueTypingToFinish(float postTypePause = 0.2f, float maxWait = 10f)
+        {
+            // Wait a frame so any just-triggered dialogue starts its typewriter coroutine
+            yield return null;
+
+            float waited = 0f;
+            while (_dialogue != null && _dialogue.IsTypingOrQueued && waited < maxWait)
+            {
+                waited += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            if (postTypePause > 0f)
+                yield return new WaitForSeconds(postTypePause);
+        }
+
         private IEnumerator FlickerLampCrimsonRoutine()
         {
             if (_tableSpotLight == null) yield break;
@@ -1968,14 +2358,12 @@ namespace DutchGame
             yield return new WaitForSeconds(0.08f);
             _tableSpotLight.color = crimsonLight;
             _tableSpotLight.intensity = _spotNormalIntensity * 1.25f;
-            yield return new WaitForSeconds(0.35f);
-            RestoreLampLighting();
         }
 
         /// <summary>
         /// Shameless, open once-per-round cheat when Dealer is on its last life (1) while Player has >1 life.
         /// Never runs during Dutch! Always respects MaxHandSize = 5.
-        /// Picks the most devastating brazen move:
+        /// Reveals the cheat through Dealer's dialogue FIRST, then executes the physical card manipulation after the dialogue finishes typing:
         ///   1) Brazen Swap: steals Player's actual lowest card and shoves Dealer's worst card onto Player (no Jack!).
         ///   2) Sleeve Dig: shoves Dealer's worst card into the bottom of the Deck and pulls the lowest card in the Deck!
         ///   3) Illegal Dump + Hand Scramble: brazenly tosses Dealer's worst card onto Discard without matching and scrambles 2 Player cards!
@@ -2024,22 +2412,25 @@ namespace DutchGame
                 int pIdx = _playerHand.IndexOf(playerBest);
                 int dIdx = _dealerHand.IndexOf(dealerWorst);
 
+                // 1) Reveal the cheat via dialogue + red highlights BEFORE moving any cards
                 dealerWorst.FlashHighlight(RedHighlight, true);
                 playerBest.FlashHighlight(RedHighlight, true);
+                _hud?.SetPrompt("DEALER OSZUKUJE!", "Dealer bezczelnie zamienia swoją kartę na Twoją...");
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatBrazenSwap, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.45f));
+
                 _hud?.ShowToast(
-                    $"DEALER OSZUKUJE! Bezczelnie zabiera Twoją najlepszą kartę i wciska Ci swój śmieć!",
+                    "DEALER OSZUKUJE! Bezczelnie zabiera Twoją najlepszą kartę i wciska Ci swój śmieć!",
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
-                TriggerDialogue(DealerDialogueTrigger.DealerCheatBrazenSwap, force: true);
 
-                // Briefly lift both cards shamelessly in front of the player
-                dealerWorst.MoveTo(dealerWorst.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 180f), 0.25f, 0.04f);
-                playerBest.MoveTo(playerBest.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 0f), 0.25f, 0.04f);
+                // 2) Lift both cards shamelessly in front of the player, then swap them across the table
+                dealerWorst.MoveTo(dealerWorst.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 180f), 0.30f, 0.04f);
+                playerBest.MoveTo(playerBest.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 0f), 0.30f, 0.04f);
                 _audio?.PlayCardSlide();
-                yield return new WaitForSeconds(0.45f);
+                yield return new WaitForSeconds(0.55f);
 
-                // Swap them straight across the table
                 _playerHand[pIdx] = dealerWorst;
                 _dealerHand[dIdx] = playerBest;
                 dealerWorst.Owner = CardOwner.PlayerHand;
@@ -2050,10 +2441,10 @@ namespace DutchGame
                 _dealerAI.MemorizeCard(playerBest);
                 _dealerAI.NotePlayerPublicCard(dealerWorst);
 
-                RepositionHand(_playerHand, true, 0.42f);
-                RepositionHand(_dealerHand, false, 0.42f);
+                RepositionHand(_playerHand, true, 0.48f);
+                RepositionHand(_dealerHand, false, 0.48f);
                 _audio?.PlayCardPlace();
-                yield return new WaitForSeconds(0.65f);
+                yield return new WaitForSeconds(0.75f);
 
                 dealerWorst.FlashHighlight(Color.clear, false);
                 playerBest.FlashHighlight(Color.clear, false);
@@ -2074,35 +2465,37 @@ namespace DutchGame
                 }
 
                 CardEntity sleeveCard = _deck[bestDeckIdx];
-                _deck.RemoveAt(bestDeckIdx);
-
                 int dIdx = _dealerHand.IndexOf(dealerWorst);
+
+                // 1) Reveal the cheat via dialogue + red highlights BEFORE manipulating the deck
                 dealerWorst.FlashHighlight(RedHighlight, true);
                 sleeveCard.FlashHighlight(RedHighlight, true);
+                _hud?.SetPrompt("DEALER OSZUKUJE!", "Dealer chowa wysoką kartę pod talię i wyciąga niską z rękawa...");
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatSleeveDig, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.45f));
 
                 _hud?.ShowToast(
                     "DEALER OSZUKUJE! Wyciąga kartę z rękawa, a swoją wysoką wpycha pod talię!",
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
-                TriggerDialogue(DealerDialogueTrigger.DealerCheatSleeveDig, force: true);
 
-                // Shove Dealer's worst card to the bottom of the deck
+                // 2) Shove Dealer's worst card to the bottom of the deck and pull the lowest card into Dealer's hand
+                _deck.RemoveAt(bestDeckIdx);
                 dealerWorst.Owner = CardOwner.Deck;
                 dealerWorst.IsFaceUp = false;
                 _dealerAI.ForgetCard(dealerWorst);
                 _deck.Insert(0, dealerWorst);
-                dealerWorst.MoveTo(GetDeckSlotPosition(0), CardEntity.GetFlatRotation(false, 0f), 0.34f, 0.07f);
+                dealerWorst.MoveTo(GetDeckSlotPosition(0), CardEntity.GetFlatRotation(false, 0f), 0.40f, 0.07f);
 
-                // Pull the lowest deck card shamelessly into Dealer's hand
                 _dealerHand[dIdx] = sleeveCard;
                 sleeveCard.Owner = CardOwner.DealerHand;
                 sleeveCard.IsFaceUp = false;
                 _dealerAI.MemorizeCard(sleeveCard);
 
                 _audio?.PlayCardSlide();
-                RepositionHand(_dealerHand, false, 0.42f);
-                yield return new WaitForSeconds(0.75f);
+                RepositionHand(_dealerHand, false, 0.48f);
+                yield return new WaitForSeconds(0.85f);
 
                 // Tidy deck stack heights
                 for (int i = 0; i < _deck.Count; i++)
@@ -2114,23 +2507,28 @@ namespace DutchGame
             // CHEAT 3: ILLEGAL DUMP + PLAYER HAND SCRAMBLE
             else if (dealerWorst != null && _dealerHand.Count >= 2)
             {
+                // 1) Reveal the cheat via dialogue + red highlight BEFORE dumping & scrambling
                 dealerWorst.FlashHighlight(RedHighlight, true);
+                _hud?.SetPrompt("DEALER OSZUKUJE!", "Dealer nielegalnie wyrzuca kartę i miesza Twoje karty...");
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatIllegalDumpScramble, cardName: dealerWorst.Data.GetPolishName(), force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.45f));
+
                 _hud?.ShowToast(
                     $"DEALER OSZUKUJE! Bezczelnie wyrzuca {dealerWorst.Data.GetPolishName()} na stos i miesza Twoje karty!",
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
-                TriggerDialogue(DealerDialogueTrigger.DealerCheatIllegalDumpScramble, cardName: dealerWorst.Data.GetPolishName(), force: true);
 
+                // 2) Dump Dealer's worst card illegally onto discard
                 _dealerHand.Remove(dealerWorst);
                 _dealerAI.ForgetCard(dealerWorst);
-                PushToDiscard(dealerWorst, 0.32f);
-                RepositionHand(_dealerHand, false, 0.28f);
+                PushToDiscard(dealerWorst, 0.36f);
+                RepositionHand(_dealerHand, false, 0.32f);
                 _audio?.PlayCardPlace();
-                yield return new WaitForSeconds(0.42f);
+                yield return new WaitForSeconds(0.55f);
                 dealerWorst.FlashHighlight(Color.clear, false);
 
-                // Shamelessly scramble 2 of the Player's cards to ruin their memory!
+                // 3) Shamelessly scramble 2 of the Player's cards to ruin their memory!
                 if (_playerHand.Count >= 2)
                 {
                     int a = Random.Range(0, _playerHand.Count);
@@ -2142,8 +2540,8 @@ namespace DutchGame
 
                     (_playerHand[a], _playerHand[b]) = (_playerHand[b], _playerHand[a]);
                     _audio?.PlayCardSlide();
-                    RepositionHand(_playerHand, true, 0.38f);
-                    yield return new WaitForSeconds(0.55f);
+                    RepositionHand(_playerHand, true, 0.44f);
+                    yield return new WaitForSeconds(0.65f);
 
                     ca.FlashHighlight(Color.clear, false);
                     cb.FlashHighlight(Color.clear, false);
@@ -2151,6 +2549,7 @@ namespace DutchGame
             }
 
             RestoreLampLighting();
+            RefreshUI();
             yield return new WaitForSeconds(0.30f);
             _isResolvingAction = false;
         }
@@ -2167,9 +2566,55 @@ namespace DutchGame
             BeginPlayerTurn();
         }
 
+        // ==================== DEBUG INSPECTOR BUTTONS ====================
+
+        [Button("DEBUG: Instant Wygrana Rundy", EButtonEnableMode.Playmode)]
+        private void DebugInstantWinRound()
+        {
+            DebugForceRoundResult(playerWins: true);
+        }
+
+        [Button("DEBUG: Instant Przegrana Rundy", EButtonEnableMode.Playmode)]
+        private void DebugInstantLoseRound()
+        {
+            DebugForceRoundResult(playerWins: false);
+        }
+
+        private void DebugForceRoundResult(bool playerWins)
+        {
+            if (!Application.isPlaying) return;
+            if (_phase == GamePhase.IntroSequence || _phase == GamePhase.StartupPrompt || _phase == GamePhase.RoundOver || _phase == GamePhase.PlayerDrugPenalty)
+                return;
+
+            StopAllCoroutines();
+            ClearHover();
+            ClearTutorialCueHighlights();
+            RestoreLampLighting();
+            _powderLines?.SetPlayerLinesSelectable(false);
+
+            // Safely return any held card back to the deck so nothing is left floating
+            if (_heldCard != null)
+            {
+                _heldCard.Owner = CardOwner.Deck;
+                _heldCard.IsFaceUp = false;
+                _heldCard.SetLevitating(false);
+                _deck.Add(_heldCard);
+                _heldCard.SnapTo(GetDeckSlotPosition(_deck.Count - 1), CardEntity.GetFlatRotation(false));
+                _heldCard = null;
+            }
+
+            _jackSelectedOwnCard = null;
+            _queenPeekedCard = null;
+            _dutchCalled = true;
+            _dutchCalledByPlayer = playerWins;
+            _finalTurnPending = false;
+
+            StartCoroutine(ResolveRoundOverRoutine(debugForcePlayerWin: playerWins));
+        }
+
         // ==================== ROUND END & SCORING ====================
 
-        private IEnumerator ResolveRoundOverRoutine()
+        private IEnumerator ResolveRoundOverRoutine(bool? debugForcePlayerWin = null)
         {
             _phase = GamePhase.RoundOver;
             _isResolvingAction = true;
@@ -2198,7 +2643,7 @@ namespace DutchGame
             }
             RepositionHand(_dealerHand, false, 0.35f);
             _audio?.PlayCardSlide();
-            yield return new WaitForSeconds(0.65f);
+            yield return new WaitForSeconds(1.15f);
 
             int playerRaw = SumHand(_playerHand);
             int dealerRaw = SumHand(_dealerHand);
@@ -2209,7 +2654,12 @@ namespace DutchGame
             bool failedDutch = false;
 
             // Rule #1: Failed Dutch Penalty (+10 pts & caller loses round on tie or worse!)
-            if (_dutchCalledByPlayer)
+            if (debugForcePlayerWin.HasValue)
+            {
+                playerWonRound = debugForcePlayerWin.Value;
+                failedDutch = false;
+            }
+            else if (_dutchCalledByPlayer)
             {
                 if (playerRaw < dealerRaw)
                 {
@@ -2239,6 +2689,7 @@ namespace DutchGame
             // Tutorial is completely free — zero lives lost, zero match score recorded!
             if (_isTutorialActive)
             {
+                MarkTutorialCompleted();
                 ClearTutorialCueHighlights();
                 _hud?.SetTutorialUI(false);
 
@@ -2272,14 +2723,7 @@ namespace DutchGame
 
                 _isResolvingAction = false;
                 RefreshUI();
-                _hud?.ShowRoundOver(
-                    tutTitle,
-                    tutSubtitle,
-                    tutSb.ToString(),
-                    isMatchOver: false,
-                    primaryButtonLabel: "ZACZNIJ PRAWDZIWĄ GRĘ",
-                    hideResetButton: true
-                );
+                _hud?.SetHoverHint("Kliknij dowolne miejsce na ekranie, aby zacząć prawdziwą grę");
 
                 TriggerTutorialDialogue(playerWonRound
                     ? DealerDialogueTrigger.TutorialFinishWin
@@ -2302,6 +2746,96 @@ namespace DutchGame
             }
 
             _matchOver = (_playerLives <= 0 || _dealerLives <= 0);
+
+            // Losing side must snort one of their 3 powder lines from the table!
+            if (playerWonRound)
+            {
+                // Dealer speaks her post-loss line, then IMMEDIATELY leans down to snort as soon as she finishes speaking!
+                TriggerDialogue(DealerDialogueTrigger.DealerTakesDrugPenalty, playerScore: playerRaw, dealerScore: dealerRaw, force: true);
+                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.12f));
+
+                _dealerVisual?.SetLives(_dealerLives, snapToIdle: false);
+                Vector3 linePos = _powderLines != null
+                    ? _powderLines.ConsumeNextLine(isDealer: true, delayBeforeSnort: 0.18f, snortDuration: 1.35f)
+                    : Vector3.zero;
+
+                if (_dealerLives <= 0)
+                {
+                    // Final line! Dealer snorts it, staggers back in overdose, and collapses under the table!
+                    _dealerVisual?.PlayTakeDrugPenalty(snortDuration: 1.85f, recoverDuration: 0.5f, targetLineX: linePos.x);
+                    yield return new WaitForSeconds(0.18f);
+                    _audio?.PlayDrugSnort();
+                    yield return new WaitForSeconds(1.75f);
+
+                    _dealerVisual?.PlayCollapseUnderTable();
+                    yield return new WaitForSeconds(2.48f);
+                    _fpCamera?.TriggerShake(0.032f);
+                    _audio?.PlayPenalty();
+                    yield return new WaitForSeconds(0.45f);
+                }
+                else
+                {
+                    _dealerVisual?.PlayTakeDrugPenalty(snortDuration: 2.2f, recoverDuration: 1.7f, targetLineX: linePos.x);
+                    yield return new WaitForSeconds(0.18f);
+                    _audio?.PlayDrugSnort();
+                    yield return new WaitForSeconds(2.25f);
+                }
+            }
+            else
+            {
+                _dealerVisual?.SetLives(_dealerLives, snapToIdle: false);
+                TriggerDialogue(DealerDialogueTrigger.PlayerTakesDrugPenalty, playerScore: playerRaw, dealerScore: dealerRaw, force: true);
+                yield return new WaitForSeconds(0.45f);
+
+                // Player must click one of their highlighted powder lines on the table to snort it!
+                int chosenLineIndex = -1;
+                if (_powderLines != null && _powderLines.HasAnyAvailableLine(isDealer: false))
+                {
+                    _clickedPlayerPowderIndex = -1;
+                    _phase = GamePhase.PlayerDrugPenalty;
+                    _isResolvingAction = false;
+                    _powderLines.SetPlayerLinesSelectable(true);
+                    RefreshUI();
+
+                    while (_clickedPlayerPowderIndex < 0)
+                        yield return null;
+
+                    chosenLineIndex = _clickedPlayerPowderIndex;
+                    _isResolvingAction = true;
+                    _phase = GamePhase.RoundOver;
+                    _powderLines.SetPlayerLinesSelectable(false);
+                    ClearHover();
+                }
+
+                Vector3 linePos = _powderLines != null
+                    ? _powderLines.ConsumeLine(isDealer: false, index: chosenLineIndex, delayBeforeSnort: 0.35f, snortDuration: 1.25f)
+                    : Vector3.zero;
+                _fpCamera?.PlayPlayerDrugPenaltyAnimation(linePos.x, duration: 1.95f);
+                yield return new WaitForSeconds(0.28f);
+                _audio?.PlayDrugSnort();
+                yield return new WaitForSeconds(1.05f);
+
+                // Intoxication rush hits right as the player finishes inhaling!
+                int newPlayerStage = MaxLives - _playerLives;
+                _playerIntoxFX?.TriggerSnortRush(newPlayerStage);
+                _fpCamera?.TriggerSnortRush(newPlayerStage);
+
+                if (_playerLives <= 0)
+                {
+                    // Final line! Let the player clearly SEE themselves collapse onto the table BEFORE blacking out!
+                    yield return new WaitForSeconds(0.55f);
+                    _fpCamera?.TriggerPassOut();
+                    yield return new WaitForSeconds(1.30f);
+                    _fpCamera?.TriggerShake(0.028f);
+                    _audio?.PlayPenalty();
+                    _playerIntoxFX?.TriggerPassOut();
+                    yield return new WaitForSeconds(1.45f);
+                }
+                else
+                {
+                    yield return new WaitForSeconds(0.80f);
+                }
+            }
 
             string title;
             if (_matchOver)
@@ -2361,8 +2895,9 @@ namespace DutchGame
 
             _isResolvingAction = false;
             RefreshUI();
-            _hud?.SetPrompt(_matchOver ? "KONIEC MECZU" : "KONIEC RUNDY", "Wszystkie karty odkryte na stole.");
-            _hud?.ShowRoundOver(title, subtitle, sb.ToString(), isMatchOver: _matchOver);
+            _hud?.SetHoverHint(_matchOver
+                ? "Kliknij dowolne miejsce na ekranie, aby rozpocząć nowy mecz"
+                : "Kliknij dowolne miejsce na ekranie, aby przejść do następnej rundy");
 
             _dialogue?.SetElevatedForRoundOver(true);
             TriggerRoundOrMatchOverDialogue(playerWonRound, failedDutch, playerRaw, dealerRaw);
@@ -2377,14 +2912,8 @@ namespace DutchGame
 
                 if (_dealerLives <= 0)
                 {
-                    TriggerDialogue(
-                        _dealerCheatedEverInMatch
-                            ? DealerDialogueTrigger.MatchOverPlayerWinAfterCheat
-                            : DealerDialogueTrigger.MatchOverPlayerWin,
-                        playerScore: playerRaw,
-                        dealerScore: dealerRaw,
-                        force: true
-                    );
+                    // Dealer collapsed under the table — stays completely silent!
+                    _dialogue?.HideImmediately();
                 }
                 else
                 {
@@ -2715,6 +3244,13 @@ namespace DutchGame
                         "Dealer wykonuje swój ruch..."
                     );
                     break;
+
+                case GamePhase.PlayerDrugPenalty:
+                    _hud.SetPrompt(
+                        "PRZEGRAŁEŚ RUNDĘ — TWOJA KARA",
+                        "Kliknij podświetloną kreskę na stole ([LPM]), aby ją wciągnąć."
+                    );
+                    break;
             }
         }
 
@@ -2722,7 +3258,7 @@ namespace DutchGame
         {
             ClearTutorialCueHighlights();
 
-            if (!_isTutorialActive || _phase == GamePhase.RoundOver || _phase == GamePhase.StartupPrompt)
+            if (!_isTutorialActive || _phase == GamePhase.RoundOver || _phase == GamePhase.IntroSequence || _phase == GamePhase.StartupPrompt)
             {
                 _hud?.SetTutorialUI(false);
                 return;

@@ -62,6 +62,7 @@ namespace DutchGame
 
     public enum GamePhase
     {
+        IntroSequence,
         StartupPrompt,
         Dealing,
         InitialPeek,
@@ -75,6 +76,7 @@ namespace DutchGame
         PlayerAbilityQueenViewing,
         DealerTurn,
         Animating,
+        PlayerDrugPenalty,
         RoundOver
     }
 

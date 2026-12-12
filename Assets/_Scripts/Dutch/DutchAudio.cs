@@ -19,6 +19,11 @@ namespace DutchGame
         private AudioClip _winClip;
         private AudioClip _loseClip;
         private AudioClip _cheatClip;
+        private AudioClip _drugSnortClip;
+        private AudioClip _wakeUpClip;
+        private AudioClip _dealerEmergeClip;
+        private AudioClip _plasticRustleClip;
+        private AudioClip _powderPourClip;
         private AudioClip[] _dealerVoiceClips;
 
         private const int SampleRate = 44100;
@@ -41,6 +46,11 @@ namespace DutchGame
             _winClip = CreateChordClip(new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.65f);
             _loseClip = CreateChordClip(new[] { 311.13f, 293.66f, 233.08f }, 0.7f);
             _cheatClip = CreateCheatClip();
+            _drugSnortClip = CreateDrugSnortClip();
+            _wakeUpClip = CreateWakeUpClip();
+            _dealerEmergeClip = CreateDealerEmergeClip();
+            _plasticRustleClip = CreatePlasticRustleClip();
+            _powderPourClip = CreatePowderPourClip();
             _dealerVoiceClips = CreateDealerVoiceClips();
         }
 
@@ -52,6 +62,11 @@ namespace DutchGame
         public void PlayWin() => Play(_winClip, 0.45f, 1.0f);
         public void PlayLose() => Play(_loseClip, 0.45f, 1.0f);
         public void PlayDealerCheat() => Play(_cheatClip, 0.60f, 1.0f);
+        public void PlayDrugSnort() => Play(_drugSnortClip, 0.55f, Random.Range(0.95f, 1.05f));
+        public void PlayWakeUpBreath() => Play(_wakeUpClip, 0.45f, 1.0f);
+        public void PlayDealerEmerge() => Play(_dealerEmergeClip, 0.52f, 1.0f);
+        public void PlayPlasticRustle() => Play(_plasticRustleClip, 0.40f, Random.Range(0.93f, 1.08f));
+        public void PlayPowderPour() => Play(_powderPourClip, 0.42f, Random.Range(0.94f, 1.06f));
 
         /// <summary>
         /// Plays a single low, gravelly Inscryption-inspired syllable tick for the Dealer's typewriter dialogue.
@@ -222,6 +237,140 @@ namespace DutchGame
             }
 
             AudioClip clip = AudioClip.Create("DealerCheat", samples, 1, SampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private AudioClip CreateDrugSnortClip()
+        {
+            int samples = (int)(SampleRate * 0.55f);
+            float[] data = new float[samples];
+            System.Random rng = new System.Random(420);
+            float lp1 = 0f;
+            float lp2 = 0f;
+
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = i / (float)samples;
+                float t = i / (float)SampleRate;
+                // Sharp rising inhale breath envelope
+                float env = Mathf.Sin(Mathf.PI * Mathf.Pow(norm, 0.65f)) * Mathf.Exp(-norm * 1.4f);
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                // Band-pass breath hiss sweeping slightly upward
+                lp1 = Mathf.Lerp(lp1, white, Mathf.Lerp(0.18f, 0.42f, norm));
+                lp2 = Mathf.Lerp(lp2, lp1, 0.08f);
+                float breath = (lp1 - lp2) * 1.55f;
+                // Subtle low heartbeat thump at the tail as it hits
+                float thump = norm > 0.55f
+                    ? Mathf.Sin(2f * Mathf.PI * 58f * t) * Mathf.Exp(-(norm - 0.55f) * 12f) * 0.45f
+                    : 0f;
+                data[i] = Mathf.Clamp(breath * env * 0.85f + thump, -0.9f, 0.9f);
+            }
+
+            AudioClip clip = AudioClip.Create("DrugSnort", samples, 1, SampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private AudioClip CreateWakeUpClip()
+        {
+            int samples = (int)(SampleRate * 1.45f);
+            float[] data = new float[samples];
+            System.Random rng = new System.Random(515);
+            float lp = 0f;
+
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = i / (float)samples;
+                float t = i / (float)SampleRate;
+                // Muffled low-pass ringing fade + gentle deep waking exhale
+                float env = Mathf.Sin(Mathf.PI * Mathf.Pow(norm, 0.7f)) * Mathf.Exp(-norm * 0.8f);
+                float rumble = Mathf.Sin(2f * Mathf.PI * (62f - norm * 14f) * t) * 0.35f;
+                float ring = Mathf.Sin(2f * Mathf.PI * 1950f * t) * Mathf.Exp(-norm * 3.8f) * 0.045f;
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp = Mathf.Lerp(lp, white, 0.06f);
+                data[i] = Mathf.Clamp((rumble + lp * 0.55f + ring) * env, -0.8f, 0.8f);
+            }
+
+            AudioClip clip = AudioClip.Create("WakeUpBreath", samples, 1, SampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private AudioClip CreateDealerEmergeClip()
+        {
+            int samples = (int)(SampleRate * 1.75f);
+            float[] data = new float[samples];
+            System.Random rng = new System.Random(616);
+            float lp = 0f;
+
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = i / (float)samples;
+                float t = i / (float)SampleRate;
+                // Low eerie cello-like dark swell + subtle leather/shadow rustle
+                float env = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(norm / 0.35f)) *
+                            Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((norm - 0.55f) / 0.45f));
+                float sub = Mathf.Sin(2f * Mathf.PI * 55f * t) * 0.42f;
+                float fifth = Mathf.Sin(2f * Mathf.PI * 82.41f * t) * 0.25f;
+                float minor = Mathf.Sin(2f * Mathf.PI * 130.81f * t) * 0.14f;
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp = Mathf.Lerp(lp, white, 0.09f);
+                data[i] = Mathf.Clamp((sub + fifth + minor + lp * 0.18f) * env * 0.85f, -0.85f, 0.85f);
+            }
+
+            AudioClip clip = AudioClip.Create("DealerEmerge", samples, 1, SampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private AudioClip CreatePlasticRustleClip()
+        {
+            int samples = (int)(SampleRate * 0.34f);
+            float[] data = new float[samples];
+            System.Random rng = new System.Random(717);
+            float prev = 0f;
+
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = i / (float)samples;
+                // Crisp crinkled polyethylene bursts (high-passed noise modulated by crinkle impulses)
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                float hp = white - prev * 0.82f;
+                prev = white;
+
+                float crinkle = 0.35f + 0.65f * Mathf.Pow(Mathf.Abs(Mathf.Sin(norm * Mathf.PI * 7.5f)), 1.8f);
+                float env = Mathf.Sin(Mathf.PI * norm) * Mathf.Exp(-norm * 1.3f);
+                data[i] = Mathf.Clamp(hp * crinkle * env * 0.52f, -0.8f, 0.8f);
+            }
+
+            AudioClip clip = AudioClip.Create("PlasticRustle", samples, 1, SampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private AudioClip CreatePowderPourClip()
+        {
+            int samples = (int)(SampleRate * 0.44f);
+            float[] data = new float[samples];
+            System.Random rng = new System.Random(818);
+            float lp1 = 0f;
+            float lp2 = 0f;
+
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = i / (float)samples;
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                // Delicate sandy/granular sifting band-pass noise
+                lp1 = Mathf.Lerp(lp1, white, 0.45f);
+                lp2 = Mathf.Lerp(lp2, lp1, 0.18f);
+                float grain = (lp1 - lp2) * (0.7f + 0.3f * (float)rng.NextDouble());
+                float env = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(norm / 0.18f)) *
+                            Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((norm - 0.72f) / 0.28f));
+                data[i] = Mathf.Clamp(grain * env * 0.72f, -0.8f, 0.8f);
+            }
+
+            AudioClip clip = AudioClip.Create("PowderPour", samples, 1, SampleRate, false);
             clip.SetData(data, 0);
             return clip;
         }
