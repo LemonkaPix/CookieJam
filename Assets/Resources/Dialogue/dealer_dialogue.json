@@ -6,10 +6,9 @@
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
-      "tone": "ominous",
+      "tone": "normal",
       "lines": [
-        "Otworzyłeś wreszcie oczy… <i>Głowa jeszcze ciężka, prawda?</i>",
-        "Budzisz się przy moim stole. <i>Nie ruszaj się za gwałtownie — wzrok zaraz wróci.</i>"
+        "Oczy otwarte. Świetnie.\nSiedź prosto i nie zadawaj głupich pytań."
       ]
     },
     {
@@ -18,10 +17,9 @@
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
-      "tone": "ominous",
+      "tone": "normal",
       "lines": [
-        "Znowu otwierasz oczy przy moim stole… <i>Wiedziałam, że wrócisz.</i>",
-        "Kolejne przebudzenie w ciemności. <i>Tym razem wytrzymasz dłużej?</i>"
+        "Obudziłeś się. Nareszcie.\nNie przeciągajmy — wiesz, po co tu siedzisz."
       ]
     },
     {
@@ -30,10 +28,64 @@
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
-      "tone": "ominous",
+      "tone": "normal",
       "lines": [
-        "Widzisz tylko <color=red>czerwone oczy</color> w mroku i zastanawiasz się, gdzie trafiłeś… <i>Pozwól, że się przedstawię.</i>",
-        "Nie bój się ciemności. <i>Prawdziwe zagrożenie dopiero wychodzi z cienia.</i>"
+        "Moi ludzie zgarnęli cię z ulicy.\nTelefonu nie szukaj. Dziś gadasz ze mną."
+      ]
+    },
+    {
+      "id": "IntroHangar",
+      "description": "Miejsce i relacja z szefową",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Stary hangar, z dala od twojego rewiru.\nPoznajesz szefową? Dobrze. Nadal dla mnie robisz."
+      ]
+    },
+    {
+      "id": "IntroPoisonedSupply",
+      "description": "Zatruty towar",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Ktoś sypie <b><color=crimson>truciznę</color></b> do mojego towaru.\nLudzie trafiają do szpitala. A ja nie znoszę strat."
+      ]
+    },
+    {
+      "id": "IntroSuspect",
+      "description": "Podejrzenie wobec gracza, bez przesądzania winy",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Pchałeś tę partię. Miałeś do niej dostęp.\nWyrok jeszcze nie zapadł. Ale patrzę na ciebie."
+      ]
+    },
+    {
+      "id": "IntroCardWager",
+      "description": "Powód gry w karty zamiast natychmiastowej próby towaru",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Mogłam kazać ci to sprawdzić na miejscu i patrzeć.\nAle kasy mam dość, a nuda zabija. Zagramy w <b><color=gold>karty</color></b>."
+      ]
+    },
+    {
+      "id": "IntroStakes",
+      "description": "Wspólne ryzyko i warunek zwycięstwa",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Przegrany wciąga kreskę z tej partii. <b>Ja też.</b>\nKto pierwszy straci przytomność, przegrywa.\nWytrzymasz dłużej — wychodzisz."
       ]
     },
     {
@@ -44,8 +96,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Nowa twarz przy stole. Zanim wysypię stawkę na sukno — <b><color=orange>nauczę cię zasad</color></b>. Jedna próbna runda, bez kar.",
-        "Pierwszy raz tutaj, co? Zanim zagramy o przytomność, <b><color=orange>przeprowadzę cię przez zasady</color></b>. Obserwuj uważnie."
+        "Najpierw jedno rozdanie na próbę, bez kar.\nPotem nie chcę słyszeć, że czegoś nie zrozumiałeś."
       ]
     },
     {
@@ -54,10 +105,9 @@
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
-      "tone": "mocking",
+      "tone": "normal",
       "lines": [
-        "Zasady już znasz. Oszczędźmy sobie wykładów — <i>przejdźmy od razu do stawki.</i>",
-        "Nie jesteś tu pierwszy raz. Wiesz, jak działa stół… <b><color=orange>czas przygotować kreski.</color></b>"
+        "Zasady już znasz. Dobrze, szkoda czasu.\nPatrz na stół."
       ]
     },
     {
@@ -68,8 +118,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=orange>Po trzy woreczki na głowę.</color></b> Trzy dla ciebie, trzy dla mnie.",
-        "Patrz uważnie. <b><color=orange>Trzy foliowe woreczki</color></b> na stronę — dokładnie tyle, ile masz żyć przy tym stole."
+        "<b><color=white>Trzy kreski dla ciebie. Trzy dla mnie.</color></b>\nTa sama trefna partia. Nie pomyl strony stołu."
       ]
     },
     {
@@ -80,8 +129,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Przegrana runda to <b><color=red>jedna kreska</color></b>. Kto pierwszy odpadnie — przegrywa wszystko. <i>Rozdaję.</i>",
-        "Stawka leży na stole. Trzy szanse, zero litości. <b><color=orange>Zaczynajmy grę.</color></b>"
+        "Przegrana runda — jedna kreska. Trzecia kończy zabawę.\nZapowiada się długa, <b><color=white>biała noc</color></b>. Rozdaję."
       ]
     },
     {
@@ -92,11 +140,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Usiądź. Zobaczymy, ile warta jest twoja <b><color=orange>pamięć</color></b>.",
-        "Kolejny chętny do stołu. <i>Karty już czekają.</i>",
-        "<b><color=orange>Trzy życia.</color></b> Czysta gra… <i>dopóki nie zmusisz mnie do zmiany zdania.</i>",
-        "Nie mrugaj za często. Tutaj każda karta ma swoje miejsce.",
-        "Zaczynajmy. Stół uwielbia ludzi, którzy <i>wierzą</i> w swoją pamięć."
+        "Zobaczymy, czy głowę masz równie mocną co gadane.",
+        "Pilnuj swoich kart. Moich lepiej nie ruszaj."
+      ],
+      "warmedLines": [
+        "Nie mrugaj. Pierwsze rozdanie pokaże, ile jesteś wart.",
+        "Zaczynamy na poważnie. Zaskocz mnie."
+      ],
+      "intoxicatedLines": [
+        "Gość honorowy na miejscu? <i>Świetnie.</i> Zaczynajmy, skarbie.",
+        "Usiądź wygodnie, kochanie. Ta noc należy do nas."
       ]
     },
     {
@@ -107,10 +160,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Wracasz po więcej? Tym razem <color=red>nie będę taki łagodny</color>.",
-        "Raz ci się poszczęściło. Zobaczmy, czy potrafisz to powtórzyć.",
-        "Pamiętam poprzednią partię. <b>Nie zamierzam</b> jej powtarzać.",
-        "Zwycięzcy zawsze wracają do stołu. <i>I zawsze zostawiają tu wszystko.</i>"
+        "Fuks. Raz ci się udało.\nSiadaj — tym razem nie zamierzam odpuścić.",
+        "Wracasz po dokładkę? Masz tupet.\nDrugi raz nie wyjdziesz stąd z uśmiechem."
+      ],
+      "warmedLines": [
+        "Zasmakowało ci wygrywanie na moim stole?\n<i>Zobaczymy, na jak długo.</i>",
+        "Wróciłeś sprawdzić, czy to nie był przypadek? Lubię to."
+      ],
+      "intoxicatedLines": [
+        "Stęskniłeś się, kochanie?\nChodź. Tym razem nie wypuszczę cię tak łatwo.",
+        "Ograłeś mnie raz i wracasz po więcej?\n<i><color=pink>Bezczelny.</color></i> Siadaj, skarbie."
       ]
     },
     {
@@ -121,10 +180,16 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "Znowu ty? <i>Lubię graczy, którzy nie uczą się na błędach.</i>",
-        "Jeszcze jedna partia? Śmiało, stół zawsze jest <color=red>głodny</color>.",
-        "Poprzednim razem poszło <i>szybko</i>. Może teraz wytrzymasz dłużej.",
-        "Wracasz po rewanż. Zobaczymy, czy twoja pamięć wyzdrowiała."
+        "Ocknąłeś się? Nieźle cię złożyło.\nSiadaj. Może teraz wytrzymasz dłużej.",
+        "Znowu tu siedzisz.\nMasz słabą pamięć albo naprawdę lubisz przegrywać."
+      ],
+      "warmedLines": [
+        "Podniosłeś się i chcesz jeszcze raz?\n<i>Lubię takich upartych.</i> Rozdaję.",
+        "Ledwo wstałeś, a już ciągnie cię do stołu. Podziwiam."
+      ],
+      "intoxicatedLines": [
+        "Mój ulubiony masochista wrócił.\nRozgość się, skarbie. Zrobię ci miejsce.",
+        "Obudziłeś się specjalnie dla mnie, kochanie?\nChodź, jeszcze nie skończyliśmy się bawić."
       ]
     },
     {
@@ -135,10 +200,16 @@
       "cooldown": 5.0,
       "tone": "normal",
       "lines": [
-        "Nowe rozdanie. Tym razem <b>ty</b> otwierasz.",
-        "Runda <color=orange>{round}</color>. Pierwszy ruch należy do ciebie.",
-        "Świeże karty, <i>stara pamięć</i>. Zaczynaj.",
-        "Pokaż, co wymyślisz w tej rundzie."
+        "Runda <b>{round}</b>. Zaczynasz. Nie śpij.",
+        "Twój ruch. Zaskocz mnie czymś mądrym."
+      ],
+      "warmedLines": [
+        "Runda <b>{round}</b>. Masz pierwszeństwo, gościu.\nPokaż, czy jeszcze się trzymasz.",
+        "Dawaj pierwszy. Chcę zobaczyć, jak kombinujesz."
+      ],
+      "intoxicatedLines": [
+        "Runda <b>{round}</b>. Zaczynaj, kochanie.\n<i>Zabaw mnie jeszcze trochę.</i>",
+        "Twój ruch, skarbie. Dla mojego VIP-a zawsze pierwszy strzał."
       ]
     },
     {
@@ -149,10 +220,16 @@
       "cooldown": 5.0,
       "tone": "normal",
       "lines": [
-        "Runda <color=orange>{round}</color>. Tym razem <b>ja</b> nadaję tempo.",
-        "Moja kolej na otwarcie. <i>Obserwuj uważnie.</i>",
-        "Nowe karty na stole. Zaczynam <b>ja</b>.",
-        "Zobaczymy, jak poradzisz sobie, gdy to ja wykonam pierwszy ruch."
+        "Runda <b>{round}</b>. Ja otwieram. Patrz i się ucz.",
+        "Moja pierwsza. Postaraj się nadążyć."
+      ],
+      "warmedLines": [
+        "Teraz ja prowadzę.\nOczy szeroko — nie zwalniam tempa.",
+        "Runda <b>{round}</b>, mój start. Trzymasz się jeszcze?"
+      ],
+      "intoxicatedLines": [
+        "Teraz mamusia narzuca tempo.\n<i>Patrz na ręce, skarbie.</i> Na ręce.",
+        "Ja zaczynam, kochanie. Rozsiądź się i podziwiaj."
       ]
     },
     {
@@ -163,10 +240,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Zostało ci <b><color=red>jedno życie</color></b>. Jedna pomyłka i <shake>po tobie</shake>.",
-        "<b>Ostatnia szansa.</b> <i>Czujesz, jak ciężkie stały się karty?</i>",
-        "Nie masz już marginesu na błędy. <b>Skup się.</b>",
-        "<color=red>Jedno życie.</color> Zobaczymy, jak radzisz sobie pod presją."
+        "Została ci <b><color=crimson>jedna kreska</color></b>.\nJeden błąd i szorujesz twarzą po blacie.",
+        "Ostatnia szansa. Ręce ci już latają?"
+      ],
+      "warmedLines": [
+        "Ostatnia kreska. Ale hej — <i>nie padaj mi jeszcze.</i>\nDopiero zaczęłam się dobrze bawić.",
+        "Na krawędzi smakuje najlepiej, co?\nDaj z siebie wszystko. Kibicuję ci."
+      ],
+      "intoxicatedLines": [
+        "Jedna kreska, skarbie… <i>nie gaś mi się teraz.</i>\nKto inny dotrzyma mi dziś towarzystwa?",
+        "Oddychaj, kochanie. Oczy na mnie.\n<shake=1.2>Błagam, wytrzymaj jeszcze jedną rundę.</shake>"
       ]
     },
     {
@@ -177,10 +260,16 @@
       "cooldown": 0.0,
       "tone": "cheat",
       "lines": [
-        "Zaczynasz mnie <shake>irytować</shake>. <b><color=red>Koniec z grzeczną grą.</color></b>",
-        "Ostatnie życie… <i>Nie licz na to, że zagram <shake>czysto</shake>.</i>",
-        "Zasady są dla tych, którzy jeszcze mogą sobie pozwolić na porażkę.",
-        "Zapamiętaj jedną rzecz: to jest <b><color=red><shake=2.6>MÓJ</shake></color></b> stół."
+        "Nie przyzwyczajaj się do tej przewagi.\nTo nadal <b>mój</b> stół.",
+        "Jeszcze siedzę prosto. Gra się nie skończyła."
+      ],
+      "warmedLines": [
+        "Myślisz, że mnie masz?\n<i>Żartujesz sobie ze mnie.</i>",
+        "Spokojnie. Na moim terenie nie przegrywa się tak łatwo."
+      ],
+      "intoxicatedLines": [
+        "Dwie kreski i już patrzysz na mnie z góry?\n<i><color=pink>Urocze.</color></i> <shake=2.0>Zaraz cię sprowadzę na ziemię.</shake>",
+        "Nie przegram we własnym hangarze, skarbie.\n<shake=1.8>Od teraz zasady są… elastyczne.</shake>"
       ]
     },
     {
@@ -191,10 +280,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Oboje na krawędzi. <i><color=orange>Pięknie.</color></i>",
-        "Po <b><color=red>jednym życiu</color></b>. Wszystko rozstrzygnie się <shake>tutaj</shake>.",
-        "<b>Ostatnie rozdanie.</b> Niech wygra chłodniejsza głowa.",
-        "Jeden ruch dzieli nas od końca. <i>Zaczynajmy.</i>"
+        "<b><color=crimson>Po jednej kresce.</color></b>\nZero marginesu. Zaczynamy.",
+        "Ostatnie rozdanie. Koniec zabawy."
+      ],
+      "warmedLines": [
+        "Po jednej… czujesz ten puls?\nWłaśnie dla tej chwili tu siedzę.",
+        "Ktoś zaraz złoży głowę na blacie. Zróbmy z tego show."
+      ],
+      "intoxicatedLines": [
+        "<b><color=crimson>Po jednej kresce,</color></b> kochanie. Serce mi zaraz wyskoczy…\n<i><shake=1.5>Cudownie.</shake></i> Zobaczmy, kto pierwszy odpadnie.",
+        "Ty i ja, na samym skraju.\nNajlepszy wieczór od miesięcy, skarbie. <i>Nie zepsuj go.</i>"
       ]
     },
     {
@@ -205,10 +300,16 @@
       "cooldown": 20.0,
       "tone": "normal",
       "lines": [
-        "Patrz uważnie. <i>Drugiej darmowej szansy nie będzie.</i>",
-        "Zapamiętaj je dobrze. Reszta pozostanie w <b>ciemności</b>.",
-        "Tylko <b>dwie</b>. Tyle musi ci wystarczyć.",
-        "Nie patrz za długo — <i>to i tak nie zmieni ich wartości.</i>"
+        "Dwie karty. Zapamiętaj dobrze.",
+        "Patrz uważnie. Drugiej szansy nie dam."
+      ],
+      "warmedLines": [
+        "Kodujesz? Dobrze. Lubię, jak ktoś myśli.",
+        "Dwie karty. Zobaczymy, czy wytrzymasz własną głowę."
+      ],
+      "intoxicatedLines": [
+        "Zapamiętaj je ładnie, skarbie.\nNie będę ci potem szeptać do ucha.",
+        "Patrz na karty, kochanie. Na mnie zdążysz."
       ]
     },
     {
@@ -219,24 +320,36 @@
       "cooldown": 15.0,
       "tone": "mocking",
       "lines": [
-        "<b>Wystarczy.</b> Albo już zapamiętałeś, albo nie zapamiętasz wcale.",
-        "<i>Rysujesz sobie mapę?</i> Zakryj je i grajmy.",
-        "Możesz się na nie patrzeć do rana, ale tura sama się nie zacznie.",
-        "Odkładaj je. <i>Zaczynam się nudzić.</i>"
+        "Od gapienia się punktów nie ubędzie. Zakrywaj.",
+        "Dwie karty, a siedzisz nad nimi jak nad doktoratem. Ruchy."
+      ],
+      "warmedLines": [
+        "Już ci się symbole rozjeżdżają?\n<i>Śmiało,</i> zakrywaj. Zagramy.",
+        "No dalej, to tylko dwie karty. Nie każ mi czekać."
+      ],
+      "intoxicatedLines": [
+        "Kochanie, na te kartoniki patrzysz dłużej niż na mnie.\n<i>Zaczynam być zazdrosna.</i> Zakrywaj.",
+        "Rozpływasz się nad nimi, skarbie? Ruchy, bo stygnę."
       ]
     },
     {
       "id": "PlayerTakeLowFromDiscard",
       "description": "Gracz bierze bardzo niską kartę (0–2 pkt) z odkrytego stosu",
-      "chance": 0.70,
+      "chance": 0.7,
       "priority": 2,
       "cooldown": 8.0,
       "tone": "ominous",
       "lines": [
-        "Łakomy kąsek. <i>Zapamiętam, gdzie położyłeś <color=orange>{card}</color>.</i>",
-        "Bierzesz <b><color=orange>{card}</color></b> na oczach wszystkich? <i>Odważnie.</i>",
-        "Dobra karta. Szkoda, że teraz <b>ja też wiem</b>, gdzie leży.",
-        "Chciwość podpowiada ci ruch. Zobaczymy, czy się opłaci."
+        "<b>{card}</b>. Zapisane w głowie.",
+        "Fajna sztuka. Szkoda, że teraz wiem, gdzie leży."
+      ],
+      "warmedLines": [
+        "<b>{card}</b> idzie do ciebie…\nPilnuj tego miejsca. Mam długie palce.",
+        "Rzuciłeś się na nią od razu. Zapamiętam ten slot."
+      ],
+      "intoxicatedLines": [
+        "<b>{card}</b>? Schowaj grzecznie, skarbie.\n<i>I tak wiem dokładnie, gdzie szukać.</i>",
+        "Dla mojego gościa tylko najlepsze kąski.\n<i>Na razie</i> ją sobie potrzymaj."
       ]
     },
     {
@@ -247,24 +360,36 @@
       "cooldown": 12.0,
       "tone": "normal",
       "lines": [
-        "<i>Interesujący wybór.</i>",
-        "Naprawdę potrzebujesz <color=orange>{card}</color>? Ciekawe, co masz pod spodem.",
-        "Bierzesz ze stosu… czyli coś u ciebie mocno ciąży.",
-        "Dobrze wiedzieć, czego szukasz."
+        "<b>{card}</b>? To co za syf tam jeszcze trzymasz?",
+        "Bierzesz na widoku. Odważnie."
+      ],
+      "warmedLines": [
+        "<b>{card}</b> ci pasuje? Ciekawe, co tam chowasz.",
+        "Wszystko widzę. Pamiętaj o tym."
+      ],
+      "intoxicatedLines": [
+        "Proszę bardzo, skarbie. Częstuj się.\nLubię widzieć, po co sięgasz.",
+        "Bierzesz przy otwartej kurtynie, kochanie? <i>Śmiało.</i>"
       ]
     },
     {
       "id": "PlayerDiscardDrawnHigh",
       "description": "Gracz dobiera z talii wysoką kartę (10–13) i od razu ją wyrzuca",
-      "chance": 0.40,
+      "chance": 0.4,
       "priority": 1,
       "cooldown": 12.0,
       "tone": "normal",
       "lines": [
-        "<color=orange>{card}</color>… Nic dziwnego, że nie chcesz jej zatrzymać.",
-        "Ciężka karta. Słusznie, że leci na stos.",
-        "Nie tym razem. <i>Talia nie zawsze jest łaskawa.</i>",
-        "Brzydkie trafienie. Dobrze, że mogłeś to odrzucić."
+        "<b>{card}</b>. Tyle chociaż wiesz, żeby tego nie brać.",
+        "Śmieć na stos. Oczywisty ruch."
+      ],
+      "warmedLines": [
+        "<b>{card}</b> leci z powrotem. Szkoda, byłoby śmieszniej.",
+        "No tak, tego akurat nikt nie chce."
+      ],
+      "intoxicatedLines": [
+        "Mądry chłopak. Takie paskudztwa odkładamy.\n<i>Jeszcze trochę, a pogłaszczę cię po głowie.</i>",
+        "<b>{card}</b> precz. Dobry instynkt, kochanie."
       ]
     },
     {
@@ -275,10 +400,16 @@
       "cooldown": 10.0,
       "tone": "ominous",
       "lines": [
-        "Wyrzucasz <b><color=orange>{card}</color></b>? Albo masz idealną rękę, albo <i>nie wiesz, co robisz</i>.",
-        "Odrzucasz tak niską kartę… <i>Zaczynam się tobą interesować.</i>",
-        "Ciekawe. Co ty tam trzymasz, skoro <color=orange>{card}</color> ci nie wystarcza?",
-        "Śmiały gest. Albo <color=red>kosztowna pomyłka</color>."
+        "<b>{card}</b> leci na stos? Albo blefujesz, albo masz fuksa.",
+        "Odrzucasz taką kartę. Co ty tam masz pod ręką?"
+      ],
+      "warmedLines": [
+        "Serio? <b>{card}</b> to dla ciebie za dużo?\nOho… zaczynam się pocić.",
+        "Chwila. <b>{card}</b> na stos?\nAlbo jesteś genialny, albo właśnie odleciałeś."
+      ],
+      "intoxicatedLines": [
+        "Wybredny się zrobiłeś, kochanie.\n<b>{card}</b> nie wystarcza? <i>Pokaż mi, co tam kitrasz…</i>",
+        "Kręcisz nosem na taki prezent?\n<shake=1.2>Chyba naprawdę chcesz mi dziś dopiec.</shake>"
       ]
     },
     {
@@ -289,38 +420,56 @@
       "cooldown": 16.0,
       "tone": "normal",
       "lines": [
-        "<i>Nie przypadła ci do gustu?</i>",
-        "Kolejna karta na stos.",
-        "Szukasz czegoś lepszego. Rozumiem.",
-        "Pudło w talii."
+        "Nie pasuje? Dalej.",
+        "Pudło. Szukaj."
+      ],
+      "warmedLines": [
+        "Grzebiesz dalej. Czekasz na cud?",
+        "<b>{card}</b> odpada. Wybrednie."
+      ],
+      "intoxicatedLines": [
+        "Nie ta? Wymagający z ciebie chłopak.\n<i>Zawsze tak wybrzydzasz?</i>",
+        "Szukaj dalej, skarbie. Nigdzie mi się nie spieszy."
       ]
     },
     {
       "id": "PlayerSwapDiscardGoodCard",
       "description": "Gracz podmienia kartę i wyrzuca bardzo dobrą kartę (0–1 pkt) ze swojej ręki",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 3,
       "cooldown": 8.0,
       "tone": "mocking",
       "lines": [
-        "Wyrzucasz <b><color=orange>{card}</color></b> ze swojej ręki? <i>Pomyliły ci się miejsca?</i>",
-        "Oj… chyba zapomniałeś, gdzie leżała ta karta.",
-        "Oddajesz <color=orange>{card}</color> na stos? <i>Dziękuję za prezent.</i>",
-        "<b>Boli, prawda?</b> Pamięć lubi płatać figle."
+        "<b>{card}</b> na stos… serio? Gdzie ty masz głowę?",
+        "Piękny strzał w kolano. Dzięki."
+      ],
+      "warmedLines": [
+        "<i>Oj…</i> <b>{card}</b> leci na stos.\nNie mów, że towar już ci wyczyścił dysk.",
+        "Pomyliłeś miejsca, co? Udałabym, że nie widzę.\n<i>Ale nie umiem.</i>"
+      ],
+      "intoxicatedLines": [
+        "<b>{card}</b>? Oddajesz mi takie cacko za darmo?\n<i><color=pink>Jaki hojny.</color></i> Chcesz tu zostać na dłużej, skarbie?",
+        "Oj, głuptasie… właśnie wyrzuciłeś swój ratunek.\n<i>Słodkie, jak bardzo się przy mnie gubisz.</i>"
       ]
     },
     {
       "id": "PlayerSwapDiscardHighCard",
       "description": "Gracz pozbywa się wysokiej karty (11–13 pkt) z ręki przez podmianę",
-      "chance": 0.40,
+      "chance": 0.4,
       "priority": 1,
       "cooldown": 12.0,
       "tone": "normal",
       "lines": [
-        "Dobry ruch. Pozbyłeś się ciężaru.",
-        "<color=orange>{card}</color> znika z twojej strony stołu. <i>Sprytnie.</i>",
-        "Lżej na ręce, co?",
-        "Jednego kłopotu mniej."
+        "<b>{card}</b> z głowy. Wreszcie jakiś sensowny ruch.",
+        "Mniej balastu. Przynajmniej umiesz liczyć."
+      ],
+      "warmedLines": [
+        "Pozbywasz się śmieci. Dobrze, będzie ciekawsza końcówka.",
+        "<b>{card}</b> wylatuje. Zaczynasz grać czysto."
+      ],
+      "intoxicatedLines": [
+        "<i>Grzeczny chłopak.</i> <b>{card}</b> lepiej leży na stosie.",
+        "Ładnie sprzątasz u siebie, kochanie."
       ]
     },
     {
@@ -331,11 +480,16 @@
       "cooldown": 6.0,
       "tone": "normal",
       "lines": [
-        "<b>Bystre oko.</b>",
-        "Pamiętałeś. <i>Doceniam.</i>",
-        "Czysty zrzut. O jedną kartę mniej.",
-        "Nieźle. Jeszcze nie zgubiłeś wątku.",
-        "<color=lime>Trafione.</color> Zaczynasz grać jak należy."
+        "Trafione. Bez braw.",
+        "Pamiętasz. Przynajmniej tyle."
+      ],
+      "warmedLines": [
+        "<b>{card}</b> ląduje na stosie.\nMasz jeszcze trzeźwy łeb.",
+        "Okej, punkt dla ciebie. Zwinne ręce."
+      ],
+      "intoxicatedLines": [
+        "Brawo, kochanie! <i>Widzisz, jak pięknie ci idzie?</i>\nCoraz bardziej mi się tu podobasz.",
+        "Bystry jesteś… i nadal tu siedzisz.\nNie przerywaj, skarbie. Rozkręcasz mnie."
       ]
     },
     {
@@ -346,25 +500,36 @@
       "cooldown": 8.0,
       "tone": "ominous",
       "lines": [
-        "Prawie puste ręce… <i>Nie ciesz się zbyt wcześnie.</i>",
-        "Tyle ci zostało? Muszę <b>przyspieszyć</b>.",
-        "Zrobiło się <color=red>groźnie</color>. Zobaczymy, czy dowieziesz to do końca.",
-        "Im mniej masz kart, tym bardziej przykuwasz moją uwagę."
+        "Pusto u ciebie. Jeszcze nie otwieraj szampana.",
+        "Szybki jesteś. Zobaczymy, czy wystarczająco."
+      ],
+      "warmedLines": [
+        "No, no… robisz się groźny.\n<i>Wreszcie</i> krew szybciej krąży.",
+        "Już prawie czysto? Spokojnie, jeszcze nie wyszedłeś."
+      ],
+      "intoxicatedLines": [
+        "Już chcesz uciekać od stołu, skarbie?\n<i>Ranisz moje uczucia.</i> Dopiero się rozgrzałam.",
+        "<shake=1.3>Oho…</shake> prawie zero kart.\nChcesz mnie dziś naprawdę upokorzyć, kochanie?"
       ]
     },
     {
       "id": "PlayerMatchFail",
       "description": "Gracz pudłuje przy rzucaniu pasującej karty (+1 karta kary)",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 3,
       "cooldown": 4.0,
       "tone": "mocking",
       "lines": [
-        "<i>Pamięć zawodzi, co?</i>",
-        "To nie była ta karta. Weź kolejną <color=red>w prezencie</color>.",
-        "<b><color=red>Pudło.</color></b> A teraz ja też wiem, gdzie leży <color=orange>{card}</color>.",
-        "Chciwość i zła pamięć to <shake>zabójcze</shake> połączenie.",
-        "<color=red>Błąd.</color> Talia chętnie uzupełni twoją rękę."
+        "Pudło. <b>{card}</b> wraca.\nBierz karną i dzięki za darmowy podgląd.",
+        "Nie pasuje. Z taką pamięcią długo tu nie posiedzisz."
+      ],
+      "warmedLines": [
+        "<b>{card}</b>? <i>Heh, nie tym razem.</i>\nBierz kartę. Towar już ci miesza w głowie?",
+        "Aj, za szybko. <b>{card}</b> zostaje w mojej pamięci.\nDobieraj i skup się, bo zaraz padniesz."
+      ],
+      "intoxicatedLines": [
+        "<i>Tsk, tsk.</i> <b>{card}</b>, skarbie.\nGrzeczny chłopak sam mi wszystko pokazuje. Dobieraj.",
+        "Pomyliłeś karty… czy znowu patrzyłeś nie tam, gdzie trzeba?\n<i><color=pink>Biedactwo.</color></i> Bierz karną, kochanie."
       ]
     },
     {
@@ -375,10 +540,16 @@
       "cooldown": 5.0,
       "tone": "mocking",
       "lines": [
-        "<b><color=red>Siedem kart…</color></b> Ręce pełne śmieci. Na tę turę wystarczy.",
-        "Więcej już nie uniesiesz. Zostaw ten stos w spokoju.",
-        "Pełny stół po twojej stronie. Wygląda to… <i>żałośnie</i>.",
-        "<b>Limit kart.</b> Może następnym razem najpierw pomyślisz."
+        "<b>Siedem kart.</b> Koniec zgadywania w tej turze.",
+        "Pełny stół. Grasz w Dutch czy układasz pasjansa?"
+      ],
+      "warmedLines": [
+        "Siedem kart, ręce precz.\nLitości, daj sobie szansę przeżyć tę rundę.",
+        "Limit dobity. W tej turze już nic nie zrzucisz."
+      ],
+      "intoxicatedLines": [
+        "<i>Stop, stop, skarbie!</i> Siedem to limit.\nKolekcjonujesz je, żeby zostać ze mną do rana?",
+        "Więcej ci się nie zmieści, kochanie.\nRęce na stół i kończ tę katastrofę."
       ]
     },
     {
@@ -389,24 +560,36 @@
       "cooldown": 8.0,
       "tone": "normal",
       "lines": [
-        "<b><color=lightblue>Walet.</color></b> Wybieraj — <i>ciekawe, co mi oddasz.</i>",
-        "Zamiana w ciemno. Zobaczymy, kto na tym straci.",
-        "Chcesz sięgnąć po moje karty? <i>Proszę bardzo.</i>",
-        "Śmiało. Przekonajmy się, czy masz wyczucie."
+        "Walet. Jedna twoja, jedna moja. W ciemno.",
+        "Zamiana. Nie licz na fuksa."
+      ],
+      "warmedLines": [
+        "Oho, Walet. Wyciągasz łapy po moje?\nŚmiało. Tym razem pozwalam.",
+        "Wymiana w ciemno. Zobaczymy, czy masz rękę do ryzyka."
+      ],
+      "intoxicatedLines": [
+        "Chcesz się ze mną wymienić, kochanie?\nWybierz swoją, potem moją. <i>Tylko delikatnie.</i>",
+        "Walet daje ci przepustkę na moją stronę, skarbie.\nCiekawe, co wybierzesz."
       ]
     },
     {
       "id": "PlayerAbilityJackAfterSwap",
       "description": "Gracz zakończył zamianę Waletem (neutralna)",
-      "chance": 0.50,
+      "chance": 0.5,
       "priority": 2,
       "cooldown": 8.0,
       "tone": "normal",
       "lines": [
-        "<i>Interesująca wymiana.</i>",
-        "Ciekawe, czy będziesz z tego zadowolony na koniec rundy.",
-        "Dobrze. Teraz żadne z nas nie śpi spokojnie.",
-        "Przesunięte. Zobaczymy, kto zrobił lepszy interes."
+        "Załatwione. Zaraz się okaże, kto wtopił.",
+        "Gotowe. Oby było warto."
+      ],
+      "warmedLines": [
+        "No i zamienione. Dobre przeczucie czy strzał na ślepo?",
+        "Ciekawy wybór. Zobaczymy na końcu."
+      ],
+      "intoxicatedLines": [
+        "Zadowolony z wymiany, skarbie?\n<i>Nie powiem ci, co właśnie wziąłeś.</i>",
+        "Lubię takie małe sekrety między nami, kochanie."
       ]
     },
     {
@@ -417,24 +600,36 @@
       "cooldown": 5.0,
       "tone": "mocking",
       "lines": [
-        "<i>Heh…</i> Jeśli myślisz, że to był dobry interes, <b>poczekaj na odkrycie</b>.",
-        "Dziękuję. Naprawdę nie musiałeś być aż tak <i>hojny</i>.",
-        "<b>Cudowna zamiana.</b> <i>Dla mnie, rzecz jasna.</i>",
-        "Czasem ślepy los uśmiecha się wyłącznie do stołu."
+        "O… dzięki. Interes życia.\n<i>Dla mnie.</i>",
+        "I ty niby handlujesz na mojej ulicy?\nWłaśnie się okradłeś."
+      ],
+      "warmedLines": [
+        "<i>Haha, nie wierzę!</i> Naprawdę mi to oddałeś?\nZatrzymam na pamiątkę.",
+        "Wspaniała wymiana. Będziesz płakał, jak ją odkryjesz."
+      ],
+      "intoxicatedLines": [
+        "<i><color=pink>Och, jaki dżentelmen!</color></i> Najlepsze dla szefowej.\nTrzymaj ten mój złom, kochanie. Zasłużyłeś.",
+        "Błagam, przestań być aż tak miły, bo się wzruszę.\nFatalny interes, skarbie. <i>Uwielbiam to.</i>"
       ]
     },
     {
       "id": "PlayerAbilityJackStoleGood",
       "description": "Gracz ukradł Waletem bardzo dobrą kartę Dealera (<=2)",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 3,
       "cooldown": 6.0,
       "tone": "ominous",
       "lines": [
-        "…Zabrałeś <b>dokładnie tę</b>, której nie chciałem oddać.",
-        "Szczęśliwy strzał. <color=red>Zapamiętam to.</color>",
-        "Nieźle. Trafiłeś w czuły punkt.",
-        "<shake>Oddawaj…</shake> <i>Cóż, przynajmniej na razie jest twoja.</i>"
+        "…Ładnie trafiłeś. Tę akurat chciałam zostawić.",
+        "Zabrałeś mi najlepszą. Zapisuję."
+      ],
+      "warmedLines": [
+        "Bezczelny. Prosto z mojej ręki.\n<i>Podoba mi się ta odwaga.</i>",
+        "Auć. W samo sedno. Masz nosa, przyznam."
+      ],
+      "intoxicatedLines": [
+        "<i>Hej!</i> Kradniesz prosto sprzed nosa swojej szefowej?\n<shake=1.5>Niegrzeczny chłopak.</shake> Odegram się.",
+        "Wiesz dokładnie, gdzie włożyć ręce, skarbie.\nSzkoda, że właśnie mnie tym wkurzyłeś."
       ]
     },
     {
@@ -445,10 +640,16 @@
       "cooldown": 8.0,
       "tone": "mocking",
       "lines": [
-        "<i>Już zapomniałeś</i>, co trzymasz pod własnym nosem?",
-        "Odświeżasz pamięć? Mądrze.",
-        "<color=magenta>Dama</color> na własną kartę… Niepewność cię zjada.",
-        "Zaglądaj. Przynajmniej jedną tajemnicę mniej."
+        "Sprawdzasz swoje? Dziury w pamięci?",
+        "Bezpiecznie. Aż do znudzenia."
+      ],
+      "warmedLines": [
+        "Już nie pamiętasz, co masz pod nosem?\nNo zerknij, nie będę się śmiać.",
+        "Ostrożny ruch. Szkoda, wolałabym, żebyś zajrzał do mnie."
+      ],
+      "intoxicatedLines": [
+        "Wyleciało z główki, kochanie?\nZajrzyj sobie. <i>Tym razem skup się na karcie.</i>",
+        "Sprawdzaj, skarbie. Dobrze ci zrobi chwila pewności."
       ]
     },
     {
@@ -459,24 +660,36 @@
       "cooldown": 8.0,
       "tone": "ominous",
       "lines": [
-        "<i>Ciekawski…</i> Podoba ci się to, co widzisz?",
-        "Zaglądasz mi w karty. Mam nadzieję, że cię to zmartwiło.",
-        "Patrz, ile chcesz. I tak nie powstrzymasz nieuniknionego.",
-        "Teraz znasz jeden z moich <b><color=magenta>sekretów</color></b>."
+        "Jedna karta. I zabieraj wzrok.",
+        "Patrz sobie. Tyle ci wolno."
+      ],
+      "warmedLines": [
+        "Ciekawski. Podglądasz szefową?\nNo, i jak wrażenia?",
+        "Łap jeden sekret. Ciekawe, co z nim zrobisz."
+      ],
+      "intoxicatedLines": [
+        "Podoba ci się to, co widzisz, skarbie?\n<i>Tylko jedna.</i> Na resztę musisz sobie zasłużyć.",
+        "Podglądasz mnie, kochanie? <i>Ależ proszę bardzo.</i>"
       ]
     },
     {
       "id": "PlayerAbilitySkipped",
       "description": "Gracz pomija przywilej Waleta lub Damy",
-      "chance": 0.80,
+      "chance": 0.8,
       "priority": 2,
       "cooldown": 8.0,
       "tone": "normal",
       "lines": [
-        "Rezygnujesz z przewagi? <i>Twój wybór.</i>",
-        "Nie chcesz mieszać na stole? Ostrożnie.",
-        "Pomijasz przywilej. Albo ufasz swojej ręce, albo <i>się boisz</i>.",
-        "Jak chcesz. Mnie to tylko ułatwia sprawę."
+        "Odpuściłeś? Twoja strata.",
+        "Nie chcesz skorzystać? Dobra, mi pasuje."
+      ],
+      "warmedLines": [
+        "Taki pewny siebie czy po prostu pękasz?",
+        "Oddajesz przewagę za darmo. Interesujące."
+      ],
+      "intoxicatedLines": [
+        "Odmawiasz darmowej zabawy, kochanie?\n<i>Nie bądź taki sztywny.</i>",
+        "Możesz, a nie chcesz? Dajesz mi fory, skarbie?"
       ]
     },
     {
@@ -487,10 +700,16 @@
       "cooldown": 6.0,
       "tone": "normal",
       "lines": [
-        "<b><color=lightblue>Walet.</color></b> Zamieńmy się.",
-        "Ta karta będzie lepiej leżeć po <b>mojej</b> stronie.",
-        "Pozwól, że <i>pożyczę</i> jedną z twoich kart.",
-        "Czas trochę namieszać w twoich planach."
+        "Walet. Zamieniamy się.",
+        "Ta leci do mnie. Bez dyskusji."
+      ],
+      "warmedLines": [
+        "Pożyczę sobie tę. Nie rób takiej miny.",
+        "Mała zamiana. Zobaczymy, co ci wyszarpałam."
+      ],
+      "intoxicatedLines": [
+        "Oddaj mi tę, skarbie. <i>Ładnie się dziel z szefową.</i>",
+        "Zamieniamy się, kochanie. Zamknij oczy i zaufaj mi."
       ]
     },
     {
@@ -501,10 +720,16 @@
       "cooldown": 5.0,
       "tone": "mocking",
       "lines": [
-        "Pamiętasz tę dobrą kartę, którą schowałeś? <b><color=orange>Teraz jest moja.</color></b>",
-        "Wiedziałem, że to trzymasz. <b>Biorę ją.</b>",
-        "Szkoda byłoby zostawić taką perłę po twojej stronie.",
-        "<i>Dziękuję za przechowanie jej dla mnie.</i>"
+        "Pamiętałam, gdzie ją wsadziłeś. Moja.",
+        "Dzięki za przechowanie. Odbieram."
+      ],
+      "warmedLines": [
+        "Myślałeś, że zapomniałam?\n<i>Urocze.</i> Ta idzie do mnie.",
+        "Tak ładnie jej pilnowałeś… specjalnie dla mnie."
+      ],
+      "intoxicatedLines": [
+        "Zabrałam ci ulubioną zabawkę, kochanie.\n<i>No nie dąsaj się.</i> U mnie będzie bezpieczniejsza.",
+        "Widziałam ją od początku, skarbie.\n<color=gold>Królowa bierze, co najlepsze.</color>"
       ]
     },
     {
@@ -515,10 +740,16 @@
       "cooldown": 8.0,
       "tone": "normal",
       "lines": [
-        "Przypomnijmy sobie, co tu mam…",
-        "Sprawdźmy tę jedną niewiadomą.",
-        "<b><color=magenta>Dama.</color></b> Lubię wiedzieć, na czym stoję.",
-        "<i>Ach… dobrze wiedzieć.</i>"
+        "Sprawdzam swoją.",
+        "Moment. Jedna niewiadoma mniej."
+      ],
+      "warmedLines": [
+        "Daj sekundę. Odświeżę pamięć.",
+        "Zerknę na swoje. Lubię mieć pełny obraz."
+      ],
+      "intoxicatedLines": [
+        "Chwila, skarbie… trochę mi szumi w głowie.\nSprawdzę, co tu przed tobą chowam.",
+        "Cicho, kochanie. Mamusia musi sobie przypomnieć kartę."
       ]
     },
     {
@@ -529,10 +760,16 @@
       "cooldown": 6.0,
       "tone": "ominous",
       "lines": [
-        "Zobaczmy, co przede mną <i>ukrywasz</i>…",
-        "Ciekawe… <b>Zapamiętam to sobie.</b>",
-        "Twoja karta nie ma już przede mną <color=magenta>tajemnic</color>.",
-        "<i>Hmm. Bardzo interesujące.</i>"
+        "Dama. Zobaczmy, co tam kitrasz.",
+        "Sprawdzam tę. Zero tajemnic."
+      ],
+      "warmedLines": [
+        "Nie mrugaj. Zajrzę ci w karty.\n<i>Mmm… ciekawe.</i>",
+        "Pokaż, co tam chomikujesz. O… dobrze wiedzieć."
+      ],
+      "intoxicatedLines": [
+        "Pokaż mamusi, co tam schowałeś.\n<i>Bez sekretów między nami, kochanie.</i>",
+        "Zajrzę tylko na sekundkę, skarbie.\n<i>Uwielbiam cię rozgryzać.</i>"
       ]
     },
     {
@@ -543,24 +780,36 @@
       "cooldown": 10.0,
       "tone": "normal",
       "lines": [
-        "Dzięki. Chętnie przygarnę <color=orange>{card}</color>.",
-        "To mi się przyda.",
-        "Zostawiłeś na wierzchu <color=orange>{card}</color>? <i>Nie odmówię.</i>",
-        "Biorę ze stosu."
+        "<b>{card}</b> idzie do mnie.",
+        "<b>{card}</b>? Chętnie wezmę."
+      ],
+      "warmedLines": [
+        "<b>{card}</b>. Dzięki, akurat tego szukałam.",
+        "Zgarniam ze stosu. Sam mi to wystawiłeś."
+      ],
+      "intoxicatedLines": [
+        "Zostawiłeś mi taki prezent? <b>{card}</b>.\n<i>Jaki ty jesteś kochany.</i>",
+        "<b>{card}</b> — biorę dla siebie, skarbie. Dzięki."
       ]
     },
     {
       "id": "DealerOpportunisticMatch",
       "description": "Dealer rzuca pasującą kartę ze swojej ręki",
-      "chance": 0.70,
+      "chance": 0.7,
       "priority": 2,
       "cooldown": 6.0,
       "tone": "normal",
       "lines": [
-        "Tę też znam.",
-        "Pasuje. Pozbędę się tego od razu.",
-        "O jedną kartę mniej po mojej stronie.",
-        "<i>Dobra pamięć popłaca.</i>"
+        "Pasuje. <b>{card}</b> z głowy.",
+        "Pamiętałam. Lecimy dalej."
+      ],
+      "warmedLines": [
+        "<b>{card}</b>. Widzisz? Też nie śpię.",
+        "Jedna z głowy. Pamięć jeszcze mnie nie zawodzi."
+      ],
+      "intoxicatedLines": [
+        "Cyk — i jedna mniej, skarbie.\nPatrz, jak ładnie mi to wchodzi.",
+        "<b>{card}</b> na stos, kochanie. Dalej jestem ostra."
       ]
     },
     {
@@ -571,38 +820,56 @@
       "cooldown": 5.0,
       "tone": "mocking",
       "lines": [
-        "<b>I jeszcze jedna.</b>",
-        "Nie skończyłem. Kolejna na stos.",
-        "Patrz, jak szybko znika moja ręka.",
-        "<b><color=orange>Seria.</color></b> <i>Nadążasz jeszcze?</i>"
+        "I następna. Nie skończyłam.",
+        "Kolejna leci. Nadążasz?"
+      ],
+      "warmedLines": [
+        "I cyk, jeszcze jedna!\n<i>Ależ mi dzisiaj idzie.</i>",
+        "Nie mrugaj, bo przegapisz, jak czyszczę stół."
+      ],
+      "intoxicatedLines": [
+        "<i>Jeszcze jedna, kochanie!</i>\nBoże, uwielbiam tę twoją bezradną minę.",
+        "Seria, skarbie! <color=gold>Kto tu jest królową tego stołu?</color>"
       ]
     },
     {
       "id": "DealerLowCardCount",
       "description": "Dealerowi została 1 lub 0 kart",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 3,
       "cooldown": 10.0,
       "tone": "ominous",
       "lines": [
-        "Prawie czysto po mojej stronie.",
-        "<color=red>Kończy ci się czas.</color>",
-        "Widzisz, jak mało mi zostało? <i>Zastanów się nad swoim ruchem.</i>",
-        "To już końcówka tej rundy."
+        "Spójrz na moją stronę. Zaraz po tobie.",
+        "Prawie czysto. Zaczynaj się pocić."
+      ],
+      "warmedLines": [
+        "No dalej, ratuj się. Zaraz to zamknę.",
+        "Czas ucieka. Zaskocz mnie, zanim uderzę w dzwonek."
+      ],
+      "intoxicatedLines": [
+        "Już kończę, skarbie.\nZrób coś szalonego, zanim wciągniesz kolejną kreskę.",
+        "Prawie pusto, kochanie. <i>Ratuj się, póki możesz.</i>"
       ]
     },
     {
       "id": "DeckReshuffled",
       "description": "Talia się skończyła i stos odrzuconych zostaje przetasowany",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 2,
       "cooldown": 15.0,
       "tone": "normal",
       "lines": [
-        "Talia się skończyła. <i>Długa partia…</i>",
-        "Przetasujmy stos. Żadne z nas nie chce odpuścić.",
-        "Ciągnie się ta runda. Zaczynamy od nowa ze stosem.",
-        "Karty wracają do gry. Zobaczymy, kto <b>pęknie pierwszy</b>."
+        "Koniec talii. Tasuję stos.",
+        "Przewracamy odrzuty. Pamiętasz, co już zeszło?"
+      ],
+      "warmedLines": [
+        "Ciągnie się ta runda. I dobrze — nigdzie mi się nie spieszy.",
+        "Przerobiliśmy całą talię. Oboje jesteśmy chorzy na punkcie wygranej."
+      ],
+      "intoxicatedLines": [
+        "Nawet karty nie chcą, żebyś stąd wyszedł, kochanie.\nTasuję. <i>Ta noc jest nasza.</i>",
+        "Zaczynamy od nowa ze stosu, skarbie.\n<i>Nie spiesz się. Zostań jeszcze.</i>"
       ]
     },
     {
@@ -613,10 +880,16 @@
       "cooldown": 0.0,
       "tone": "cheat",
       "lines": [
-        "Ta karta należy do <b><color=red><shake>MNIE</shake></color></b>. A ty weź ten śmieć.",
-        "Nie potrzebuję Waleta, żeby wziąć to, co <shake>chcę</shake>.",
-        "Podobała ci się ta karta? <b><color=red>Już nie jest twoja.</color></b>",
-        "Mówiłem, że to <b><shake>mój stół</shake></b>. Zamieniamy się — <i>bez dyskusji</i>."
+        "Tę biorę. Nie, nie potrzebuję Waleta.\nTo <b>mój</b> stół."
+      ],
+      "warmedLines": [
+        "Skończyła mi się cierpliwość.\nZamieniamy się — i ani słowa.",
+        "Ta karta marnuje się w twoich rękach.\nPożyczam na wieczne nieoddanie."
+      ],
+      "intoxicatedLines": [
+        "Ładna karta, skarbie. <b><color=crimson>Teraz moja.</color></b>\n<i>Nie rób takiej miny.</i> Gospodarz ma pierwszeństwo.",
+        "Walet? A po co mi Walet?\n<shake=2.0>Mój stół, moje łapy.</shake> Trzymaj ten śmieć, kochanie.",
+        "<b><shake=3.2>DAWAJ TO!</shake></b> Biorę kartę, biorę twój zegarek, biorę twoje spodnie!\n<b><color=crimson>Wszystko jest moje!</color></b> <shake=2.5>Hahahaha!</shake>"
       ]
     },
     {
@@ -627,10 +900,16 @@
       "cooldown": 0.0,
       "tone": "cheat",
       "lines": [
-        "Pozwól, że sam sobie dobiorę… <i><color=red><shake>stąd</shake></color></i>.",
-        "Ta karta z rękawa pasuje mi <b>znacznie lepiej</b>.",
-        "Szczęście? <i>Nie.</i> Po prostu wiem, <shake>gdzie szukać</shake>.",
-        "Moją schowam pod spód. A tę wezmę <b><color=red>dla siebie</color></b>."
+        "Ta mi nie pasuje. Wezmę inną.\nPatrz w swoje karty."
+      ],
+      "warmedLines": [
+        "Tak, wyciągnęłam ze spodu.\nI co teraz zrobisz?",
+        "Los dziś śpi, więc mu pomogłam.\nZamknij buzię, bo mucha wleci."
+      ],
+      "intoxicatedLines": [
+        "Tamta psuła mi humor. Schowam ją.\n<i>Z rękawa lepiej smakuje,</i> prawda, skarbie?",
+        "Tak, widziałeś. <i>Brawo za wzrok, kochanie.</i>\n<shake=2.2>I co zamierzasz z tym zrobić?</shake>",
+        "Cicho, ta ze spodu do mnie mrugała!\n<shake=2.6>Hihi!</shake> Czego nie chcesz widzieć, tego nie było, skarbie!"
       ]
     },
     {
@@ -641,10 +920,16 @@
       "cooldown": 0.0,
       "tone": "cheat",
       "lines": [
-        "Ta mi przeszkadza. A teraz <b><color=red><shake>zgaduj</shake></color></b>, gdzie są twoje karty.",
-        "Wyrzucam to. I przy okazji <i>trochę ci tu poprzestawiam</i>.",
-        "Pamiętałeś swoje karty? <b><color=red><shake>Już nie.</shake></color></b>",
-        "Zasady są elastyczne, gdy <shake>gaśnie światło</shake>."
+        "<b>{card}</b> wylatuje.\nA twoje trochę przesunę. Powodzenia."
+      ],
+      "warmedLines": [
+        "<b>{card}</b> na stos. I mały ruch na stole.\nPamiętałeś układ? Szkoda.",
+        "<b>{card}</b> psuje mi krajobraz. Ręce w ruch!\n<i>Ciekawe, czy nadążysz oczami.</i>"
+      ],
+      "intoxicatedLines": [
+        "<b>{card}</b>? Obrzydlistwo. Wylatuje.\nA twoje karty… <i>ups.</i> Pamiętasz jeszcze, gdzie były?",
+        "<b>{card}</b> na stos. Nie przegram u siebie.\n<shake=2.0>Zamieszamy trochę.</shake> Lubię, jak marszczysz czoło, skarbie.",
+        "<b>{card}</b>? WON ze stołu! A teraz — <i>szast-prast!</i>\n<shake=2.8>Zgaduj, gdzie co leży!</shake> <i>Hahaha!</i>"
       ]
     },
     {
@@ -655,10 +940,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Pewny siebie. Została mi jeszcze <b>jedna tura</b>.",
-        "Dzwonisz? Zobaczymy, czy nie pospieszyłeś się za bardzo.",
-        "<b><color=orange>Dutch.</color></b> Mam jeden ruch, żeby <i>zepsuć ci humor</i>.",
-        "Odważnie. Zaraz sprawdzimy, co naprawdę kryjesz."
+        "<b><color=gold>Dutch.</color></b> Mam jeszcze jedną turę.\nObyś dobrze policzył.",
+        "Dzwonisz. Zaraz sprawdzimy, czy było czym."
+      ],
+      "warmedLines": [
+        "Bierzesz mnie na sprawdzam? <i>Okej.</i>\nZostał mi jeden ruch.",
+        "Odważnie. Zobaczymy, czy za chwilę nie zbielejesz."
+      ],
+      "intoxicatedLines": [
+        "Dzwonisz na szefową, kochanie?\nMam jeszcze jedną turę. <i>Nie odwracaj wzroku.</i>",
+        "Już sprawdzamy, skarbie? Serce aż wali…\nPatrz na mój ostatni ruch."
       ]
     },
     {
@@ -669,10 +960,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b>Już?</b> Albo blefujesz, albo miałeś niesamowite rozdanie.",
-        "Tak wcześnie bijesz w dzwonek? <i>Intrygujące…</i>",
-        "Błyskawiczny <b><color=orange>Dutch</color></b>. Zaraz się przekonamy, czy to geniusz, czy <shake>szaleństwo</shake>.",
-        "Nawet nie zdążyłem się rozgrzać, a ty już kończysz?"
+        "Już?! Albo masz zero, albo nierówno pod sufitem.",
+        "Ledwo rozdane i dzwonek. Będzie bolało."
+      ],
+      "warmedLines": [
+        "Nawet nie zdążyłam się rozsiąść!\n<i>Lubię takich wariatów.</i> Sprawdzam.",
+        "Od razu all-in? Cholera, masz jaja."
+      ],
+      "intoxicatedLines": [
+        "Tak szybko kończysz, skarbie?\n<i>Rozczarujesz mnie…</i> chyba że naprawdę masz asa w rękawie.",
+        "Ledwo zaczęliśmy, a ty już bijesz w dzwonek?\n<i>Dobra, kochanie.</i> Zobaczymy, czy dowozisz."
       ]
     },
     {
@@ -683,10 +980,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=red>Dutch.</color></b> Masz ostatnią turę — <i>wykorzystaj ją mądrze</i>.",
-        "<b>Wystarczy.</b> Jedna ostatnia tura dla ciebie.",
-        "Dzwonek zabrzmiał. Pokaż, na co cię stać w ostatnim ruchu.",
-        "To koniec zabawy. Masz <b>jedną szansę</b>, żeby mnie przebić."
+        "<b><color=gold>Dutch.</color></b> Twoja ostatnia tura. Nie zmarnuj jej.",
+        "Koniec. Masz jeden ruch, żeby się ratować."
+      ],
+      "warmedLines": [
+        "<b><color=gold>Dutch.</color></b> Ostatnia szansa.\nDawaj, zrób coś efektownego.",
+        "Zamykam to. Masz jedną turę, żeby mnie zaskoczyć."
+      ],
+      "intoxicatedLines": [
+        "<b><color=gold>Dutch,</color></b> kochanie. Jeden ostatni ruch.\n<i>Pokaż mamusi, na co cię jeszcze stać.</i>",
+        "Dzyń-dzyń, skarbie. <b><color=gold>Ostatnia tura.</color></b>\n<i>Modlę się, żebyś to przetrwał.</i>"
       ]
     },
     {
@@ -697,10 +1000,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Umowa to umowa… <i>Dawaj tę kreskę.</i>",
-        "Przegrałam. Czas na <b><color=crimson>moją dawkę</color></b>.",
-        "Tym razem moja kolej… <shake>Wciągam.</shake>",
-        "Zasady obowiązują wszystkich. <i>Nawet szefową.</i>"
+        "Twoja runda. Słowo to słowo.\nBiorę. Nie gap się jak na sensację.",
+        "Pierwsza dla mnie.\nNie ciesz się za wcześnie — dopiero zaczynamy."
+      ],
+      "warmedLines": [
+        "Ha… jednak masz nerwy ze stali.\nDawaj drugą. <i>Zaraz zrobi się dużo goręcej.</i>",
+        "Okej, oficjalnie przestałam się nudzić.\nBiorę. Tylko nie uciekaj, jak zacznie kopać."
+      ],
+      "intoxicatedLines": [
+        "Ty… <shake=1.6>naprawdę</shake> mnie tu doprowadziłeś, kochanie.\nNajlepsza partia od lat. <i>Patrz na mnie do końca…</i>",
+        "<shake=1.4>Nikt</shake> jeszcze nie pociągnął mnie na trzecią.\nCudowny jesteś, skarbie… Zobaczmy, czy ten syf mnie złoży…"
       ]
     },
     {
@@ -711,10 +1020,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Przegrałeś. Wiesz, jaka jest kara… <b><color=red>Wciągaj.</color></b>",
-        "Twoja kolej na kreskę. <i>Nie każ mi powtarzać.</i>",
-        "Zasady stołu są proste: przegrywasz — <b><color=red>bierzesz dawkę</color></b>.",
-        "Na stół, głowa w dół. <b><color=crimson><shake>Bierz swoją karę.</shake></color></b>"
+        "Przegrałeś. Kliknij <b><color=white>swoją kreskę</color></b>.\nSam to pchałeś — teraz spróbuj.",
+        "Twoja kolej. Wybierz kreskę ze swojej strony.\nNie każ mi czekać."
+      ],
+      "warmedLines": [
+        "Świeży towar, prosto dla mojego gościa.\nKliknij <b><color=white>jedną ze swoich</color></b>. Dasz radę, wierzę w ciebie.",
+        "No dalej, młody. Wybierz swoją kreskę.\nI nie waż się paść — świetnie się bawię."
+      ],
+      "intoxicatedLines": [
+        "Chodź, skarbie. <i>Najlepszy sort w mieście.</i>\nKliknij <b><color=white>swoją kreskę</color></b>… i nie padaj mi jeszcze, kochanie.",
+        "Dla mojego faworyta. Wybierz jedną kreskę.\nPokaż, że wytrzymasz <i>ze mną</i> do samego końca."
       ]
     },
     {
@@ -725,10 +1040,16 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Tym razem twoja górą. <i>Tracę życie.</i>",
-        "<b><color=lime>{playerScore}</color></b> przeciwko moim {dealerScore}… Dobrze rozegrane.",
-        "Przyznaję — nie doceniłem cię w tej rundzie.",
-        "Wygrywasz rozdanie. <i>Ale partia jeszcze się nie skończyła.</i>"
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>. Twoja runda.",
+        "Wygrałeś rozdanie. Tylko rozdanie."
+      ],
+      "warmedLines": [
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>… okej, zwracam honor.\nJednak nie jesteś kolejnym idiotą z ulicy.",
+        "Masz to. <i>Cholera,</i> dawno nikt mnie tak nie naciskał."
+      ],
+      "intoxicatedLines": [
+        "Wygrałeś, kochanie. Zaczynam cię naprawdę lubić.\n<i>To wciąż nie znaczy, że ci ufam.</i>",
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>… <shake=1.2>ty mały draniu.</shake>\nIm bardziej mnie bijesz, tym bardziej chcę jeszcze."
       ]
     },
     {
@@ -739,10 +1060,16 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<shake>Przeliczyłem się…</shake> <b>To się nie powtórzy.</b>",
-        "Nieudany Dutch. Zbyt szybko zadzwoniłem.",
-        "Dwadzieścia razy bym to wygrał, ale nie tym razem. <i><shake>Psia mać.</shake></i>",
-        "Zaskoczyłeś mnie. Zapłacę za tę pewność siebie."
+        "Szlag… przeliczyłam się.\n<b>+10 kary</b> dla mnie. Zamykam temat.",
+        "Za szybko zadzwoniłam. Drugi raz tego nie zobaczysz."
+      ],
+      "warmedLines": [
+        "Poniosło mnie. Biorę te <b>+10</b> na klatę.\nAle zetrzyj ten uśmieszek.",
+        "Zbyt pewna siebie. Okej, zapamiętam tę lekcję."
+      ],
+      "intoxicatedLines": [
+        "Co?! <b>+10</b>?! <shake=1.8>Patrzyłam na ciebie zamiast liczyć…</shake>\n<i>Nie waż się</i> teraz śmiać, skarbie.",
+        "Złapałeś mnie na moim własnym dzwonku, kochanie.\n<shake=1.4>Zetrzyj ten uśmiech.</shake>"
       ]
     },
     {
@@ -753,10 +1080,16 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "Za wolno. <b><color=red>Tracisz życie.</color></b>",
-        "<b>{dealerScore} punktów.</b> <i>Nawet nie byłeś blisko.</i>",
-        "Stół zgarnia tę rundę. <color=red>Jedno życie mniej.</color>",
-        "Ładna próba. <i>Ale niewystarczająca.</i>"
+        "<b>{dealerScore}</b> do <b>{playerScore}</b>. Moja.\nNastępnym razem włącz myślenie.",
+        "Koniec. Jesteś klasę niżej."
+      ],
+      "warmedLines": [
+        "<b>{dealerScore}</b> do <b>{playerScore}</b>. Ładnie próbowałeś.\nAle szefowa jest tu tylko jedna.",
+        "Moja runda. Nie podłamuj się — jeszcze możesz mi się odgryźć."
+      ],
+      "intoxicatedLines": [
+        "Mam cię, kochanie. <b>{dealerScore}</b> do <b>{playerScore}</b>.\n<i>Nie rób takiej smutnej minki,</i> słodko walczyłeś.",
+        "Znowu pod moim butem, skarbie.\nPowoli zaczynam myśleć, że ci się to podoba."
       ]
     },
     {
@@ -767,10 +1100,16 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "Naprawdę myślałeś, że {playerScore} wystarczy? <b><color=red>Plus dziesięć kary.</color></b>",
-        "Pycha kosztuje. Ten dzwonek obrócił się przeciwko tobie.",
-        "Źle policzyłeś. <color=red>Kara</color> za przedwczesny Dutch.",
-        "Zadzwoń jeszcze raz, <i>kiedy nauczysz się liczyć swoje karty</i>."
+        "Sam zadzwoniłeś z <b>{playerScore}</b>.\n<b><color=crimson>+10 kary.</color></b> Amator.",
+        "Blef nie wyszedł. Dopisujemy <b><color=crimson>dychę</color></b>."
+      ],
+      "warmedLines": [
+        "<i>Oj, bolało?</i> Za dużo pewności, za mało matmy.\nŁap <b><color=crimson>+10 kary</color></b>.",
+        "Strzeliłeś sobie w stopę dzwonkiem. <b><color=crimson>+10.</color></b>"
+      ],
+      "intoxicatedLines": [
+        "Chciałeś mi zaimponować, skarbie?\n<b><color=crimson>+10 kary.</color></b> <i>Następnym razem nie kozacz przed szefową.</i>",
+        "<i>Och, biedactwo…</i> źle policzyłeś.\n<b><color=crimson>+10 kary,</color></b> kochanie. Teraz grzecznie po nagrodę."
       ]
     },
     {
@@ -781,10 +1120,16 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "<b>Remis</b> przy twoim Dutchu… A remis zawsze działa na <b><color=orange>moją</color></b> korzyść.",
-        "Po {playerScore} punktów. Szkoda, że to <b>TY</b> uderzyłeś w dzwonek.",
-        "<i>Tak blisko…</i> a jednak <color=red>przegrywasz</color>. Uwielbiam tę zasadę.",
-        "Dokładny remis. <b><color=red>Kara</color></b> ląduje po twojej stronie."
+        "Po <b>{playerScore}</b>. Remis zabija dzwoniącego.\n<b><color=crimson>+10 kary</color></b> dla ciebie.",
+        "Równo. A kto uderzył w dzwonek? Ty.\nPrzegrywasz."
+      ],
+      "warmedLines": [
+        "Po <b>{playerScore}</b>! <i>Haha, co za pech.</i>\nDzwoniący musi mieć mniej. <b><color=crimson>+10.</color></b>",
+        "Równo po <b>{playerScore}</b> — ten dźwięk pękającego ego.\nDzwoniłeś, więc łap <b><color=crimson>+10 kary</color></b>."
+      ],
+      "intoxicatedLines": [
+        "Remis, kochanie. <i>Tak blisko…</i>\nAle to ty się pospieszyłeś. <b><color=crimson>+10 kary,</color></b> słońce.",
+        "<i>Hahahaha!</i> Po <b>{playerScore}</b>! Przedwczesny finał, skarbie?\nMamusia nie uznaje remisów. <b><color=crimson>+10 kary!</color></b>"
       ]
     },
     {
@@ -795,10 +1140,15 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=orange>Zero punktów…</color></b> Imponujące.",
-        "Czyste <b><color=orange>zero</color></b>. Nieczęsto widuję taką rękę przy tym stole.",
-        "Zero. <i>Chapeau bas</i> — ale nie przyzwyczajaj się.",
-        "<b>Idealny wynik.</b> Nawet nie mam jak tego podważyć."
+        "<b><color=gold>Zero.</color></b>\n…Dobra. Nie będę udawać, że to był fuks."
+      ],
+      "warmedLines": [
+        "<b><color=gold>Czyste zero?!</color></b>\n<i>O kurczę…</i> skąd ja cię w ogóle wytrzasnęłam?",
+        "<b><color=gold>Zero.</color></b> Liczysz karty czy siedzisz mi w głowie?\n<i>No dobra — puls mi skoczył.</i>"
+      ],
+      "intoxicatedLines": [
+        "<b><color=gold>Zero…</color></b> <shake=1.4>jesteś obłędny, kochanie.</shake>\nAż mam ciarki. <i>Chyba cię stąd nigdy nie puszczę.</i>",
+        "<b><color=gold>ZERO?!</color></b> <shake=2.0>AHAHA!</shake> Gdzie ty się przede mną chowałeś?!\nAwansujesz, skarbie… <i>na moją ulubioną zabawkę.</i>"
       ]
     },
     {
@@ -809,38 +1159,54 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "<b><color=orange>Zero punktów.</color></b> <i>Perfekcja.</i>",
-        "Spójrz na to: <b>okrągłe zero</b>. Nie miałeś szans.",
-        "Tak właśnie gra się w Dutch. <b><color=orange>Zero.</color></b>",
-        "Czysta perfekcja. <b><color=red>Oddawaj życie.</color></b>"
+        "<b><color=gold>Zero.</color></b> Tak to się robi.\nUcz się."
+      ],
+      "warmedLines": [
+        "<b><color=gold>Zero!</color></b> I nawet się nie spociłam.",
+        "<b><color=gold>Czyste zero.</color></b> Zrób zdjęcie, póki pamiętasz.\nTak gra ktoś, komu nie drżą ręce."
+      ],
+      "intoxicatedLines": [
+        "<b><color=gold>Bezbłędne zero,</color></b> skarbie.\nNa haju gram lepiej niż ty na trzeźwo. <i>Boli?</i>",
+        "<b><color=gold>Zero!</color></b> <i>Klękaj, kochanie,</i> patrzysz na arcydzieło.\nNawet jak wiruje sufit, nadal cię miażdżę."
       ]
     },
     {
       "id": "RoundOverCloseCall",
       "description": "Koniec rundy — różnica zaledwie 1 punktu!",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 5,
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "O <b><color=orange>jeden</color></b> marny punkt…",
-        "<b>{playerScore}</b> do <b>{dealerScore}</b>. <i>Na włosku.</i>",
-        "Jeden punkt różnicy. Napięcie aż gęstnieje w powietrzu.",
-        "O włos. Jedna inna karta i wynik byłby odwrotny."
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>. Jeden pieprzony punkt."
+      ],
+      "warmedLines": [
+        "O <b>jeden punkt</b>!\n<i>Boże, właśnie tego mi było trzeba.</i>",
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>… bliżej się nie da.\n<i>Haha, aż mi w uszach dzwoni!</i>"
+      ],
+      "intoxicatedLines": [
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>… jeden punkt, kochanie.\n<shake=1.2>Przez ciebie zaraz dostanę zawału.</shake> <i>Jeszcze raz!</i>",
+        "<b>Jeden punkt!</b> <shake=1.8>Słyszysz moje serce, skarbie?!</shake>\nŻaden towar na mieście tak nie kopie jak ten stół!"
       ]
     },
     {
       "id": "RoundOverPlayerDisaster",
       "description": "Koniec rundy — gracz przegrał z ogromną liczbą punktów (>= 25)",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 5,
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "<b><color=red>{playerScore} punktów?!</color></b> Co ty w ogóle zbierałeś?",
-        "Kolekcjonujesz figury? W tej grze chodzi o <b>MNIEJ</b> punktów.",
-        "<b><color=red>Rzeź.</color></b> <i>Trudno nawet na to patrzeć.</i>",
-        "Katastrofalna ręka. Może zajrzyj na tę kartkę z zasadami."
+        "<b><color=crimson>{playerScore} pkt.</color></b>\nTy na pewno wiesz, że zbieramy <i>mało</i>?",
+        "<b><color=crimson>{playerScore}</color></b> na ręce. To już nawet nie jest śmieszne."
+      ],
+      "warmedLines": [
+        "<b><color=crimson>{playerScore} pkt</color></b>?! Jezu, to była rzeź.\nOgarnij się, bo nie będę miała z kim grać.",
+        "<b><color=crimson>{playerScore} pkt.</color></b> Miałeś grać, nie zbierać cegieł.\nOgarnij się, bo padniesz z nudów… albo od towaru."
+      ],
+      "intoxicatedLines": [
+        "<b><color=crimson>{playerScore}</color></b> na ręce, skarbie…\n<i>Aż tak bardzo nie możesz się przy mnie skupić?</i>",
+        "<i>Pff— hahaha!</i> <b><color=crimson>{playerScore} pkt?!</color></b> Piękna katastrofa!\nZostaw karty, kochanie. Lepiej ci idzie patrzenie na mnie."
       ]
     },
     {
@@ -851,10 +1217,15 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=lime>Wygrałeś.</color></b> Wszystkie moje życia zgasły… <i>na razie</i>.",
-        "Masz stalową pamięć. Zwycięstwo jest <b>twoje</b>.",
-        "Pokonałeś stół. Rzadki widok. Możesz odejść… <i>albo zagrać jeszcze raz</i>.",
-        "Dobra partia. Z przyjemnością zrewanżuję się następnym razem."
+        "Wygrałeś. Możesz iść.\nAle to nie jest dowód niewinności."
+      ],
+      "warmedLines": [
+        "Dotrzymałeś mi kroku. Drzwi są tam.\n<i>Do następnego.</i>",
+        "Zabrałeś mi noc i nadal stoisz na nogach.\nWyjdź, zanim znajdę pretekst na rewanż."
+      ],
+      "intoxicatedLines": [
+        "Wygrałeś, kochanie…\nUciekaj, zanim rozkażę ci zostać.",
+        "Położyłeś szefową na własnym stole…\n<shake=1.5>Biegnij, skarbie.</shake> <i>Jutro i tak cię znajdę.</i>"
       ]
     },
     {
@@ -865,10 +1236,15 @@
       "cooldown": 0.0,
       "tone": "cheat",
       "lines": [
-        "Nawet kiedy <shake>złamałem zasady</shake>… <b><color=lime>wygrałeś</color></b>.",
-        "<shake>Oszukiwałem</shake> ci prosto w oczy, a ty i tak mnie pokonałeś. <i>Niesamowite.</i>",
-        "Chylę czoła. Zwycięstwo mimo znaczonych kart smakuje najlepiej, prawda?",
-        "<b><shake>Niemożliwe…</shake></b> Nawet mój własny stół cię nie zatrzymał."
+        "Nawet przekręt cię nie zatrzymał.\nWynoś się, zanim zmienię zdanie."
+      ],
+      "warmedLines": [
+        "Oszukiwałam, a ty i tak to wziąłeś.\n<i>Nikt ma o tym nie wiedzieć.</i>",
+        "Złamałam zasady, a ty nawet nie mrugnąłeś.\n<i>Nieźle.</i> Ale na ulicy o tym ani słowa."
+      ],
+      "intoxicatedLines": [
+        "Ograłeś mnie… nawet kiedy kantowałam…\n<i>Jesteś mój następnym razem, skarbie.</i>",
+        "Oszukiwałam ci prosto w oczy — a ty nadal stoisz…\n<i><color=pink>Boże, chyba się zakochałam.</color></i> <shake=1.4>Znikaj… nie, wróć.</shake>"
       ]
     },
     {
@@ -879,10 +1255,17 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Twoje życia się skończyły. <b><color=red>Stół zawsze wygrywa.</color></b>",
-        "<b>Koniec gry.</b> Zostaw karty i odejdź — <i>albo spróbuj jeszcze raz</i>.",
-        "Zgasła ostatnia iskra. <i>Wiedziałem, jak to się skończy.</i>",
-        "Było ciekawie. Ale pamięć to za mało, żeby mnie pokonać."
+        "Trzecia cię złożyła. Koniec gry.\nPytania poczekają, aż otworzysz oczy.",
+        "Gasisz światło. Słabo.\nNigdzie stąd jeszcze nie wychodzisz."
+      ],
+      "warmedLines": [
+        "Hej… już odpływasz? Szkoda.\nFajnie było. Dokończymy, jak dojdziesz do siebie.",
+        "Nieźle się trzymałeś. Odpocznij — pogadamy, jak wstaniesz."
+      ],
+      "intoxicatedLines": [
+        "Cii… <i><color=pink>śpij już, kochanie.</color></i> Byłeś taki dzielny.\nJak się obudzisz, zagramy jeszcze raz.",
+        "Padłeś, skarbie… a noc jeszcze młoda.\nOdpocznij. <i>Zostaniesz u mnie na dłużej.</i>",
+        "<shake=2.4>Hahaha!</shake> Zobacz, jak cię wykręciło!\nJesteś teraz mój, rozumiesz?! <b><color=pink>Mój mały, naćpany piesek!</color></b>"
       ]
     },
     {
@@ -893,10 +1276,16 @@
       "cooldown": 10.0,
       "tone": "normal",
       "lines": [
-        "Czytaj dokładnie. <i>Nie znoszę wymówek.</i>",
-        "Zapoznaj się z zasadami. Potem nie będzie taryfy ulgowej.",
-        "<color=red>Czerwony Król</color> to <b>zero</b>, Czarny to <b>trzynaście</b>. Proste, prawda?",
-        "Śmiało, przeczytaj. Wiedza cię nie uratuje, ale przynajmniej zrozumiesz, czemu przegrywasz."
+        "Czytaj. Potem bez płaczu.",
+        "<b><color=gold>Czerwony król: 0.</color></b> <b><color=crimson>Czarny: 13.</color></b> Resztę masz tam."
+      ],
+      "warmedLines": [
+        "Sprawdzaj spokojnie. Wolę, jak wiesz, za co giniesz.",
+        "Śmiało, gość ma prawo czytać menu.\nDrobnego druku o moim humorze tam nie ma."
+      ],
+      "intoxicatedLines": [
+        "Ściągasz, kochanie? <i>Śmiało.</i>\nDla mojego faworyta mała taryfa ulgowa.",
+        "<i>Ojej, jaki pilny uczeń.</i> Po co ci ten świstek?\nZapytaj mamusi — <i>może nawet powiem prawdę.</i>"
       ]
     },
     {
@@ -907,10 +1296,16 @@
       "cooldown": 18.0,
       "tone": "mocking",
       "lines": [
-        "<i>Znowu zaglądasz w zasady?</i>",
-        "Jeśli nie pamiętasz zasad, jak chcesz zapamiętać <b>karty</b>?",
-        "Nadal nic się na tej kartce nie zmieniło.",
-        "Potrzebujesz ściągawki? <i>Proszę bardzo.</i>"
+        "Znowu? Zasady nie zmieniły się od minuty.",
+        "Jak ty pamiętasz karty, skoro nie pamiętasz kartki?"
+      ],
+      "warmedLines": [
+        "Dobra, czytaj. Tylko nie zaśnij nad nią.",
+        "Powtórka z rozrywki? Byle szybko."
+      ],
+      "intoxicatedLines": [
+        "Wszystko ci się już miesza, skarbie?\n<i>Rozkoszne.</i> Poczytaj jeszcze raz.",
+        "Znowu ściągawka, kochanie? <i>Aż tak kręci ci się w głowie?</i>"
       ]
     },
     {
@@ -921,25 +1316,36 @@
       "cooldown": 12.0,
       "tone": "cheat",
       "lines": [
-        "Tego <b><color=red><shake>nie znajdziesz</shake></color></b> na tej kartce.",
-        "Szukasz paragrafu na mój ostatni ruch? <i>Powodzenia.</i>",
-        "Ta kartka obowiązuje <b>ciebie</b>. <i>Nie mnie.</i>",
-        "Możesz czytać ją do jutra — i tak nie oddam ci tamtej karty."
+        "Odłóż to. Tego tam nie ma.",
+        "Możesz się poskarżyć kartce. Karty nie oddam."
+      ],
+      "warmedLines": [
+        "Szukasz paragrafu na szefową?\n<i>Powodzenia.</i>",
+        "Przeczytaj między wierszami.\nJest tam dopisek: <i><b>ja tu rządzę.</b></i>"
+      ],
+      "intoxicatedLines": [
+        "<i>Och, jaki zasadniczy!</i>\nNie napisali tam, skarbie, że wolno ci ze mną wygrać.",
+        "Czytaj sobie, kochanie.\n<shake=1.5>Papier nie wciągnie za ciebie kolejnej kreski.</shake>"
       ]
     },
     {
       "id": "PlayerIdleTurn",
       "description": "Gracz zbyt długo nie wykonuje ruchu w swojej turze (~14 s)",
-      "chance": 0.90,
+      "chance": 0.9,
       "priority": 1,
       "cooldown": 18.0,
       "tone": "normal",
       "lines": [
-        "Nie mamy całej nocy.",
-        "<i>Śpisz?</i> Twoja kolej.",
-        "Im dłużej czekasz, tym łatwiej zapomnieć, gdzie co leży.",
-        "<b>Stuk-puk.</b> Karty czekają.",
-        "<i>Wahanie zdradza więcej, niż myślisz.</i>"
+        "Rusz się. Nie mam całej nocy.",
+        "Cisza nie zmniejszy ci punktów. Graj."
+      ],
+      "warmedLines": [
+        "Halo, ziemia? Zostałeś ze mną czy już odpływasz?",
+        "Zaciąłeś się? Rzuć coś, zanim zasnę."
+      ],
+      "intoxicatedLines": [
+        "Wiem, że ładnie wyglądam, skarbie.\n<i>Ale teraz twoja kolej.</i>",
+        "Zamarłeś, kochanie? Dawaj kartę, bo stygnę."
       ]
     },
     {
@@ -950,10 +1356,16 @@
       "cooldown": 8.0,
       "tone": "mocking",
       "lines": [
-        "Nie tak prędko. Dzwonek działa tylko na <b>początku</b> twojej tury.",
-        "<i>Niecierpliwy?</i> Jeszcze nie pora na dzwonek.",
-        "Zostaw ten dzwonek w spokoju, dopóki nie nadejdzie twój moment.",
-        "Nie możesz teraz ogłosić <color=orange>Dutch</color>. Najpierw dokończ, co zacząłeś."
+        "Nie teraz. <b>Dutch</b> ogłaszasz na początku tury.",
+        "Zostaw ten dzwonek. Najpierw skończ ruch."
+      ],
+      "warmedLines": [
+        "Spokojnie, nie pali się. Dopiero na starcie tury.",
+        "Ręce ci latają na dzwonek. Dokończ najpierw ruch."
+      ],
+      "intoxicatedLines": [
+        "<i>Cii,</i> za wcześnie dzwonisz, skarbie.\nJeszcze nie pozwoliłam ci skończyć.",
+        "Nie tak nerwowo, kochanie. Dzwonek tylko na początku tury."
       ]
     },
     {
@@ -964,10 +1376,16 @@
       "cooldown": 8.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=red><shake>Ręce przy sobie.</shake></color></b>",
-        "To są <b>MOJE</b> karty. Nie dotykaj ich bez Waleta albo Damy.",
-        "Ciekawskie palce łatwo stracić przy tym stole.",
-        "Trzymaj się <b>swojej</b> połowy stołu."
+        "Łapy precz. Tylko Walet albo Dama.",
+        "Nie twoja strona stołu. Mówię raz."
+      ],
+      "warmedLines": [
+        "Ależ ci się ręce rwią do moich rzeczy.\nNajpierw zagraj Waleta albo Damę.",
+        "Spokojnie, kowboju. Bez Waleta albo Damy nie dotykasz."
+      ],
+      "intoxicatedLines": [
+        "<i>Niegrzeczne rączki, kochanie.</i>\nNajpierw poproś Waletem albo Damą.",
+        "Wiem, że kusi, skarbie.\nAle moje karty oglądasz tylko za zgodą."
       ]
     },
     {
@@ -978,7 +1396,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Zanim zagramy o życie — nauczę cię zasad. Kliknij <b><color=orange>2 swoje karty</color></b>, aby je podejrzeć i zapamiętać."
+        "Cel jest prosty: mieć <b><color=gold>jak najmniej punktów</color></b>.\nKliknij <b>2 swoje karty</b> i zapamiętaj, gdzie leżą."
       ]
     },
     {
@@ -989,7 +1407,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Zapamiętaj ich miejsca! <color=red>Czerwony Król</color> to <b><color=orange>0 pkt</color></b>, Czarny aż <b>13 pkt</b>. Kliknij <b>ZAKRYJ KARTY [Spacja]</b>."
+        "<b><color=gold>Czerwony król to 0 pkt</color></b>, <b><color=crimson>czarny 13</color></b>.\nZapamiętane? Kliknij <b>ZAKRYJ KARTY [Spacja]</b>."
       ]
     },
     {
@@ -1000,7 +1418,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Na stosie leży <b><color=orange>{card}</color></b>. Kliknij <b>LPM</b> podświetloną pasującą kartę w swojej ręce, aby ją zrzucić! <i>(Pudło = +1 karta kary)</i>."
+        "Na stosie jest <b>{card}</b>. Kliknij <b>LPM</b> pasującą kartę.\nPudło to <b><color=crimson>+1 karta kary</color></b>. Nie strzelaj w ciemno."
       ]
     },
     {
@@ -1011,7 +1429,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b><color=lime>Świetnie!</color></b> Pozbyłeś się karty. Teraz kliknij <b><color=orange>Zakrytą Talię</color></b>, aby dobrać nową kartę."
+        "Dobrze. Mniej kart, mniejszy problem.\nTeraz kliknij <b>zakrytą talię</b> i dobierz."
       ]
     },
     {
@@ -1022,7 +1440,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Dobrałeś <b><color=orange>{card}</color></b> — to świetna, niska karta! Kliknij jedną ze swoich <b>nieznanych kart</b>, aby ją podmienić."
+        "<b>{card}</b> — warto zatrzymać.\nKliknij jedną ze swoich <b>nieznanych kart</b>, żeby podmienić."
       ]
     },
     {
@@ -1033,7 +1451,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Na koniec tury możesz jeszcze dorzucić pasującą kartę albo kliknąć <b><color=lime>ZAKOŃCZ TURĘ [Spacja]</color></b>."
+        "Tu możesz jeszcze dorzucić pasującą kartę.\nJak nie, kliknij <b>ZAKOŃCZ TURĘ [Spacja]</b>."
       ]
     },
     {
@@ -1044,7 +1462,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Teraz moja kolej. <i>Obserwuj uważnie, co biorę ze stosu i co wyrzucam</i> — dobra pamięć daje przewagę."
+        "Moja kolej.\nPatrz, co biorę i wyrzucam — to darmowa wiedza."
       ]
     },
     {
@@ -1055,7 +1473,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Twoja tura. Dobierz kolejną kartę z <b><color=orange>Zakrytej Talii</color></b>."
+        "Znowu ty. Kliknij <b>zakrytą talię</b>."
       ]
     },
     {
@@ -1066,7 +1484,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b><color=magenta>Dama (12 pkt)</color></b> jest ciężka, ale po odrzuceniu daje przywilej! Kliknij <b>ODRZUĆ NA STOS [Spacja]</b>."
+        "<b>Dama — 12 pkt.</b> Odrzucona daje podgląd karty.\nKliknij <b>ODRZUĆ NA STOS [Spacja]</b>."
       ]
     },
     {
@@ -1077,7 +1495,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Przywilej <b><color=magenta>Damy</color></b>! Kliknij dowolną zakrytą kartę (swoją lub moją), żeby ją podejrzeć."
+        "Podejrzyj <b>jedną zakrytą kartę</b> — swoją albo moją.\nKliknij. Tylko jedną."
       ]
     },
     {
@@ -1088,7 +1506,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Dobierz kartę z <b><color=orange>Zakrytej Talii</color></b> — poznasz teraz ostatni przywilej."
+        "Jeszcze raz <b>zakryta talia</b>.\nOstatni trik i kończymy szkółkę."
       ]
     },
     {
@@ -1099,7 +1517,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b><color=lightblue>Walet (11 pkt)</color></b>! Odrzuć go na stos <b>[Spacja]</b>, aby zamienić swoją kartę z moją <i>bez patrzenia</i>."
+        "<b>Walet — 11 pkt.</b> Odrzuć go <b>[Spacja]</b>.\nZamienia jedną twoją kartę z moją — <b>w ciemno</b>."
       ]
     },
     {
@@ -1110,7 +1528,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Przywilej <b><color=lightblue>Waleta</color></b>! Kliknij najpierw <b>swoją</b> kartę, a potem <b>moją</b> (albo kliknij Pomiń)."
+        "Najpierw <b>twoja karta</b>, potem <b>moja</b>.\nAlbo kliknij <b>Pomiń</b>. Decyduj."
       ]
     },
     {
@@ -1121,7 +1539,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Znasz już zasady. Gdy masz mało punktów, na początku tury kliknij <b><color=orange>Dzwonek</color></b> (lub <b>[D]</b>), aby ogłosić <b>DUTCH!</b> Spróbuj teraz."
+        "Mało punktów? Na początku tury ogłoś <b><color=gold>Dutch</color></b>.\nUderz w <b>dzwonek</b> albo <b>[D]</b>. Teraz."
       ]
     },
     {
@@ -1132,7 +1550,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=orange>Dutch!</color></b> Teraz mam jedną ostatnią turę — potem odkrywamy karty. Kto ma <b>mniej punktów</b>, wygrywa."
+        "Mam <b>ostatnią turę</b>, potem odsłaniamy.\nMusisz mieć <b>mniej punktów</b> — <b><color=crimson>remis przegrywasz</color></b>."
       ]
     },
     {
@@ -1143,7 +1561,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b><color=lime>Świetnie — wygrałeś trening!</color></b> Życia są nietknięte. Rzucam ci na stół <b><color=orange>ściągę z zasadami</color></b> — zawsze możesz po nią sięgnąć. <i>Czas na prawdziwą grę.</i>"
+        "Wygrałeś rozgrzewkę. Życia nietknięte — i nadal ci nie ufam.\nŁap <b>kartkę z zasadami</b>. Kliknij i gramy naprawdę."
       ]
     },
     {
@@ -1154,7 +1572,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "W tutorialu <b>nie tracisz życia</b>. Rzucam ci na stół <b><color=orange>ściągę z zasadami</color></b> — gdybyś czegoś zapomniał, zawsze tu leży. <i>Czas na prawdziwą grę.</i>"
+        "Spokojnie, rozgrzewka była za darmo. Następna już zaboli.\nŁap <b>kartkę z zasadami</b>. Kliknij, jak skończysz."
       ]
     }
   ]

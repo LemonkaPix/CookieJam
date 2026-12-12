@@ -128,7 +128,14 @@ namespace DutchGame
         TutorialCallDutch,
         TutorialDutchCalled,
         TutorialFinishWin,
-        TutorialFinishLose
+        TutorialFinishLose,
+
+        // Story beats are appended to preserve existing serialized enum values.
+        IntroHangar,
+        IntroPoisonedSupply,
+        IntroSuspect,
+        IntroCardWager,
+        IntroStakes
     }
 
     /// <summary>
@@ -141,6 +148,8 @@ namespace DutchGame
         public int PlayerScore;
         public int DealerScore;
         public int RoundNumber;
+        // Doses actually taken by the Dealer, not the Player or rounds elapsed.
+        public int DealerIntoxicationStage;
 
         public string Format(string template)
         {
@@ -165,7 +174,20 @@ namespace DutchGame
         public int priority = 1;
         public float cooldown = 0f;
         public string tone = "normal";
+        // Opt out per dialogue; omitted fields keep existing JSON skippable.
+        public bool blockSkipping;
         public string[] lines;
+        public string[] warmedLines;
+        public string[] intoxicatedLines;
+
+        public string[] GetLines(int dealerIntoxicationStage)
+        {
+            if (dealerIntoxicationStage >= 2 && intoxicatedLines != null && intoxicatedLines.Length > 0)
+                return intoxicatedLines;
+            if (dealerIntoxicationStage >= 1 && warmedLines != null && warmedLines.Length > 0)
+                return warmedLines;
+            return lines;
+        }
 
         public DialogueTone GetTone()
         {

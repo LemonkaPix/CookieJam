@@ -168,6 +168,37 @@ namespace DutchGame
         }
 
         /// <summary>
+        /// Newlines separate consecutive subtitle pages within one dialogue.
+        /// Parse styling first so tags spanning a page break remain active on both pages.
+        /// </summary>
+        public static List<ParsedDialogue> ParsePages(string raw)
+        {
+            string normalized = (raw ?? string.Empty)
+                .Replace("\r\n", "\n").Replace('\r', '\n').Replace("\\n", "\n");
+            ParsedDialogue parsed = Parse(normalized);
+            List<ParsedDialogue> pages = new List<ParsedDialogue>();
+            ParsedDialogue page = new ParsedDialogue();
+
+            for (int i = 0; i <= parsed.Length; i++)
+            {
+                if (i == parsed.Length || parsed.Chars[i].Char == '\n')
+                {
+                    if (page.Chars.Exists(c => !char.IsWhiteSpace(c.Char)))
+                        pages.Add(page);
+                    page = new ParsedDialogue();
+                    continue;
+                }
+
+                StyledChar character = parsed.Chars[i];
+                page.Chars.Add(character);
+                if (character.ShakeIntensity > 0f)
+                    page.HasAnyShake = true;
+            }
+
+            return pages;
+        }
+
+        /// <summary>
         /// Builds a valid Unity rich-text string for the first <paramref name="visibleCount"/> characters
         /// and fills <paramref name="shakePerIndex"/> with a 1-to-1 per-character shake intensity array.
         /// </summary>

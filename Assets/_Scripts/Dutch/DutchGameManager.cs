@@ -328,7 +328,10 @@ namespace DutchGame
                 CardName = cardName,
                 PlayerScore = playerScore,
                 DealerScore = dealerScore,
-                RoundNumber = _roundNumber
+                RoundNumber = _roundNumber,
+                // The penalty line is spoken BEFORE she takes the newly lost life's dose.
+                DealerIntoxicationStage = Mathf.Max(0, MaxLives - _dealerLives -
+                    (trigger == DealerDialogueTrigger.DealerTakesDrugPenalty ? 1 : 0))
             };
             _dialogue.Trigger(trigger, ctx, force);
         }
@@ -435,11 +438,8 @@ namespace DutchGame
             );
             yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.10f));
 
-            if (needsTutorial)
-            {
-                TriggerDialogue(DealerDialogueTrigger.IntroBeforeEmerge, force: true);
-                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.85f));
-            }
+            TriggerDialogue(DealerDialogueTrigger.IntroBeforeEmerge, force: true);
+            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 0.85f));
 
             // 3. Dealer emerges from the darkness as the table lamp warms up
             const float emergeDuration = 2.3f;
@@ -466,6 +466,24 @@ namespace DutchGame
             }
 
             yield return new WaitForSeconds(0.28f);
+
+            // Every wake-up explains the premise, independently of the tutorial preference.
+            // Play beats individually so the two-line ambient queue cannot discard story lines.
+            DealerDialogueTrigger[] storyBeats =
+            {
+                DealerDialogueTrigger.IntroHangar,
+                DealerDialogueTrigger.IntroPoisonedSupply,
+                DealerDialogueTrigger.IntroSuspect,
+                DealerDialogueTrigger.IntroCardWager,
+                DealerDialogueTrigger.IntroStakes
+            };
+            foreach (DealerDialogueTrigger beat in storyBeats)
+            {
+                TriggerDialogue(beat, force: true);
+                // Wait through the reading hold and fade before introducing the next beat.
+                while (_dialogue != null && _dialogue.IsShowing)
+                    yield return null;
+            }
 
             // 4. First-time player -> guided tutorial; returning player -> straight to pouring lines & Round 1
             if (needsTutorial)
@@ -1027,11 +1045,12 @@ namespace DutchGame
 
             bool leftClick = Mouse.current.leftButton.wasPressedThisFrame;
             bool rightClick = Mouse.current.rightButton.wasPressedThisFrame;
+            bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
             // If currently holding up the physical Rules Sheet, any click puts it back down onto the table
             if (_rulesSheet != null && _rulesSheet.IsReading)
             {
-                if (leftClick || rightClick)
+                if ((leftClick || rightClick) && !pointerOverUI)
                     ToggleRulesSheet();
                 return;
             }
@@ -1039,7 +1058,7 @@ namespace DutchGame
             // Round Over: click anywhere on the screen to advance to the next round / new match!
             if (_phase == GamePhase.RoundOver && !_isResolvingAction)
             {
-                if (leftClick)
+                if (leftClick && !pointerOverUI)
                 {
                     ClearHover();
                     HandleNextRoundButton();
@@ -1047,7 +1066,6 @@ namespace DutchGame
                 return;
             }
 
-            bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             if (pointerOverUI)
             {
                 ClearHover();
@@ -2328,15 +2346,15 @@ namespace DutchGame
             }
         }
 
-        private IEnumerator WaitForDialogueTypingToFinish(float postTypePause = 0.2f, float maxWait = 10f)
+        private IEnumerator WaitForDialogueTypingToFinish(float postTypePause = 0.2f)
         {
             // Wait a frame so any just-triggered dialogue starts its typewriter coroutine
             yield return null;
 
-            float waited = 0f;
-            while (_dialogue != null && _dialogue.IsTypingOrQueued && waited < maxWait)
+            // A multi-page dialogue may take longer than ten seconds. Its internal reading
+            // pauses still count as unfinished, so gameplay cannot overtake later pages.
+            while (_dialogue != null && _dialogue.IsTypingOrQueued)
             {
-                waited += Time.unscaledDeltaTime;
                 yield return null;
             }
 
