@@ -1,0 +1,1049 @@
+{
+  "entries": [
+    {
+      "id": "MatchStartFirst",
+      "description": "Rozpoczęcie pierwszej partii (Runda 1)",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Usiądź. Zobaczymy, ile warta jest twoja <b><color=orange>pamięć</color></b>.",
+        "Kolejny chętny do stołu. <i>Karty już czekają.</i>",
+        "<b><color=orange>Trzy życia.</color></b> Czysta gra… <i>dopóki nie zmusisz mnie do zmiany zdania.</i>",
+        "Nie mrugaj za często. Tutaj każda karta ma swoje miejsce.",
+        "Zaczynajmy. Stół uwielbia ludzi, którzy <i>wierzą</i> w swoją pamięć."
+      ]
+    },
+    {
+      "id": "MatchRematchAfterPlayerWin",
+      "description": "Nowy mecz po wcześniejszym zwycięstwie gracza",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Wracasz po więcej? Tym razem <color=red>nie będę taki łagodny</color>.",
+        "Raz ci się poszczęściło. Zobaczmy, czy potrafisz to powtórzyć.",
+        "Pamiętam poprzednią partię. <b>Nie zamierzam</b> jej powtarzać.",
+        "Zwycięzcy zawsze wracają do stołu. <i>I zawsze zostawiają tu wszystko.</i>"
+      ]
+    },
+    {
+      "id": "MatchRematchAfterDealerWin",
+      "description": "Nowy mecz po wcześniejszej porażce gracza",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "Znowu ty? <i>Lubię graczy, którzy nie uczą się na błędach.</i>",
+        "Jeszcze jedna partia? Śmiało, stół zawsze jest <color=red>głodny</color>.",
+        "Poprzednim razem poszło <i>szybko</i>. Może teraz wytrzymasz dłużej.",
+        "Wracasz po rewanż. Zobaczymy, czy twoja pamięć wyzdrowiała."
+      ]
+    },
+    {
+      "id": "RoundStartPlayerFirst",
+      "description": "Początek kolejnej zwykłej rundy — zaczyna gracz",
+      "chance": 0.55,
+      "priority": 2,
+      "cooldown": 5.0,
+      "tone": "normal",
+      "lines": [
+        "Nowe rozdanie. Tym razem <b>ty</b> otwierasz.",
+        "Runda <color=orange>{round}</color>. Pierwszy ruch należy do ciebie.",
+        "Świeże karty, <i>stara pamięć</i>. Zaczynaj.",
+        "Pokaż, co wymyślisz w tej rundzie."
+      ]
+    },
+    {
+      "id": "RoundStartDealerFirst",
+      "description": "Początek kolejnej zwykłej rundy — zaczyna Dealer",
+      "chance": 0.55,
+      "priority": 2,
+      "cooldown": 5.0,
+      "tone": "normal",
+      "lines": [
+        "Runda <color=orange>{round}</color>. Tym razem <b>ja</b> nadaję tempo.",
+        "Moja kolej na otwarcie. <i>Obserwuj uważnie.</i>",
+        "Nowe karty na stole. Zaczynam <b>ja</b>.",
+        "Zobaczymy, jak poradzisz sobie, gdy to ja wykonam pierwszy ruch."
+      ]
+    },
+    {
+      "id": "RoundStartPlayerLastLife",
+      "description": "Start rundy, gdy graczowi zostało ostatnie życie",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Zostało ci <b><color=red>jedno życie</color></b>. Jedna pomyłka i <shake>po tobie</shake>.",
+        "<b>Ostatnia szansa.</b> <i>Czujesz, jak ciężkie stały się karty?</i>",
+        "Nie masz już marginesu na błędy. <b>Skup się.</b>",
+        "<color=red>Jedno życie.</color> Zobaczymy, jak radzisz sobie pod presją."
+      ]
+    },
+    {
+      "id": "RoundStartDealerCheatMode",
+      "description": "Start rundy na ostatnim życiu Dealera (aktywacja trybu oszusta)",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "cheat",
+      "lines": [
+        "Zaczynasz mnie <shake>irytować</shake>. <b><color=red>Koniec z grzeczną grą.</color></b>",
+        "Ostatnie życie… <i>Nie licz na to, że zagram <shake>czysto</shake>.</i>",
+        "Zasady są dla tych, którzy jeszcze mogą sobie pozwolić na porażkę.",
+        "Zapamiętaj jedną rzecz: to jest <b><color=red><shake=2.6>MÓJ</shake></color></b> stół."
+      ]
+    },
+    {
+      "id": "RoundStartSuddenDeath",
+      "description": "Start rundy, gdy obaj gracze mają po 1 życiu",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Oboje na krawędzi. <i><color=orange>Pięknie.</color></i>",
+        "Po <b><color=red>jednym życiu</color></b>. Wszystko rozstrzygnie się <shake>tutaj</shake>.",
+        "<b>Ostatnie rozdanie.</b> Niech wygra chłodniejsza głowa.",
+        "Jeden ruch dzieli nas od końca. <i>Zaczynajmy.</i>"
+      ]
+    },
+    {
+      "id": "InitialPeekFirstCard",
+      "description": "Gracz podgląda startowe karty na początku rundy",
+      "chance": 0.45,
+      "priority": 1,
+      "cooldown": 20.0,
+      "tone": "normal",
+      "lines": [
+        "Patrz uważnie. <i>Drugiej darmowej szansy nie będzie.</i>",
+        "Zapamiętaj je dobrze. Reszta pozostanie w <b>ciemności</b>.",
+        "Tylko <b>dwie</b>. Tyle musi ci wystarczyć.",
+        "Nie patrz za długo — <i>to i tak nie zmieni ich wartości.</i>"
+      ]
+    },
+    {
+      "id": "InitialPeekSlow",
+      "description": "Gracz zbyt długo zwleka z zakryciem kart podczas początkowego podglądu",
+      "chance": 1.0,
+      "priority": 2,
+      "cooldown": 15.0,
+      "tone": "mocking",
+      "lines": [
+        "<b>Wystarczy.</b> Albo już zapamiętałeś, albo nie zapamiętasz wcale.",
+        "<i>Rysujesz sobie mapę?</i> Zakryj je i grajmy.",
+        "Możesz się na nie patrzeć do rana, ale tura sama się nie zacznie.",
+        "Odkładaj je. <i>Zaczynam się nudzić.</i>"
+      ]
+    },
+    {
+      "id": "PlayerTakeLowFromDiscard",
+      "description": "Gracz bierze bardzo niską kartę (0–2 pkt) z odkrytego stosu",
+      "chance": 0.70,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "ominous",
+      "lines": [
+        "Łakomy kąsek. <i>Zapamiętam, gdzie położyłeś <color=orange>{card}</color>.</i>",
+        "Bierzesz <b><color=orange>{card}</color></b> na oczach wszystkich? <i>Odważnie.</i>",
+        "Dobra karta. Szkoda, że teraz <b>ja też wiem</b>, gdzie leży.",
+        "Chciwość podpowiada ci ruch. Zobaczymy, czy się opłaci."
+      ]
+    },
+    {
+      "id": "PlayerTakeFromDiscard",
+      "description": "Gracz bierze zwykłą kartę ze stosu odkrytego",
+      "chance": 0.35,
+      "priority": 1,
+      "cooldown": 12.0,
+      "tone": "normal",
+      "lines": [
+        "<i>Interesujący wybór.</i>",
+        "Naprawdę potrzebujesz <color=orange>{card}</color>? Ciekawe, co masz pod spodem.",
+        "Bierzesz ze stosu… czyli coś u ciebie mocno ciąży.",
+        "Dobrze wiedzieć, czego szukasz."
+      ]
+    },
+    {
+      "id": "PlayerDiscardDrawnHigh",
+      "description": "Gracz dobiera z talii wysoką kartę (10–13) i od razu ją wyrzuca",
+      "chance": 0.40,
+      "priority": 1,
+      "cooldown": 12.0,
+      "tone": "normal",
+      "lines": [
+        "<color=orange>{card}</color>… Nic dziwnego, że nie chcesz jej zatrzymać.",
+        "Ciężka karta. Słusznie, że leci na stos.",
+        "Nie tym razem. <i>Talia nie zawsze jest łaskawa.</i>",
+        "Brzydkie trafienie. Dobrze, że mogłeś to odrzucić."
+      ]
+    },
+    {
+      "id": "PlayerDiscardDrawnLow",
+      "description": "Gracz dobiera bardzo niską kartę (0–2) i mimo to ją odrzuca",
+      "chance": 0.85,
+      "priority": 3,
+      "cooldown": 10.0,
+      "tone": "ominous",
+      "lines": [
+        "Wyrzucasz <b><color=orange>{card}</color></b>? Albo masz idealną rękę, albo <i>nie wiesz, co robisz</i>.",
+        "Odrzucasz tak niską kartę… <i>Zaczynam się tobą interesować.</i>",
+        "Ciekawe. Co ty tam trzymasz, skoro <color=orange>{card}</color> ci nie wystarcza?",
+        "Śmiały gest. Albo <color=red>kosztowna pomyłka</color>."
+      ]
+    },
+    {
+      "id": "PlayerDiscardDrawnCard",
+      "description": "Gracz odrzuca zwykłą dobraną kartę z talii",
+      "chance": 0.25,
+      "priority": 1,
+      "cooldown": 16.0,
+      "tone": "normal",
+      "lines": [
+        "<i>Nie przypadła ci do gustu?</i>",
+        "Kolejna karta na stos.",
+        "Szukasz czegoś lepszego. Rozumiem.",
+        "Pudło w talii."
+      ]
+    },
+    {
+      "id": "PlayerSwapDiscardGoodCard",
+      "description": "Gracz podmienia kartę i wyrzuca bardzo dobrą kartę (0–1 pkt) ze swojej ręki",
+      "chance": 0.90,
+      "priority": 3,
+      "cooldown": 8.0,
+      "tone": "mocking",
+      "lines": [
+        "Wyrzucasz <b><color=orange>{card}</color></b> ze swojej ręki? <i>Pomyliły ci się miejsca?</i>",
+        "Oj… chyba zapomniałeś, gdzie leżała ta karta.",
+        "Oddajesz <color=orange>{card}</color> na stos? <i>Dziękuję za prezent.</i>",
+        "<b>Boli, prawda?</b> Pamięć lubi płatać figle."
+      ]
+    },
+    {
+      "id": "PlayerSwapDiscardHighCard",
+      "description": "Gracz pozbywa się wysokiej karty (11–13 pkt) z ręki przez podmianę",
+      "chance": 0.40,
+      "priority": 1,
+      "cooldown": 12.0,
+      "tone": "normal",
+      "lines": [
+        "Dobry ruch. Pozbyłeś się ciężaru.",
+        "<color=orange>{card}</color> znika z twojej strony stołu. <i>Sprytnie.</i>",
+        "Lżej na ręce, co?",
+        "Jednego kłopotu mniej."
+      ]
+    },
+    {
+      "id": "PlayerMatchSuccess",
+      "description": "Gracz trafia pasującą kartę [LPM]",
+      "chance": 0.65,
+      "priority": 2,
+      "cooldown": 6.0,
+      "tone": "normal",
+      "lines": [
+        "<b>Bystre oko.</b>",
+        "Pamiętałeś. <i>Doceniam.</i>",
+        "Czysty zrzut. O jedną kartę mniej.",
+        "Nieźle. Jeszcze nie zgubiłeś wątku.",
+        "<color=lime>Trafione.</color> Zaczynasz grać jak należy."
+      ]
+    },
+    {
+      "id": "PlayerMatchDownToLowCards",
+      "description": "Po udanym zrzucie gracz ma już 0 lub 1 kartę",
+      "chance": 1.0,
+      "priority": 3,
+      "cooldown": 8.0,
+      "tone": "ominous",
+      "lines": [
+        "Prawie puste ręce… <i>Nie ciesz się zbyt wcześnie.</i>",
+        "Tyle ci zostało? Muszę <b>przyspieszyć</b>.",
+        "Zrobiło się <color=red>groźnie</color>. Zobaczymy, czy dowieziesz to do końca.",
+        "Im mniej masz kart, tym bardziej przykuwasz moją uwagę."
+      ]
+    },
+    {
+      "id": "PlayerMatchFail",
+      "description": "Gracz pudłuje przy rzucaniu pasującej karty (+1 karta kary)",
+      "chance": 0.90,
+      "priority": 3,
+      "cooldown": 4.0,
+      "tone": "mocking",
+      "lines": [
+        "<i>Pamięć zawodzi, co?</i>",
+        "To nie była ta karta. Weź kolejną <color=red>w prezencie</color>.",
+        "<b><color=red>Pudło.</color></b> A teraz ja też wiem, gdzie leży <color=orange>{card}</color>.",
+        "Chciwość i zła pamięć to <shake>zabójcze</shake> połączenie.",
+        "<color=red>Błąd.</color> Talia chętnie uzupełni twoją rękę."
+      ]
+    },
+    {
+      "id": "PlayerMatchFailHandLimit",
+      "description": "Gracz pudłuje i dobija do limitu 7 kart (blokada rzucania w turze)",
+      "chance": 1.0,
+      "priority": 3,
+      "cooldown": 5.0,
+      "tone": "mocking",
+      "lines": [
+        "<b><color=red>Siedem kart…</color></b> Ręce pełne śmieci. Na tę turę wystarczy.",
+        "Więcej już nie uniesiesz. Zostaw ten stos w spokoju.",
+        "Pełny stół po twojej stronie. Wygląda to… <i>żałośnie</i>.",
+        "<b>Limit kart.</b> Może następnym razem najpierw pomyślisz."
+      ]
+    },
+    {
+      "id": "PlayerAbilityJackStart",
+      "description": "Gracz uruchamia przywilej Waleta (zamiana w ciemno)",
+      "chance": 0.65,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=lightblue>Walet.</color></b> Wybieraj — <i>ciekawe, co mi oddasz.</i>",
+        "Zamiana w ciemno. Zobaczymy, kto na tym straci.",
+        "Chcesz sięgnąć po moje karty? <i>Proszę bardzo.</i>",
+        "Śmiało. Przekonajmy się, czy masz wyczucie."
+      ]
+    },
+    {
+      "id": "PlayerAbilityJackAfterSwap",
+      "description": "Gracz zakończył zamianę Waletem (neutralna)",
+      "chance": 0.50,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "normal",
+      "lines": [
+        "<i>Interesująca wymiana.</i>",
+        "Ciekawe, czy będziesz z tego zadowolony na koniec rundy.",
+        "Dobrze. Teraz żadne z nas nie śpi spokojnie.",
+        "Przesunięte. Zobaczymy, kto zrobił lepszy interes."
+      ]
+    },
+    {
+      "id": "PlayerAbilityJackBadTrade",
+      "description": "Gracz zamienił Waletem swoją niską kartę (<=2) na wysoką kartę Dealera (>=9)",
+      "chance": 1.0,
+      "priority": 3,
+      "cooldown": 5.0,
+      "tone": "mocking",
+      "lines": [
+        "<i>Heh…</i> Jeśli myślisz, że to był dobry interes, <b>poczekaj na odkrycie</b>.",
+        "Dziękuję. Naprawdę nie musiałeś być aż tak <i>hojny</i>.",
+        "<b>Cudowna zamiana.</b> <i>Dla mnie, rzecz jasna.</i>",
+        "Czasem ślepy los uśmiecha się wyłącznie do stołu."
+      ]
+    },
+    {
+      "id": "PlayerAbilityJackStoleGood",
+      "description": "Gracz ukradł Waletem bardzo dobrą kartę Dealera (<=2)",
+      "chance": 0.90,
+      "priority": 3,
+      "cooldown": 6.0,
+      "tone": "ominous",
+      "lines": [
+        "…Zabrałeś <b>dokładnie tę</b>, której nie chciałem oddać.",
+        "Szczęśliwy strzał. <color=red>Zapamiętam to.</color>",
+        "Nieźle. Trafiłeś w czuły punkt.",
+        "<shake>Oddawaj…</shake> <i>Cóż, przynajmniej na razie jest twoja.</i>"
+      ]
+    },
+    {
+      "id": "PlayerAbilityQueenPeekOwn",
+      "description": "Gracz używa Damy, żeby podejrzeć własną kartę",
+      "chance": 0.65,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "mocking",
+      "lines": [
+        "<i>Już zapomniałeś</i>, co trzymasz pod własnym nosem?",
+        "Odświeżasz pamięć? Mądrze.",
+        "<color=magenta>Dama</color> na własną kartę… Niepewność cię zjada.",
+        "Zaglądaj. Przynajmniej jedną tajemnicę mniej."
+      ]
+    },
+    {
+      "id": "PlayerAbilityQueenPeekDealer",
+      "description": "Gracz używa Damy, żeby podejrzeć kartę Dealera",
+      "chance": 0.75,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "ominous",
+      "lines": [
+        "<i>Ciekawski…</i> Podoba ci się to, co widzisz?",
+        "Zaglądasz mi w karty. Mam nadzieję, że cię to zmartwiło.",
+        "Patrz, ile chcesz. I tak nie powstrzymasz nieuniknionego.",
+        "Teraz znasz jeden z moich <b><color=magenta>sekretów</color></b>."
+      ]
+    },
+    {
+      "id": "PlayerAbilitySkipped",
+      "description": "Gracz pomija przywilej Waleta lub Damy",
+      "chance": 0.80,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "normal",
+      "lines": [
+        "Rezygnujesz z przewagi? <i>Twój wybór.</i>",
+        "Nie chcesz mieszać na stole? Ostrożnie.",
+        "Pomijasz przywilej. Albo ufasz swojej ręce, albo <i>się boisz</i>.",
+        "Jak chcesz. Mnie to tylko ułatwia sprawę."
+      ]
+    },
+    {
+      "id": "DealerAbilityJack",
+      "description": "Dealer używa Waleta (zwykła zamiana)",
+      "chance": 0.85,
+      "priority": 3,
+      "cooldown": 6.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=lightblue>Walet.</color></b> Zamieńmy się.",
+        "Ta karta będzie lepiej leżeć po <b>mojej</b> stronie.",
+        "Pozwól, że <i>pożyczę</i> jedną z twoich kart.",
+        "Czas trochę namieszać w twoich planach."
+      ]
+    },
+    {
+      "id": "DealerAbilityJackStealKnown",
+      "description": "Dealer używa Waleta i świadomie kradnie znaną niską kartę gracza",
+      "chance": 1.0,
+      "priority": 3,
+      "cooldown": 5.0,
+      "tone": "mocking",
+      "lines": [
+        "Pamiętasz tę dobrą kartę, którą schowałeś? <b><color=orange>Teraz jest moja.</color></b>",
+        "Wiedziałem, że to trzymasz. <b>Biorę ją.</b>",
+        "Szkoda byłoby zostawić taką perłę po twojej stronie.",
+        "<i>Dziękuję za przechowanie jej dla mnie.</i>"
+      ]
+    },
+    {
+      "id": "DealerAbilityQueenOwn",
+      "description": "Dealer używa Damy, żeby podejrzeć własną zakrytą kartę",
+      "chance": 0.65,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "normal",
+      "lines": [
+        "Przypomnijmy sobie, co tu mam…",
+        "Sprawdźmy tę jedną niewiadomą.",
+        "<b><color=magenta>Dama.</color></b> Lubię wiedzieć, na czym stoję.",
+        "<i>Ach… dobrze wiedzieć.</i>"
+      ]
+    },
+    {
+      "id": "DealerAbilityQueenPlayer",
+      "description": "Dealer używa Damy, żeby podejrzeć kartę gracza",
+      "chance": 0.85,
+      "priority": 2,
+      "cooldown": 6.0,
+      "tone": "ominous",
+      "lines": [
+        "Zobaczmy, co przede mną <i>ukrywasz</i>…",
+        "Ciekawe… <b>Zapamiętam to sobie.</b>",
+        "Twoja karta nie ma już przede mną <color=magenta>tajemnic</color>.",
+        "<i>Hmm. Bardzo interesujące.</i>"
+      ]
+    },
+    {
+      "id": "DealerTakeFromDiscard",
+      "description": "Dealer bierze kartę z odkrytego stosu",
+      "chance": 0.45,
+      "priority": 1,
+      "cooldown": 10.0,
+      "tone": "normal",
+      "lines": [
+        "Dzięki. Chętnie przygarnę <color=orange>{card}</color>.",
+        "To mi się przyda.",
+        "Zostawiłeś na wierzchu <color=orange>{card}</color>? <i>Nie odmówię.</i>",
+        "Biorę ze stosu."
+      ]
+    },
+    {
+      "id": "DealerOpportunisticMatch",
+      "description": "Dealer rzuca pasującą kartę ze swojej ręki",
+      "chance": 0.70,
+      "priority": 2,
+      "cooldown": 6.0,
+      "tone": "normal",
+      "lines": [
+        "Tę też znam.",
+        "Pasuje. Pozbędę się tego od razu.",
+        "O jedną kartę mniej po mojej stronie.",
+        "<i>Dobra pamięć popłaca.</i>"
+      ]
+    },
+    {
+      "id": "DealerMatchChain",
+      "description": "Dealer robi serię / łańcuch pasujących kart (2+ pod rząd)",
+      "chance": 1.0,
+      "priority": 3,
+      "cooldown": 5.0,
+      "tone": "mocking",
+      "lines": [
+        "<b>I jeszcze jedna.</b>",
+        "Nie skończyłem. Kolejna na stos.",
+        "Patrz, jak szybko znika moja ręka.",
+        "<b><color=orange>Seria.</color></b> <i>Nadążasz jeszcze?</i>"
+      ]
+    },
+    {
+      "id": "DealerLowCardCount",
+      "description": "Dealerowi została 1 lub 0 kart",
+      "chance": 0.90,
+      "priority": 3,
+      "cooldown": 10.0,
+      "tone": "ominous",
+      "lines": [
+        "Prawie czysto po mojej stronie.",
+        "<color=red>Kończy ci się czas.</color>",
+        "Widzisz, jak mało mi zostało? <i>Zastanów się nad swoim ruchem.</i>",
+        "To już końcówka tej rundy."
+      ]
+    },
+    {
+      "id": "DeckReshuffled",
+      "description": "Talia się skończyła i stos odrzuconych zostaje przetasowany",
+      "chance": 0.90,
+      "priority": 2,
+      "cooldown": 15.0,
+      "tone": "normal",
+      "lines": [
+        "Talia się skończyła. <i>Długa partia…</i>",
+        "Przetasujmy stos. Żadne z nas nie chce odpuścić.",
+        "Ciągnie się ta runda. Zaczynamy od nowa ze stosem.",
+        "Karty wracają do gry. Zobaczymy, kto <b>pęknie pierwszy</b>."
+      ]
+    },
+    {
+      "id": "DealerCheatBrazenSwap",
+      "description": "OSZUSTWO 1: Dealer bezczelnie kradnie najlepszą kartę gracza i wciska swój śmieć",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "cheat",
+      "lines": [
+        "Ta karta należy do <b><color=red><shake>MNIE</shake></color></b>. A ty weź ten śmieć.",
+        "Nie potrzebuję Waleta, żeby wziąć to, co <shake>chcę</shake>.",
+        "Podobała ci się ta karta? <b><color=red>Już nie jest twoja.</color></b>",
+        "Mówiłem, że to <b><shake>mój stół</shake></b>. Zamieniamy się — <i>bez dyskusji</i>."
+      ]
+    },
+    {
+      "id": "DealerCheatSleeveDig",
+      "description": "OSZUSTWO 2: Dealer wyciąga najniższą kartę prosto z talii / rękawa",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "cheat",
+      "lines": [
+        "Pozwól, że sam sobie dobiorę… <i><color=red><shake>stąd</shake></color></i>.",
+        "Ta karta z rękawa pasuje mi <b>znacznie lepiej</b>.",
+        "Szczęście? <i>Nie.</i> Po prostu wiem, <shake>gdzie szukać</shake>.",
+        "Moją schowam pod spód. A tę wezmę <b><color=red>dla siebie</color></b>."
+      ]
+    },
+    {
+      "id": "DealerCheatIllegalDumpScramble",
+      "description": "OSZUSTWO 3: Dealer nielegalnie wyrzuca wysoką kartę i miesza karty gracza",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "cheat",
+      "lines": [
+        "Ta mi przeszkadza. A teraz <b><color=red><shake>zgaduj</shake></color></b>, gdzie są twoje karty.",
+        "Wyrzucam to. I przy okazji <i>trochę ci tu poprzestawiam</i>.",
+        "Pamiętałeś swoje karty? <b><color=red><shake>Już nie.</shake></color></b>",
+        "Zasady są elastyczne, gdy <shake>gaśnie światło</shake>."
+      ]
+    },
+    {
+      "id": "PlayerCallDutch",
+      "description": "Gracz bije w dzwonek i ogłasza DUTCH",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Pewny siebie. Została mi jeszcze <b>jedna tura</b>.",
+        "Dzwonisz? Zobaczymy, czy nie pospieszyłeś się za bardzo.",
+        "<b><color=orange>Dutch.</color></b> Mam jeden ruch, żeby <i>zepsuć ci humor</i>.",
+        "Odważnie. Zaraz sprawdzimy, co naprawdę kryjesz."
+      ]
+    },
+    {
+      "id": "PlayerCallDutchEarly",
+      "description": "Gracz ogłasza DUTCH bardzo wcześnie (tura 1–2)",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b>Już?</b> Albo blefujesz, albo miałeś niesamowite rozdanie.",
+        "Tak wcześnie bijesz w dzwonek? <i>Intrygujące…</i>",
+        "Błyskawiczny <b><color=orange>Dutch</color></b>. Zaraz się przekonamy, czy to geniusz, czy <shake>szaleństwo</shake>.",
+        "Nawet nie zdążyłem się rozgrzać, a ty już kończysz?"
+      ]
+    },
+    {
+      "id": "DealerCallDutch",
+      "description": "Dealer bije w dzwonek i ogłasza DUTCH",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=red>Dutch.</color></b> Masz ostatnią turę — <i>wykorzystaj ją mądrze</i>.",
+        "<b>Wystarczy.</b> Jedna ostatnia tura dla ciebie.",
+        "Dzwonek zabrzmiał. Pokaż, na co cię stać w ostatnim ruchu.",
+        "To koniec zabawy. Masz <b>jedną szansę</b>, żeby mnie przebić."
+      ]
+    },
+    {
+      "id": "RoundOverPlayerWin",
+      "description": "Koniec rundy — gracz wygrywa czystym Dutchem",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Tym razem twoja górą. <i>Tracę życie.</i>",
+        "<b><color=lime>{playerScore}</color></b> przeciwko moim {dealerScore}… Dobrze rozegrane.",
+        "Przyznaję — nie doceniłem cię w tej rundzie.",
+        "Wygrywasz rozdanie. <i>Ale partia jeszcze się nie skończyła.</i>"
+      ]
+    },
+    {
+      "id": "RoundOverDealerFailedDutch",
+      "description": "Koniec rundy — gracz wygrywa, bo Dealer źle ogłosił Dutch (+10 kary)",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<shake>Przeliczyłem się…</shake> <b>To się nie powtórzy.</b>",
+        "Nieudany Dutch. Zbyt szybko zadzwoniłem.",
+        "Dwadzieścia razy bym to wygrał, ale nie tym razem. <i><shake>Psia mać.</shake></i>",
+        "Zaskoczyłeś mnie. Zapłacę za tę pewność siebie."
+      ]
+    },
+    {
+      "id": "RoundOverDealerWin",
+      "description": "Koniec rundy — Dealer wygrywa czystym Dutchem",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "Za wolno. <b><color=red>Tracisz życie.</color></b>",
+        "<b>{dealerScore} punktów.</b> <i>Nawet nie byłeś blisko.</i>",
+        "Stół zgarnia tę rundę. <color=red>Jedno życie mniej.</color>",
+        "Ładna próba. <i>Ale niewystarczająca.</i>"
+      ]
+    },
+    {
+      "id": "RoundOverPlayerFailedDutch",
+      "description": "Koniec rundy — gracz przegrał własny Dutch (+10 kary)",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "Naprawdę myślałeś, że {playerScore} wystarczy? <b><color=red>Plus dziesięć kary.</color></b>",
+        "Pycha kosztuje. Ten dzwonek obrócił się przeciwko tobie.",
+        "Źle policzyłeś. <color=red>Kara</color> za przedwczesny Dutch.",
+        "Zadzwoń jeszcze raz, <i>kiedy nauczysz się liczyć swoje karty</i>."
+      ]
+    },
+    {
+      "id": "RoundOverPlayerFailedDutchTie",
+      "description": "Koniec rundy — gracz ogłosił Dutch i zremisował punktami (przegrywa przez regułę remisu!)",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "<b>Remis</b> przy twoim Dutchu… A remis zawsze działa na <b><color=orange>moją</color></b> korzyść.",
+        "Po {playerScore} punktów. Szkoda, że to <b>TY</b> uderzyłeś w dzwonek.",
+        "<i>Tak blisko…</i> a jednak <color=red>przegrywasz</color>. Uwielbiam tę zasadę.",
+        "Dokładny remis. <b><color=red>Kara</color></b> ląduje po twojej stronie."
+      ]
+    },
+    {
+      "id": "RoundOverZeroPointsPlayer",
+      "description": "Koniec rundy — gracz osiągnął idealne 0 punktów!",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=orange>Zero punktów…</color></b> Imponujące.",
+        "Czyste <b><color=orange>zero</color></b>. Nieczęsto widuję taką rękę przy tym stole.",
+        "Zero. <i>Chapeau bas</i> — ale nie przyzwyczajaj się.",
+        "<b>Idealny wynik.</b> Nawet nie mam jak tego podważyć."
+      ]
+    },
+    {
+      "id": "RoundOverZeroPointsDealer",
+      "description": "Koniec rundy — Dealer osiągnął idealne 0 punktów!",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "<b><color=orange>Zero punktów.</color></b> <i>Perfekcja.</i>",
+        "Spójrz na to: <b>okrągłe zero</b>. Nie miałeś szans.",
+        "Tak właśnie gra się w Dutch. <b><color=orange>Zero.</color></b>",
+        "Czysta perfekcja. <b><color=red>Oddawaj życie.</color></b>"
+      ]
+    },
+    {
+      "id": "RoundOverCloseCall",
+      "description": "Koniec rundy — różnica zaledwie 1 punktu!",
+      "chance": 0.90,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "O <b><color=orange>jeden</color></b> marny punkt…",
+        "<b>{playerScore}</b> do <b>{dealerScore}</b>. <i>Na włosku.</i>",
+        "Jeden punkt różnicy. Napięcie aż gęstnieje w powietrzu.",
+        "O włos. Jedna inna karta i wynik byłby odwrotny."
+      ]
+    },
+    {
+      "id": "RoundOverPlayerDisaster",
+      "description": "Koniec rundy — gracz przegrał z ogromną liczbą punktów (>= 25)",
+      "chance": 0.90,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "mocking",
+      "lines": [
+        "<b><color=red>{playerScore} punktów?!</color></b> Co ty w ogóle zbierałeś?",
+        "Kolekcjonujesz figury? W tej grze chodzi o <b>MNIEJ</b> punktów.",
+        "<b><color=red>Rzeź.</color></b> <i>Trudno nawet na to patrzeć.</i>",
+        "Katastrofalna ręka. Może zajrzyj na tę kartkę z zasadami."
+      ]
+    },
+    {
+      "id": "MatchOverPlayerWin",
+      "description": "Koniec całego meczu — gracz wygrywa",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=lime>Wygrałeś.</color></b> Wszystkie moje życia zgasły… <i>na razie</i>.",
+        "Masz stalową pamięć. Zwycięstwo jest <b>twoje</b>.",
+        "Pokonałeś stół. Rzadki widok. Możesz odejść… <i>albo zagrać jeszcze raz</i>.",
+        "Dobra partia. Z przyjemnością zrewanżuję się następnym razem."
+      ]
+    },
+    {
+      "id": "MatchOverPlayerWinAfterCheat",
+      "description": "Koniec całego meczu — gracz wygrywa MIMO oszukiwania Dealera!",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "cheat",
+      "lines": [
+        "Nawet kiedy <shake>złamałem zasady</shake>… <b><color=lime>wygrałeś</color></b>.",
+        "<shake>Oszukiwałem</shake> ci prosto w oczy, a ty i tak mnie pokonałeś. <i>Niesamowite.</i>",
+        "Chylę czoła. Zwycięstwo mimo znaczonych kart smakuje najlepiej, prawda?",
+        "<b><shake>Niemożliwe…</shake></b> Nawet mój własny stół cię nie zatrzymał."
+      ]
+    },
+    {
+      "id": "MatchOverDealerWin",
+      "description": "Koniec całego meczu — Dealer wygrywa",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Twoje życia się skończyły. <b><color=red>Stół zawsze wygrywa.</color></b>",
+        "<b>Koniec gry.</b> Zostaw karty i odejdź — <i>albo spróbuj jeszcze raz</i>.",
+        "Zgasła ostatnia iskra. <i>Wiedziałem, jak to się skończy.</i>",
+        "Było ciekawie. Ale pamięć to za mało, żeby mnie pokonać."
+      ]
+    },
+    {
+      "id": "RulesSheetReadFirst",
+      "description": "Gracz podnosi kartkę z zasadami pierwszy raz w meczu",
+      "chance": 1.0,
+      "priority": 2,
+      "cooldown": 10.0,
+      "tone": "normal",
+      "lines": [
+        "Czytaj dokładnie. <i>Nie znoszę wymówek.</i>",
+        "Zapoznaj się z zasadami. Potem nie będzie taryfy ulgowej.",
+        "<color=red>Czerwony Król</color> to <b>zero</b>, Czarny to <b>trzynaście</b>. Proste, prawda?",
+        "Śmiało, przeczytaj. Wiedza cię nie uratuje, ale przynajmniej zrozumiesz, czemu przegrywasz."
+      ]
+    },
+    {
+      "id": "RulesSheetReadAgain",
+      "description": "Gracz ponownie podnosi kartkę z zasadami w tym samym meczu",
+      "chance": 0.65,
+      "priority": 1,
+      "cooldown": 18.0,
+      "tone": "mocking",
+      "lines": [
+        "<i>Znowu zaglądasz w zasady?</i>",
+        "Jeśli nie pamiętasz zasad, jak chcesz zapamiętać <b>karty</b>?",
+        "Nadal nic się na tej kartce nie zmieniło.",
+        "Potrzebujesz ściągawki? <i>Proszę bardzo.</i>"
+      ]
+    },
+    {
+      "id": "RulesSheetReadAfterCheat",
+      "description": "Gracz podnosi kartkę z zasadami po tym, jak Dealer oszukał w tej rundzie",
+      "chance": 1.0,
+      "priority": 4,
+      "cooldown": 12.0,
+      "tone": "cheat",
+      "lines": [
+        "Tego <b><color=red><shake>nie znajdziesz</shake></color></b> na tej kartce.",
+        "Szukasz paragrafu na mój ostatni ruch? <i>Powodzenia.</i>",
+        "Ta kartka obowiązuje <b>ciebie</b>. <i>Nie mnie.</i>",
+        "Możesz czytać ją do jutra — i tak nie oddam ci tamtej karty."
+      ]
+    },
+    {
+      "id": "PlayerIdleTurn",
+      "description": "Gracz zbyt długo nie wykonuje ruchu w swojej turze (~14 s)",
+      "chance": 0.90,
+      "priority": 1,
+      "cooldown": 18.0,
+      "tone": "normal",
+      "lines": [
+        "Nie mamy całej nocy.",
+        "<i>Śpisz?</i> Twoja kolej.",
+        "Im dłużej czekasz, tym łatwiej zapomnieć, gdzie co leży.",
+        "<b>Stuk-puk.</b> Karty czekają.",
+        "<i>Wahanie zdradza więcej, niż myślisz.</i>"
+      ]
+    },
+    {
+      "id": "LockedBellClicked",
+      "description": "Gracz klika dzwonek DUTCH, gdy nie może go użyć",
+      "chance": 0.85,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "mocking",
+      "lines": [
+        "Nie tak prędko. Dzwonek działa tylko na <b>początku</b> twojej tury.",
+        "<i>Niecierpliwy?</i> Jeszcze nie pora na dzwonek.",
+        "Zostaw ten dzwonek w spokoju, dopóki nie nadejdzie twój moment.",
+        "Nie możesz teraz ogłosić <color=orange>Dutch</color>. Najpierw dokończ, co zacząłeś."
+      ]
+    },
+    {
+      "id": "TouchDealerCardsForbidden",
+      "description": "Gracz klika karty Dealera poza fazą Waleta lub Damy",
+      "chance": 0.85,
+      "priority": 2,
+      "cooldown": 8.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=red><shake>Ręce przy sobie.</shake></color></b>",
+        "To są <b>MOJE</b> karty. Nie dotykaj ich bez Waleta albo Damy.",
+        "Ciekawskie palce łatwo stracić przy tym stole.",
+        "Trzymaj się <b>swojej</b> połowy stołu."
+      ]
+    },
+    {
+      "id": "TutorialStartPeek",
+      "description": "TUTORIAL Krok 1: Powitanie i podgląd 2 początkowych kart",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Zanim zagramy o życie — nauczę cię zasad. Kliknij <b><color=orange>2 swoje karty</color></b>, aby je podejrzeć i zapamiętać."
+      ]
+    },
+    {
+      "id": "TutorialPeekConfirm",
+      "description": "TUTORIAL Krok 1b: Po podejrzeniu 2 kart — przypomnienie wartości i zakrycie",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Zapamiętaj ich miejsca! <color=red>Czerwony Król</color> to <b><color=orange>0 pkt</color></b>, Czarny aż <b>13 pkt</b>. Kliknij <b>ZAKRYJ KARTY [Spacja]</b>."
+      ]
+    },
+    {
+      "id": "TutorialMatchThrow",
+      "description": "TUTORIAL Krok 2: Nauka rzucania pasującej karty [LPM]",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Na stosie leży <b><color=orange>{card}</color></b>. Kliknij <b>LPM</b> podświetloną pasującą kartę w swojej ręce, aby ją zrzucić! <i>(Pudło = +1 karta kary)</i>."
+      ]
+    },
+    {
+      "id": "TutorialMatchSuccess",
+      "description": "TUTORIAL Krok 3: Po udanym zrzucie — dobieranie z Zakrytej Talii",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=lime>Świetnie!</color></b> Pozbyłeś się karty. Teraz kliknij <b><color=orange>Zakrytą Talię</color></b>, aby dobrać nową kartę."
+      ]
+    },
+    {
+      "id": "TutorialSwapLowCard",
+      "description": "TUTORIAL Krok 3b: Gracz dobrał niską kartę — podmiana za swoją",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Dobrałeś <b><color=orange>{card}</color></b> — to świetna, niska karta! Kliknij jedną ze swoich <b>nieznanych kart</b>, aby ją podmienić."
+      ]
+    },
+    {
+      "id": "TutorialEndFirstTurn",
+      "description": "TUTORIAL Krok 3c: Zakończenie pierwszej tury",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Na koniec tury możesz jeszcze dorzucić pasującą kartę albo kliknąć <b><color=lime>ZAKOŃCZ TURĘ [Spacja]</color></b>."
+      ]
+    },
+    {
+      "id": "TutorialDealerTurn",
+      "description": "TUTORIAL Krok 4: Tura Dealera podczas treningu",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Teraz moja kolej. <i>Obserwuj uważnie, co biorę ze stosu i co wyrzucam</i> — dobra pamięć daje przewagę."
+      ]
+    },
+    {
+      "id": "TutorialDrawQueen",
+      "description": "TUTORIAL Krok 5: Dobieranie karty, żeby poznać przywilej Damy",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Twoja tura. Dobierz kolejną kartę z <b><color=orange>Zakrytej Talii</color></b>."
+      ]
+    },
+    {
+      "id": "TutorialQueenHolding",
+      "description": "TUTORIAL Krok 5b: Gracz trzyma Damę — odrzucenie aktywuje podgląd",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=magenta>Dama (12 pkt)</color></b> jest ciężka, ale po odrzuceniu daje przywilej! Kliknij <b>ODRZUĆ NA STOS [Spacja]</b>."
+      ]
+    },
+    {
+      "id": "TutorialQueenSelect",
+      "description": "TUTORIAL Krok 5c: Wybór karty do podejrzenia przywilejem Damy",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Przywilej <b><color=magenta>Damy</color></b>! Kliknij dowolną zakrytą kartę (swoją lub moją), żeby ją podejrzeć."
+      ]
+    },
+    {
+      "id": "TutorialDrawJack",
+      "description": "TUTORIAL Krok 6: Dobieranie karty, żeby poznać przywilej Waleta",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Dobierz kartę z <b><color=orange>Zakrytej Talii</color></b> — poznasz teraz ostatni przywilej."
+      ]
+    },
+    {
+      "id": "TutorialJackHolding",
+      "description": "TUTORIAL Krok 6b: Gracz trzyma Waleta — odrzucenie aktywuje zamianę w ciemno",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=lightblue>Walet (11 pkt)</color></b>! Odrzuć go na stos <b>[Spacja]</b>, aby zamienić swoją kartę z moją <i>bez patrzenia</i>."
+      ]
+    },
+    {
+      "id": "TutorialJackSelect",
+      "description": "TUTORIAL Krok 6c: Wybór kart do zamiany Waletem",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Przywilej <b><color=lightblue>Waleta</color></b>! Kliknij najpierw <b>swoją</b> kartę, a potem <b>moją</b> (albo kliknij Pomiń)."
+      ]
+    },
+    {
+      "id": "TutorialCallDutch",
+      "description": "TUTORIAL Krok 7: Nauka ogłaszania DUTCH za pomocą Dzwonka",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "Znasz już zasady. Gdy masz mało punktów, na początku tury kliknij <b><color=orange>Dzwonek</color></b> (lub <b>[D]</b>), aby ogłosić <b>DUTCH!</b> Spróbuj teraz."
+      ]
+    },
+    {
+      "id": "TutorialDutchCalled",
+      "description": "TUTORIAL Krok 7b: Po uderzeniu w dzwonek — ostatnia tura Dealera",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "ominous",
+      "lines": [
+        "<b><color=orange>Dutch!</color></b> Teraz mam jedną ostatnią turę — potem odkrywamy karty. Kto ma <b>mniej punktów</b>, wygrywa."
+      ]
+    },
+    {
+      "id": "TutorialFinishWin",
+      "description": "TUTORIAL Koniec: Gracz wygrał rundę treningową (bez utraty żyć) + rzut ściągi na stół",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "<b><color=lime>Świetnie — wygrałeś trening!</color></b> Życia są nietknięte. Rzucam ci na stół <b><color=orange>ściągę z zasadami</color></b> — zawsze możesz po nią sięgnąć. <i>Czas na prawdziwą grę.</i>"
+      ]
+    },
+    {
+      "id": "TutorialFinishLose",
+      "description": "TUTORIAL Koniec: Gracz przegrał rundę treningową (bez utraty żyć!) + rzut ściągi na stół",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "W tutorialu <b>nie tracisz życia</b>. Rzucam ci na stół <b><color=orange>ściągę z zasadami</color></b> — gdybyś czegoś zapomniał, zawsze tu leży. <i>Czas na prawdziwą grę.</i>"
+      ]
+    }
+  ]
+}

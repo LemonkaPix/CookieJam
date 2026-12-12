@@ -34,6 +34,7 @@ namespace DutchGame
         [SerializeField] private RulesSheet _rulesSheet;
         [SerializeField] private DutchHUD _hud;
         [SerializeField] private DutchAudio _audio;
+        [SerializeField] private DealerDialogueSystem _dialogue;
         [SerializeField] private Transform _cardsRoot;
 
         [Header("Table Geometry")]
@@ -70,12 +71,26 @@ namespace DutchGame
         private bool _playerStartsThisRound = true;
         private bool _matchOver;
         private bool _dealerCheatedThisRound;
+        private bool _dealerCheatedEverInMatch;
+        private bool _hasCompletedAnyMatch;
+        private bool _lastMatchPlayerWon;
+        private bool _rulesReadThisMatch;
+        private float _playerActionTimer;
+        private bool _initialPeekFirstTriggered;
+        private bool _initialPeekSlowTriggered;
+
+        // Interactive Tutorial state (free practice round, zero life loss)
+        private bool _isTutorialActive;
+        private bool _tutorialMatchDone;
+        private bool _tutorialDealerTurnExplained;
+        private int _tutorialPlayerDrawCount;
+        private readonly List<CardEntity> _tutorialCueCards = new List<CardEntity>();
 
         private Light _tableSpotLight;
         private Color _spotNormalColor = new Color(1.0f, 0.92f, 0.78f, 1f);
         private float _spotNormalIntensity = 3.2f;
 
-        private bool IsDealerCheatModeActive => _dealerLives == 1 && _playerLives > 1;
+        private bool IsDealerCheatModeActive => !_isTutorialActive && _dealerLives == 1 && _playerLives > 1;
 
         private bool _dutchCalled;
         private bool _dutchCalledByPlayer;
@@ -102,16 +117,18 @@ namespace DutchGame
         private bool _hoveredBell;
         private bool _hoveredRulesSheet;
 
-        private static readonly Color GoldHighlight = new Color(1f, 0.80f, 0.25f, 1f);
-        private static readonly Color CyanHighlight = new Color(0.28f, 0.85f, 1f, 1f);
-        private static readonly Color OrangeHighlight = new Color(1f, 0.45f, 0.14f, 1f);
-        private static readonly Color RedHighlight = new Color(0.95f, 0.18f, 0.20f, 1f);
+        private static readonly Color GoldHighlight = new Color(1f, 0.86f, 0.25f, 1f);
+        private static readonly Color CyanHighlight = new Color(0.28f, 0.88f, 1f, 1f);
+        private static readonly Color OrangeHighlight = new Color(1f, 0.66f, 0.12f, 1f);
+        private static readonly Color RedHighlight = new Color(1f, 0.22f, 0.22f, 1f);
 
         private void Start()
         {
             if (_mainCamera == null) _mainCamera = Camera.main;
             if (_fpCamera == null && _mainCamera != null) _fpCamera = _mainCamera.GetComponent<FirstPersonTableCamera>();
             if (_audio == null) _audio = GetComponent<DutchAudio>() ?? gameObject.AddComponent<DutchAudio>();
+            if (_dialogue == null) _dialogue = GetComponent<DealerDialogueSystem>() ?? FindAnyObjectByType<DealerDialogueSystem>() ?? gameObject.AddComponent<DealerDialogueSystem>();
+            _dialogue.Initialize(_audio);
             if (_hud == null) _hud = FindAnyObjectByType<DutchHUD>();
             if (_dutchBell == null) _dutchBell = FindAnyObjectByType<DutchBell>();
             if (_rulesSheet == null) _rulesSheet = FindAnyObjectByType<RulesSheet>();
@@ -146,10 +163,16 @@ namespace DutchGame
                 _hud.OnSkipAbilityClicked += HandleSkipAbility;
                 _hud.OnNextRoundClicked += HandleNextRoundButton;
                 _hud.OnResetMatchClicked += ResetEntireMatch;
+                _hud.OnStartTutorialClicked += StartTutorialRound;
+                _hud.OnSkipTutorialClicked += StartRealMatchFromScratch;
+                _hud.OnAbortTutorialClicked += StartRealMatchFromScratch;
             }
 
             SpawnDeckObjects();
-            StartNextRound();
+            StackAllCardsOnDeckVisual();
+            _phase = GamePhase.StartupPrompt;
+            RefreshUI();
+            _hud?.ShowStartupTutorialPrompt();
         }
 
         private void OnDestroy()
@@ -209,15 +232,202 @@ namespace DutchGame
             }
         }
 
+        private void StackAllCardsOnDeckVisual()
+        {
+            _deck.Clear();
+            _discardPile.Clear();
+            _playerHand.Clear();
+            _dealerHand.Clear();
+            _deck.AddRange(_allCards);
+
+            for (int i = 0; i < _deck.Count; i++)
+            {
+                CardEntity c = _deck[i];
+                c.Owner = CardOwner.Deck;
+                c.HandIndex = -1;
+                c.IsFaceUp = false;
+                c.SetHover(false);
+                c.SetSelected(false);
+                c.SetLevitating(false);
+                c.FlashHighlight(Color.clear, false);
+                c.SnapTo(GetDeckSlotPosition(i), CardEntity.GetFlatRotation(false, Random.Range(-1.2f, 1.2f)));
+            }
+        }
+
+        private void TriggerDialogue(DealerDialogueTrigger trigger, string cardName = null, int playerScore = 0, int dealerScore = 0, bool force = false)
+        {
+            // During Tutorial, keep normal random banter silent so Dealer's guided instructions stay clear
+            if (_isTutorialActive || _dialogue == null) return;
+            DialogueContext ctx = new DialogueContext
+            {
+                CardName = cardName,
+                PlayerScore = playerScore,
+                DealerScore = dealerScore,
+                RoundNumber = _roundNumber
+            };
+            _dialogue.Trigger(trigger, ctx, force);
+        }
+
+        private void TriggerTutorialDialogue(DealerDialogueTrigger trigger, string cardName = null)
+        {
+            if (!_isTutorialActive || _dialogue == null) return;
+            DialogueContext ctx = new DialogueContext
+            {
+                CardName = cardName,
+                RoundNumber = _roundNumber
+            };
+            _dialogue.Trigger(trigger, ctx, force: true, persistUntilNext: true);
+        }
+
+        private void StartTutorialRound()
+        {
+            _hud?.HideStartupTutorialPrompt();
+            _dialogue?.HideImmediately();
+            _rulesSheet?.SetHiddenForTutorial(true);
+            _isTutorialActive = true;
+            _tutorialMatchDone = false;
+            _tutorialDealerTurnExplained = false;
+            _tutorialPlayerDrawCount = 0;
+            _dealerAI.Difficulty = DealerDifficulty.Normal;
+
+            _roundNumber = 0;
+            _playerWins = 0;
+            _dealerWins = 0;
+            _playerTotalScore = 0;
+            _dealerTotalScore = 0;
+            _playerLives = MaxLives;
+            _dealerLives = MaxLives;
+            _matchOver = false;
+            _dealerCheatedEverInMatch = false;
+            _rulesReadThisMatch = false;
+
+            StartNextRound();
+        }
+
+        private void StartRealMatchFromScratch()
+        {
+            _hud?.HideStartupTutorialPrompt();
+            _hud?.SetTutorialUI(false);
+            ClearTutorialCueHighlights();
+            _dialogue?.HideImmediately();
+            _rulesSheet?.EnsureVisibleOnTable();
+
+            _isTutorialActive = false;
+            _tutorialMatchDone = false;
+            _tutorialDealerTurnExplained = false;
+            _tutorialPlayerDrawCount = 0;
+            _dealerAI.Difficulty = DealerDifficulty.Shark;
+            _hasCompletedAnyMatch = false;
+
+            ResetEntireMatch();
+        }
+
+        private void ClearTutorialCueHighlights()
+        {
+            for (int i = 0; i < _tutorialCueCards.Count; i++)
+            {
+                if (_tutorialCueCards[i] != null)
+                    _tutorialCueCards[i].SetTutorialCue(false);
+            }
+            _tutorialCueCards.Clear();
+        }
+
+        private void AddTutorialCueCard(CardEntity card, Color color)
+        {
+            if (card == null) return;
+            card.SetTutorialCue(true, color);
+            _tutorialCueCards.Add(card);
+        }
+
+        private void BuildTutorialDeck()
+        {
+            // Build deterministic order so the player smoothly experiences every core rule:
+            // Player starting hand: K♥ (0 pkt), 7♠ (7 pkt), K♠ (13 pkt), A♦ (1 pkt)
+            // Dealer starting hand: 9♣, 10♠, 8♦, 6♥ (high total, no 7s)
+            // Starter Discard card: 7♦ (matches Player's 7♠!)
+            List<CardEntity> remaining = new List<CardEntity>(_allCards);
+            for (int i = remaining.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (remaining[i], remaining[j]) = (remaining[j], remaining[i]);
+            }
+
+            CardEntity Pull(CardSuit suit, CardRank rank)
+            {
+                for (int i = 0; i < remaining.Count; i++)
+                {
+                    if (remaining[i].Data.Suit == suit && remaining[i].Data.Rank == rank)
+                    {
+                        CardEntity found = remaining[i];
+                        remaining.RemoveAt(i);
+                        return found;
+                    }
+                }
+                return null;
+            }
+
+            CardEntity p0 = Pull(CardSuit.Hearts, CardRank.King);     // 0 pkt (Red King!)
+            CardEntity p1 = Pull(CardSuit.Spades, CardRank.Seven);    // 7 pkt (matches starter 7♦!)
+            CardEntity p2 = Pull(CardSuit.Spades, CardRank.King);     // 13 pkt (Black King!)
+            CardEntity p3 = Pull(CardSuit.Diamonds, CardRank.Ace);    // 1 pkt
+
+            CardEntity d0 = Pull(CardSuit.Clubs, CardRank.Nine);
+            CardEntity d1 = Pull(CardSuit.Spades, CardRank.Ten);
+            CardEntity d2 = Pull(CardSuit.Diamonds, CardRank.Eight);
+            CardEntity d3 = Pull(CardSuit.Hearts, CardRank.Six);
+
+            CardEntity starter = Pull(CardSuit.Diamonds, CardRank.Seven); // 7♦ onto Discard!
+
+            // PopFromDeck pops from the END of _deck, so push the top-most cards last in reverse draw order!
+            _deck.AddRange(remaining);
+            void PushTop(CardEntity c) { if (c != null) _deck.Add(c); }
+
+            PushTop(starter);
+            PushTop(d3); PushTop(p3);
+            PushTop(d2); PushTop(p2);
+            PushTop(d1); PushTop(p1);
+            PushTop(d0); PushTop(p0);
+        }
+
+        private CardEntity PopTutorialSpecificCard(CardRank rank, CardSuit suit)
+        {
+            for (int i = _deck.Count - 1; i >= 0; i--)
+            {
+                if (_deck[i].Data.Rank == rank && _deck[i].Data.Suit == suit)
+                {
+                    CardEntity c = _deck[i];
+                    _deck.RemoveAt(i);
+                    c.SetHover(false);
+                    if (_hoveredCard == c) _hoveredCard = null;
+                    return c;
+                }
+            }
+            return PopFromDeck();
+        }
+
         private void ToggleRulesSheet()
         {
-            if (_rulesSheet == null) return;
+            if (_rulesSheet == null || _rulesSheet.IsHiddenOnTable) return;
             bool nextState = !_rulesSheet.IsReading;
             _rulesSheet.SetReading(nextState, _mainCamera);
             if (nextState)
             {
                 ClearHover();
                 _audio?.PlayCardSlide();
+
+                if (_dealerCheatedThisRound)
+                {
+                    TriggerDialogue(DealerDialogueTrigger.RulesSheetReadAfterCheat);
+                }
+                else if (!_rulesReadThisMatch)
+                {
+                    _rulesReadThisMatch = true;
+                    TriggerDialogue(DealerDialogueTrigger.RulesSheetReadFirst);
+                }
+                else
+                {
+                    TriggerDialogue(DealerDialogueTrigger.RulesSheetReadAgain);
+                }
             }
             else
             {
@@ -227,7 +437,9 @@ namespace DutchGame
 
         private void HandleNextRoundButton()
         {
-            if (_matchOver)
+            if (_isTutorialActive)
+                StartRealMatchFromScratch();
+            else if (_matchOver)
                 ResetEntireMatch();
             else
                 StartNextRound();
@@ -235,6 +447,10 @@ namespace DutchGame
 
         private void ResetEntireMatch()
         {
+            _isTutorialActive = false;
+            _hud?.SetTutorialUI(false);
+            ClearTutorialCueHighlights();
+
             _roundNumber = 0;
             _playerWins = 0;
             _dealerWins = 0;
@@ -243,6 +459,9 @@ namespace DutchGame
             _playerLives = MaxLives;
             _dealerLives = MaxLives;
             _matchOver = false;
+            _dealerCheatedEverInMatch = false;
+            _rulesReadThisMatch = false;
+            _dialogue?.SetElevatedForRoundOver(false);
             StartNextRound();
         }
 
@@ -251,10 +470,15 @@ namespace DutchGame
             StopAllCoroutines();
             _hud?.HideRoundOver();
             _hud?.SetDutchBanner(false);
+            _dialogue?.SetElevatedForRoundOver(false);
+            ClearTutorialCueHighlights();
 
             _roundNumber++;
-            _playerStartsThisRound = (_roundNumber % 2 == 1);
+            _playerStartsThisRound = _isTutorialActive || (_roundNumber % 2 == 1);
             _dealerCheatedThisRound = false;
+            _initialPeekFirstTriggered = false;
+            _initialPeekSlowTriggered = false;
+            _playerActionTimer = 0f;
             RestoreLampLighting();
             _turnCount = 0;
             _dutchCalled = false;
@@ -275,12 +499,19 @@ namespace DutchGame
             _playerHand.Clear();
             _dealerHand.Clear();
 
-            // Shuffle all 52 cards
-            _deck.AddRange(_allCards);
-            for (int i = _deck.Count - 1; i > 0; i--)
+            if (_isTutorialActive)
             {
-                int j = Random.Range(0, i + 1);
-                (_deck[i], _deck[j]) = (_deck[j], _deck[i]);
+                BuildTutorialDeck();
+            }
+            else
+            {
+                // Shuffle all 52 cards
+                _deck.AddRange(_allCards);
+                for (int i = _deck.Count - 1; i > 0; i--)
+                {
+                    int j = Random.Range(0, i + 1);
+                    (_deck[i], _deck[j]) = (_deck[j], _deck[i]);
+                }
             }
 
             // Stack neatly on the draw deck spot
@@ -350,18 +581,96 @@ namespace DutchGame
 
             // Enter Initial Peek phase (player chooses 2 cards to inspect once!)
             _phase = GamePhase.InitialPeek;
+            _playerActionTimer = 0f;
             RefreshUI();
+
+            // Trigger atmospheric round/match opening dialogue (or Tutorial step 1)
+            if (_isTutorialActive)
+            {
+                TriggerTutorialDialogue(DealerDialogueTrigger.TutorialStartPeek);
+            }
+            else if (_roundNumber == 1)
+            {
+                if (!_hasCompletedAnyMatch)
+                    TriggerDialogue(DealerDialogueTrigger.MatchStartFirst, force: true);
+                else if (_lastMatchPlayerWon)
+                    TriggerDialogue(DealerDialogueTrigger.MatchRematchAfterPlayerWin, force: true);
+                else
+                    TriggerDialogue(DealerDialogueTrigger.MatchRematchAfterDealerWin, force: true);
+            }
+            else if (_playerLives == 1 && _dealerLives == 1)
+            {
+                TriggerDialogue(DealerDialogueTrigger.RoundStartSuddenDeath, force: true);
+            }
+            else if (IsDealerCheatModeActive)
+            {
+                TriggerDialogue(DealerDialogueTrigger.RoundStartDealerCheatMode, force: true);
+            }
+            else if (_playerLives == 1)
+            {
+                TriggerDialogue(DealerDialogueTrigger.RoundStartPlayerLastLife, force: true);
+            }
+            else
+            {
+                TriggerDialogue(_playerStartsThisRound
+                    ? DealerDialogueTrigger.RoundStartPlayerFirst
+                    : DealerDialogueTrigger.RoundStartDealerFirst);
+            }
         }
 
         private void Update()
         {
             HandleKeyboardShortcuts();
             HandleMouseHoverAndClick();
+            UpdateDialogueIdleTimers();
+        }
+
+        private void UpdateDialogueIdleTimers()
+        {
+            if (_isTutorialActive || _phase == GamePhase.StartupPrompt || (_rulesSheet != null && _rulesSheet.IsReading))
+                return;
+
+            bool anyInput = (Mouse.current != null && (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)) ||
+                            (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame);
+            if (anyInput)
+            {
+                _playerActionTimer = 0f;
+                return;
+            }
+
+            if (_isResolvingAction)
+                return;
+
+            if (_phase == GamePhase.InitialPeek && _initialPeekedCards.Count == 2)
+            {
+                _playerActionTimer += Time.deltaTime;
+                if (!_initialPeekSlowTriggered && _playerActionTimer >= 10f)
+                {
+                    _initialPeekSlowTriggered = true;
+                    TriggerDialogue(DealerDialogueTrigger.InitialPeekSlow);
+                }
+            }
+            else if (_phase == GamePhase.PlayerTurnChoose ||
+                     _phase == GamePhase.PlayerHoldingDrawnCard ||
+                     _phase == GamePhase.PlayerHoldingDiscardCard ||
+                     _phase == GamePhase.PlayerTurnEnd)
+            {
+                _playerActionTimer += Time.deltaTime;
+                if (_playerActionTimer >= 14f)
+                {
+                    _playerActionTimer = 0f;
+                    TriggerDialogue(DealerDialogueTrigger.PlayerIdleTurn);
+                }
+            }
+            else
+            {
+                _playerActionTimer = 0f;
+            }
         }
 
         private void HandleKeyboardShortcuts()
         {
-            if (Keyboard.current == null) return;
+            if (Keyboard.current == null || _phase == GamePhase.StartupPrompt) return;
 
             if (Keyboard.current.hKey.wasPressedThisFrame)
             {
@@ -400,7 +709,7 @@ namespace DutchGame
 
         private void HandleMouseHoverAndClick()
         {
-            if (Mouse.current == null || _mainCamera == null) return;
+            if (Mouse.current == null || _mainCamera == null || _phase == GamePhase.StartupPrompt) return;
 
             bool leftClick = Mouse.current.leftButton.wasPressedThisFrame;
             bool rightClick = Mouse.current.rightButton.wasPressedThisFrame;
@@ -430,6 +739,15 @@ namespace DutchGame
             if (Physics.Raycast(ray, out RaycastHit hit, 10f))
             {
                 hitCard = hit.collider.GetComponentInParent<CardEntity>();
+                if (hitCard != null)
+                {
+                    // Always target the topmost card when hovering/clicking anywhere on the Deck or Discard stack
+                    if (hitCard.Owner == CardOwner.Deck)
+                        hitCard = GetTopDeck();
+                    else if (hitCard.Owner == CardOwner.Discard)
+                        hitCard = GetTopDiscard();
+                }
+
                 if (hitCard == null && _dutchBell != null && hit.collider.GetComponentInParent<DutchBell>() == _dutchBell)
                     hitBell = true;
                 else if (hitCard == null && _rulesSheet != null && hit.collider.GetComponentInParent<RulesSheet>() == _rulesSheet)
@@ -438,18 +756,6 @@ namespace DutchGame
 
             // Update hover visuals & hint text
             UpdateHoverState(hitCard, hitBell, hitRules);
-
-            if (!leftClick && !rightClick) return;
-
-            // Right-click on Player's own card = Attempt Matching Discard during Player's turn!
-            if (rightClick && hitCard != null && hitCard.Owner == CardOwner.PlayerHand)
-            {
-                if (CanPlayerAttemptMatchThrow())
-                {
-                    StartCoroutine(ResolvePlayerMatchAttempt(hitCard));
-                }
-                return;
-            }
 
             if (!leftClick) return;
 
@@ -468,9 +774,12 @@ namespace DutchGame
             }
 
             // Click on Brass Dutch Bell
-            if (hitBell && CanPlayerCallDutch())
+            if (hitBell)
             {
-                HandlePlayerCallDutch();
+                if (CanPlayerCallDutch())
+                    HandlePlayerCallDutch();
+                else if (!_isResolvingAction && _phase != GamePhase.Dealing && _phase != GamePhase.RoundOver)
+                    TriggerDialogue(DealerDialogueTrigger.LockedBellClicked);
                 return;
             }
 
@@ -509,7 +818,8 @@ namespace DutchGame
             if (_dutchBell != null)
             {
                 _hoveredBell = hitBell;
-                _dutchBell.SetHover(hitBell && CanPlayerCallDutch());
+                bool tutorialBellCue = _isTutorialActive && _phase == GamePhase.PlayerTurnChoose && _turnCount >= 4 && CanPlayerCallDutch();
+                _dutchBell.SetHover((hitBell && CanPlayerCallDutch()) || tutorialBellCue);
             }
 
             if (_rulesSheet != null)
@@ -559,7 +869,7 @@ namespace DutchGame
                         else if (hitCard.Owner == CardOwner.PlayerHand && CanPlayerAttemptMatchThrow())
                         {
                             hoverColor = OrangeHighlight;
-                            hint = $"Twoja karta #{hitCard.HandIndex + 1} — [PPM] Rzuć na stos, jeśli pasuje do {GetTopDiscardCode()}";
+                            hint = $"Twoja karta #{hitCard.HandIndex + 1} — [LPM] Rzuć na stos, jeśli pasuje do {GetTopDiscardCode()}";
                         }
                         break;
 
@@ -613,7 +923,7 @@ namespace DutchGame
                         if (hitCard.Owner == CardOwner.PlayerHand && CanPlayerAttemptMatchThrow())
                         {
                             hoverColor = OrangeHighlight;
-                            hint = $"Twoja karta #{hitCard.HandIndex + 1} — [PPM] Rzuć na stos, jeśli pasuje do {GetTopDiscardCode()}";
+                            hint = $"Twoja karta #{hitCard.HandIndex + 1} — [LPM] Rzuć na stos, jeśli pasuje do {GetTopDiscardCode()}";
                         }
                         break;
 
@@ -638,7 +948,20 @@ namespace DutchGame
                         _initialPeekedCards.Add(card);
                         LiftCardForPeek(card);
                         _audio?.PlayCardSlide();
+                        if (_isTutorialActive && _initialPeekedCards.Count == 2)
+                        {
+                            TriggerTutorialDialogue(DealerDialogueTrigger.TutorialPeekConfirm);
+                        }
+                        else if (!_initialPeekFirstTriggered)
+                        {
+                            _initialPeekFirstTriggered = true;
+                            TriggerDialogue(DealerDialogueTrigger.InitialPeekFirstCard);
+                        }
                         RefreshUI();
+                    }
+                    else if (card.Owner == CardOwner.DealerHand)
+                    {
+                        TriggerDialogue(DealerDialogueTrigger.TouchDealerCardsForbidden);
                     }
                     break;
 
@@ -650,6 +973,14 @@ namespace DutchGame
                     else if (card.Owner == CardOwner.Discard && card == GetTopDiscard())
                     {
                         StartCoroutine(PlayerTakeFromDiscardRoutine());
+                    }
+                    else if (card.Owner == CardOwner.PlayerHand && CanPlayerAttemptMatchThrow())
+                    {
+                        StartCoroutine(ResolvePlayerMatchAttempt(card));
+                    }
+                    else if (card.Owner == CardOwner.DealerHand)
+                    {
+                        TriggerDialogue(DealerDialogueTrigger.TouchDealerCardsForbidden);
                     }
                     break;
 
@@ -698,6 +1029,17 @@ namespace DutchGame
 
                 case GamePhase.PlayerAbilityQueenViewing:
                     HandleConfirmPeekOrCloseQueen();
+                    break;
+
+                case GamePhase.PlayerTurnEnd:
+                    if (card.Owner == CardOwner.PlayerHand && CanPlayerAttemptMatchThrow())
+                    {
+                        StartCoroutine(ResolvePlayerMatchAttempt(card));
+                    }
+                    else if (card.Owner == CardOwner.DealerHand)
+                    {
+                        TriggerDialogue(DealerDialogueTrigger.TouchDealerCardsForbidden);
+                    }
                     break;
             }
         }
@@ -793,6 +1135,27 @@ namespace DutchGame
             _matchThrowLockedThisTurn = false;
             _phase = GamePhase.PlayerTurnChoose;
             RefreshUI();
+
+            if (_isTutorialActive && !_dutchCalled)
+            {
+                if (_turnCount == 1)
+                {
+                    CardEntity top = GetTopDiscard();
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialMatchThrow, cardName: top != null ? top.Data.GetPolishName() : "7 Karo");
+                }
+                else if (_turnCount == 2)
+                {
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialDrawQueen);
+                }
+                else if (_turnCount == 3)
+                {
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialDrawJack);
+                }
+                else if (_turnCount == 4)
+                {
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialCallDutch);
+                }
+            }
         }
 
         private IEnumerator PlayerDrawFromDeckRoutine()
@@ -800,7 +1163,24 @@ namespace DutchGame
             _isResolvingAction = true;
 
             EnsureDeckHasCards();
-            CardEntity drawn = PopFromDeck();
+            CardEntity drawn;
+            if (_isTutorialActive)
+            {
+                _tutorialPlayerDrawCount++;
+                if (_tutorialPlayerDrawCount == 1)
+                    drawn = PopTutorialSpecificCard(CardRank.Two, CardSuit.Clubs);
+                else if (_tutorialPlayerDrawCount == 2)
+                    drawn = PopTutorialSpecificCard(CardRank.Queen, CardSuit.Hearts);
+                else if (_tutorialPlayerDrawCount == 3)
+                    drawn = PopTutorialSpecificCard(CardRank.Jack, CardSuit.Diamonds);
+                else
+                    drawn = PopFromDeck();
+            }
+            else
+            {
+                drawn = PopFromDeck();
+            }
+
             if (drawn == null)
             {
                 _isResolvingAction = false;
@@ -823,6 +1203,16 @@ namespace DutchGame
             _isResolvingAction = false;
             _phase = GamePhase.PlayerHoldingDrawnCard;
             RefreshUI();
+
+            if (_isTutorialActive)
+            {
+                if (_heldCard.Data.Rank == CardRank.Queen)
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialQueenHolding, cardName: _heldCard.Data.GetPolishName());
+                else if (_heldCard.Data.Rank == CardRank.Jack)
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialJackHolding, cardName: _heldCard.Data.GetPolishName());
+                else if (_tutorialPlayerDrawCount == 1)
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialSwapLowCard, cardName: _heldCard.Data.GetPolishName());
+            }
         }
 
         private IEnumerator PlayerTakeFromDiscardRoutine()
@@ -848,6 +1238,12 @@ namespace DutchGame
             _isResolvingAction = false;
             _phase = GamePhase.PlayerHoldingDiscardCard;
             RefreshUI();
+
+            int takenVal = top.Data.GetDutchValue();
+            TriggerDialogue(
+                takenVal <= 2 ? DealerDialogueTrigger.PlayerTakeLowFromDiscard : DealerDialogueTrigger.PlayerTakeFromDiscard,
+                cardName: top.Data.GetPolishName()
+            );
         }
 
         private void HandleDiscardHeldCard()
@@ -873,6 +1269,14 @@ namespace DutchGame
             // Check special privileges (Jack, Queen, Ace)
             if (TryStartPlayerSpecialAbility(discarded, fromMatchThrow: false))
                 yield break;
+
+            int val = discarded.Data.GetDutchValue();
+            if (val <= 2)
+                TriggerDialogue(DealerDialogueTrigger.PlayerDiscardDrawnLow, cardName: discarded.Data.GetPolishName());
+            else if (val >= 10)
+                TriggerDialogue(DealerDialogueTrigger.PlayerDiscardDrawnHigh, cardName: discarded.Data.GetPolishName());
+            else
+                TriggerDialogue(DealerDialogueTrigger.PlayerDiscardDrawnCard, cardName: discarded.Data.GetPolishName());
 
             EnterPlayerTurnEnd();
         }
@@ -913,6 +1317,12 @@ namespace DutchGame
             if (TryStartPlayerSpecialAbility(targetHandCard, fromMatchThrow: false))
                 yield break;
 
+            int oldVal = targetHandCard.Data.GetDutchValue();
+            if (oldVal <= 1)
+                TriggerDialogue(DealerDialogueTrigger.PlayerSwapDiscardGoodCard, cardName: targetHandCard.Data.GetPolishName());
+            else if (oldVal >= 11)
+                TriggerDialogue(DealerDialogueTrigger.PlayerSwapDiscardHighCard, cardName: targetHandCard.Data.GetPolishName());
+
             EnterPlayerTurnEnd();
         }
 
@@ -920,6 +1330,9 @@ namespace DutchGame
         {
             _phase = GamePhase.PlayerTurnEnd;
             RefreshUI();
+
+            if (_isTutorialActive && _turnCount == 1)
+                TriggerTutorialDialogue(DealerDialogueTrigger.TutorialEndFirstTurn);
         }
 
         private void HandlePlayerEndTurn()
@@ -999,6 +1412,16 @@ namespace DutchGame
                 if (TryStartPlayerSpecialAbility(card, fromMatchThrow: true, resumePhase: previousPhase))
                     yield break;
 
+                if (_isTutorialActive && !_tutorialMatchDone)
+                {
+                    _tutorialMatchDone = true;
+                    TriggerTutorialDialogue(DealerDialogueTrigger.TutorialMatchSuccess, cardName: card.Data.GetPolishName());
+                }
+                else if (_playerHand.Count <= 1)
+                    TriggerDialogue(DealerDialogueTrigger.PlayerMatchDownToLowCards, cardName: card.Data.GetPolishName());
+                else
+                    TriggerDialogue(DealerDialogueTrigger.PlayerMatchSuccess, cardName: card.Data.GetPolishName());
+
                 RefreshUI();
             }
             else
@@ -1010,6 +1433,13 @@ namespace DutchGame
                 card.FlashHighlight(RedHighlight, true);
                 _audio?.PlayPenalty();
                 _fpCamera?.TriggerShake(0.022f);
+
+                TriggerDialogue(
+                    (alreadyAtLimit || willReachLimit)
+                        ? DealerDialogueTrigger.PlayerMatchFailHandLimit
+                        : DealerDialogueTrigger.PlayerMatchFail,
+                    cardName: card.Data.GetPolishName()
+                );
 
                 string penaltyMsg;
                 if (alreadyAtLimit)
@@ -1075,6 +1505,10 @@ namespace DutchGame
                     _jackSelectedOwnCard = null;
                     _phase = GamePhase.PlayerAbilityJackSelectOwn;
                     _hud?.ShowToast("PRZYWILEJ WALETA! Zamień swoją kartę z kartą Dealera bez patrzenia.", new Color(0.18f, 0.32f, 0.56f, 0.95f), 3.4f);
+                    if (_isTutorialActive)
+                        TriggerTutorialDialogue(DealerDialogueTrigger.TutorialJackSelect);
+                    else
+                        TriggerDialogue(DealerDialogueTrigger.PlayerAbilityJackStart);
                     RefreshUI();
                     return true;
 
@@ -1084,6 +1518,8 @@ namespace DutchGame
                     _audio?.PlayAbility();
                     _phase = GamePhase.PlayerAbilityQueenSelectAny;
                     _hud?.ShowToast("PRZYWILEJ DAMY! Kliknij dowolną kartę na stole, aby ją podejrzeć.", new Color(0.48f, 0.18f, 0.44f, 0.95f), 3.4f);
+                    if (_isTutorialActive)
+                        TriggerTutorialDialogue(DealerDialogueTrigger.TutorialQueenSelect);
                     RefreshUI();
                     return true;
             }
@@ -1101,6 +1537,7 @@ namespace DutchGame
                 _jackSelectedOwnCard = null;
             }
 
+            TriggerDialogue(DealerDialogueTrigger.PlayerAbilitySkipped);
             FinishPlayerAbility();
         }
 
@@ -1133,6 +1570,10 @@ namespace DutchGame
 
             if (pIdx >= 0 && dIdx >= 0)
             {
+                bool dealerKnewStolenLow = !isPlayerInitiated &&
+                                           _dealerAI.KnowsCard(playerCard) &&
+                                           playerCard.Data.GetDutchValue() <= 3;
+
                 // Swap ownership WITHOUT flipping them!
                 _playerHand[pIdx] = dealerCard;
                 _dealerHand[dIdx] = playerCard;
@@ -1146,6 +1587,21 @@ namespace DutchGame
                 if (isPlayerInitiated)
                 {
                     _dealerAI.ForgetCard(dealerCard);
+
+                    int gaveVal = playerCard.Data.GetDutchValue();
+                    int gotVal = dealerCard.Data.GetDutchValue();
+                    if (gaveVal <= 2 && gotVal >= 9)
+                        TriggerDialogue(DealerDialogueTrigger.PlayerAbilityJackBadTrade);
+                    else if (gotVal <= 2)
+                        TriggerDialogue(DealerDialogueTrigger.PlayerAbilityJackStoleGood);
+                    else
+                        TriggerDialogue(DealerDialogueTrigger.PlayerAbilityJackAfterSwap);
+                }
+                else
+                {
+                    TriggerDialogue(dealerKnewStolenLow
+                        ? DealerDialogueTrigger.DealerAbilityJackStealKnown
+                        : DealerDialogueTrigger.DealerAbilityJack);
                 }
 
                 _audio?.PlayCardSlide();
@@ -1200,6 +1656,10 @@ namespace DutchGame
             _isResolvingAction = false;
             _phase = GamePhase.PlayerAbilityQueenViewing;
             RefreshUI();
+
+            TriggerDialogue(isPlayerCard
+                ? DealerDialogueTrigger.PlayerAbilityQueenPeekOwn
+                : DealerDialogueTrigger.PlayerAbilityQueenPeekDealer);
         }
 
         private IEnumerator FinishQueenPeekRoutine()
@@ -1243,6 +1703,18 @@ namespace DutchGame
 
             _hud?.SetDutchBanner(true, "OGŁOSIŁEŚ DUTCH!  Dealer ma ostatnią turę...");
             _hud?.ShowToast("DUTCH! Pomijasz turę — Dealer ma jeszcze jedną ostatnią turę!", new Color(0.72f, 0.16f, 0.20f, 0.96f), 3.6f);
+
+            if (_isTutorialActive)
+            {
+                TriggerTutorialDialogue(DealerDialogueTrigger.TutorialDutchCalled);
+            }
+            else
+            {
+                TriggerDialogue(
+                    _turnCount <= 2 ? DealerDialogueTrigger.PlayerCallDutchEarly : DealerDialogueTrigger.PlayerCallDutch,
+                    force: true
+                );
+            }
 
             StartCoroutine(DealerTurnRoutine());
         }
@@ -1288,6 +1760,14 @@ namespace DutchGame
                 RepositionHand(_dealerHand, false, 0.25f);
                 _audio?.PlayCardPlace();
                 _hud?.ShowToast($"DEALER RZUCIŁ PASUJĄCĄ KARTĘ ({match.Data.GetPolishName()})!", new Color(0.55f, 0.28f, 0.12f, 0.95f), 2.8f);
+
+                if (done >= 2)
+                    TriggerDialogue(DealerDialogueTrigger.DealerMatchChain, cardName: match.Data.GetPolishName());
+                else if (_dealerHand.Count <= 1)
+                    TriggerDialogue(DealerDialogueTrigger.DealerLowCardCount, cardName: match.Data.GetPolishName());
+                else if (!match.Data.HasSpecialAbility)
+                    TriggerDialogue(DealerDialogueTrigger.DealerOpportunisticMatch, cardName: match.Data.GetPolishName());
+
                 yield return new WaitForSeconds(0.55f);
                 _isResolvingAction = false;
 
@@ -1300,6 +1780,12 @@ namespace DutchGame
             _phase = GamePhase.DealerTurn;
             RefreshUI();
 
+            if (_isTutorialActive && !_tutorialDealerTurnExplained && !_dutchCalled)
+            {
+                _tutorialDealerTurnExplained = true;
+                TriggerTutorialDialogue(DealerDialogueTrigger.TutorialDealerTurn);
+            }
+
             _dealerAI.OnDealerTurnStart(_dealerHand);
 
             yield return new WaitForSeconds(0.70f);
@@ -1307,7 +1793,7 @@ namespace DutchGame
             // Wait if player is mid-match throw or resolving a match-triggered ability!
             while (_isResolvingAction || IsPlayerInAbilityPhase()) yield return null;
 
-            // 0. DESPERATE DEALER CHEAT (once per round when Dealer has 1 life and Player has >1 life; NEVER during Dutch!)
+            // 0. DESPERATE DEALER CHEAT (once per round when Dealer has 1 life and Player has >1 life; NEVER during Dutch or Tutorial!)
             if (IsDealerCheatModeActive && !_dutchCalled && !_dealerCheatedThisRound && _turnCount >= 2)
             {
                 if (_turnCount >= 3 || Random.value < 0.72f)
@@ -1316,8 +1802,8 @@ namespace DutchGame
                 }
             }
 
-            // 1. Check if Dealer wants to call "Dutch!"
-            if (!_dutchCalled && _dealerAI.ShouldCallDutch(_dealerHand, _playerHand, _turnCount))
+            // 1. Check if Dealer wants to call "Dutch!" (disabled during Tutorial so the player learns to call Dutch!)
+            if (!_isTutorialActive && !_dutchCalled && _dealerAI.ShouldCallDutch(_dealerHand, _playerHand, _turnCount))
             {
                 _dutchCalled = true;
                 _dutchCalledByPlayer = false;
@@ -1329,6 +1815,7 @@ namespace DutchGame
 
                 _hud?.SetDutchBanner(true, "DEALER OGŁOSIŁ DUTCH!  Masz ostatnią turę!");
                 _hud?.ShowToast("DEALER OGŁASZA DUTCH! Masz jedną ostatnią turę!", new Color(0.72f, 0.16f, 0.20f, 0.96f), 3.8f);
+                TriggerDialogue(DealerDialogueTrigger.DealerCallDutch, force: true);
 
                 yield return new WaitForSeconds(1.1f);
                 BeginPlayerTurn();
@@ -1348,6 +1835,7 @@ namespace DutchGame
                 dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.42f), Quaternion.Euler(-38f, 0f, 0f), 0.28f, 0.06f);
                 _audio?.PlayCardSlide();
                 _hud?.ShowToast($"Dealer pobiera ze stosu: {dealerHeld.Data.GetPolishName()}", null, 2.4f);
+                TriggerDialogue(DealerDialogueTrigger.DealerTakeFromDiscard, cardName: dealerHeld.Data.GetPolishName());
             }
             else
             {
@@ -1440,6 +1928,9 @@ namespace DutchGame
 
                         string whose = target.Owner == CardOwner.DealerHand ? "swoją kartę" : "TWOJĄ kartę";
                         _hud?.ShowToast($"DEALER UŻYWA DAMY! Podgląda {whose}...", new Color(0.48f, 0.18f, 0.44f, 0.95f), 2.8f);
+                        TriggerDialogue(target.Owner == CardOwner.DealerHand
+                            ? DealerDialogueTrigger.DealerAbilityQueenOwn
+                            : DealerDialogueTrigger.DealerAbilityQueenPlayer);
 
                         yield return new WaitForSeconds(0.95f);
 
@@ -1494,6 +1985,7 @@ namespace DutchGame
             if (_dealerHand.Count == 0) yield break;
 
             _dealerCheatedThisRound = true;
+            _dealerCheatedEverInMatch = true;
             _isResolvingAction = true;
 
             // Find Dealer's actual worst card & Player's actual best (lowest) card (Dealer is brazenly cheating!)
@@ -1539,6 +2031,7 @@ namespace DutchGame
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatBrazenSwap, force: true);
 
                 // Briefly lift both cards shamelessly in front of the player
                 dealerWorst.MoveTo(dealerWorst.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 180f), 0.25f, 0.04f);
@@ -1592,6 +2085,7 @@ namespace DutchGame
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatSleeveDig, force: true);
 
                 // Shove Dealer's worst card to the bottom of the deck
                 dealerWorst.Owner = CardOwner.Deck;
@@ -1626,6 +2120,7 @@ namespace DutchGame
                     new Color(0.66f, 0.08f, 0.12f, 0.98f),
                     4.0f
                 );
+                TriggerDialogue(DealerDialogueTrigger.DealerCheatIllegalDumpScramble, cardName: dealerWorst.Data.GetPolishName(), force: true);
 
                 _dealerHand.Remove(dealerWorst);
                 _dealerAI.ForgetCard(dealerWorst);
@@ -1741,6 +2236,57 @@ namespace DutchGame
                 }
             }
 
+            // Tutorial is completely free — zero lives lost, zero match score recorded!
+            if (_isTutorialActive)
+            {
+                ClearTutorialCueHighlights();
+                _hud?.SetTutorialUI(false);
+
+                // Toss the physical Rules Sheet onto the table as the player's cheat sheet!
+                if (_rulesSheet != null)
+                {
+                    _rulesSheet.TossOntoTable();
+                    _audio?.PlayCardSlide();
+                }
+
+                string tutTitle = playerWonRound
+                    ? "TUTORIAL UKOŃCZONY — WYGRAŁEŚ! (BEZ UTRATY ŻYĆ)"
+                    : "TUTORIAL UKOŃCZONY (BEZ UTRATY ŻYĆ)";
+
+                if (playerWonRound)
+                    _audio?.PlayWin();
+                else
+                    _audio?.PlayAbility();
+
+                string tutCallerStr = _dutchCalledByPlayer ? "Gracz" : "Dealer";
+                string tutPDisp = (failedDutch && _dutchCalledByPlayer) ? $"{playerRaw}+{FailedDutchPenalty}={playerRoundPts}" : $"{playerRoundPts}";
+                string tutDDisp = (failedDutch && !_dutchCalledByPlayer) ? $"{dealerRaw}+{FailedDutchPenalty}={dealerRoundPts}" : $"{dealerRoundPts}";
+                string tutSubtitle = $"Trening: Gracz {tutPDisp} pkt   vs   Dealer {tutDDisp} pkt   (Dutch: {tutCallerStr})";
+
+                StringBuilder tutSb = new StringBuilder();
+                tutSb.Append("Twoje karty: ");
+                AppendCardList(tutSb, _playerHand);
+                tutSb.Append("\nKarty Dealera: ");
+                AppendCardList(tutSb, _dealerHand);
+                tutSb.Append($"\nŻycia pozostały nietknięte ({_playerLives}/{MaxLives}). Gotowy na prawdziwą rozgrywkę?");
+
+                _isResolvingAction = false;
+                RefreshUI();
+                _hud?.ShowRoundOver(
+                    tutTitle,
+                    tutSubtitle,
+                    tutSb.ToString(),
+                    isMatchOver: false,
+                    primaryButtonLabel: "ZACZNIJ PRAWDZIWĄ GRĘ",
+                    hideResetButton: true
+                );
+
+                TriggerTutorialDialogue(playerWonRound
+                    ? DealerDialogueTrigger.TutorialFinishWin
+                    : DealerDialogueTrigger.TutorialFinishLose);
+                yield break;
+            }
+
             _playerTotalScore += playerRoundPts;
             _dealerTotalScore += dealerRoundPts;
 
@@ -1817,6 +2363,62 @@ namespace DutchGame
             RefreshUI();
             _hud?.SetPrompt(_matchOver ? "KONIEC MECZU" : "KONIEC RUNDY", "Wszystkie karty odkryte na stole.");
             _hud?.ShowRoundOver(title, subtitle, sb.ToString(), isMatchOver: _matchOver);
+
+            _dialogue?.SetElevatedForRoundOver(true);
+            TriggerRoundOrMatchOverDialogue(playerWonRound, failedDutch, playerRaw, dealerRaw);
+        }
+
+        private void TriggerRoundOrMatchOverDialogue(bool playerWonRound, bool failedDutch, int playerRaw, int dealerRaw)
+        {
+            if (_matchOver)
+            {
+                _hasCompletedAnyMatch = true;
+                _lastMatchPlayerWon = (_dealerLives <= 0);
+
+                if (_dealerLives <= 0)
+                {
+                    TriggerDialogue(
+                        _dealerCheatedEverInMatch
+                            ? DealerDialogueTrigger.MatchOverPlayerWinAfterCheat
+                            : DealerDialogueTrigger.MatchOverPlayerWin,
+                        playerScore: playerRaw,
+                        dealerScore: dealerRaw,
+                        force: true
+                    );
+                }
+                else
+                {
+                    TriggerDialogue(
+                        DealerDialogueTrigger.MatchOverDealerWin,
+                        playerScore: playerRaw,
+                        dealerScore: dealerRaw,
+                        force: true
+                    );
+                }
+                return;
+            }
+
+            DealerDialogueTrigger trigger;
+            if (playerWonRound && playerRaw == 0)
+                trigger = DealerDialogueTrigger.RoundOverZeroPointsPlayer;
+            else if (!playerWonRound && dealerRaw == 0)
+                trigger = DealerDialogueTrigger.RoundOverZeroPointsDealer;
+            else if (failedDutch && _dutchCalledByPlayer && playerRaw == dealerRaw)
+                trigger = DealerDialogueTrigger.RoundOverPlayerFailedDutchTie;
+            else if (!playerWonRound && playerRaw >= 25)
+                trigger = DealerDialogueTrigger.RoundOverPlayerDisaster;
+            else if (Mathf.Abs(playerRaw - dealerRaw) == 1)
+                trigger = DealerDialogueTrigger.RoundOverCloseCall;
+            else if (playerWonRound && failedDutch)
+                trigger = DealerDialogueTrigger.RoundOverDealerFailedDutch;
+            else if (playerWonRound)
+                trigger = DealerDialogueTrigger.RoundOverPlayerWin;
+            else if (failedDutch)
+                trigger = DealerDialogueTrigger.RoundOverPlayerFailedDutch;
+            else
+                trigger = DealerDialogueTrigger.RoundOverDealerWin;
+
+            TriggerDialogue(trigger, playerScore: playerRaw, dealerScore: dealerRaw, force: true);
         }
 
         private int SumHand(List<CardEntity> hand)
@@ -1851,7 +2453,14 @@ namespace DutchGame
             int last = _deck.Count - 1;
             CardEntity top = _deck[last];
             _deck.RemoveAt(last);
+            top.SetHover(false);
+            if (_hoveredCard == top) _hoveredCard = null;
             return top;
+        }
+
+        private CardEntity GetTopDeck()
+        {
+            return _deck.Count > 0 ? _deck[_deck.Count - 1] : null;
         }
 
         private void EnsureDeckHasCards()
@@ -1882,6 +2491,7 @@ namespace DutchGame
             }
             topKeep.MoveTo(GetDiscardSlotPosition(0), CardEntity.GetFlatRotation(true, 0f), 0.2f, 0.02f);
             _hud?.ShowToast("Przetasowano stos kart odrzuconych z powrotem do talii!", null, 2.5f);
+            TriggerDialogue(DealerDialogueTrigger.DeckReshuffled);
         }
 
         private void PushToDiscard(CardEntity card, float duration)
@@ -1906,6 +2516,8 @@ namespace DutchGame
             int last = _discardPile.Count - 1;
             CardEntity top = _discardPile[last];
             _discardPile.RemoveAt(last);
+            top.SetHover(false);
+            if (_hoveredCard == top) _hoveredCard = null;
             return top;
         }
 
@@ -1995,7 +2607,8 @@ namespace DutchGame
                 _dealerTotalScore,
                 _playerHand.Count,
                 _dealerHand.Count,
-                _deck.Count
+                _deck.Count,
+                isTutorial: _isTutorialActive
             );
         }
 
@@ -2003,6 +2616,7 @@ namespace DutchGame
         {
             RefreshScoreboardOnly();
             _dutchBell?.SetInteractable(CanPlayerCallDutch());
+            RefreshTutorialGuidance();
 
             if (_hud == null) return;
 
@@ -2037,7 +2651,7 @@ namespace DutchGame
                 case GamePhase.PlayerTurnChoose:
                     _hud.SetPrompt(
                         _dutchCalled ? "TWOJA OSTATNIA TURA!" : "TWOJA TURA",
-                        "Pobierz kartę z Zakrytej Talii lub Odkrytego Stosu • [PPM] na swoją kartę = rzuć pasującą • [D] / Dzwonek = DUTCH!"
+                        "Pobierz kartę z Zakrytej Talii lub Odkrytego Stosu • [LPM] na swoją kartę = rzuć pasującą • [D] / Dzwonek = DUTCH!"
                     );
                     break;
 
@@ -2091,7 +2705,7 @@ namespace DutchGame
                         "KONIEC TWOJEJ TURY",
                         _matchThrowLockedThisTurn
                             ? "Kliknij ZAKOŃCZ TURĘ [Spacja], aby oddać ruch Dealerowi."
-                            : $"Możesz rzucić pasującą kartę na {GetTopDiscardCode()} ([PPM]) albo kliknąć ZAKOŃCZ TURĘ [Spacja]."
+                            : $"Możesz rzucić pasującą kartę na {GetTopDiscardCode()} ([LPM]) albo kliknąć ZAKOŃCZ TURĘ [Spacja]."
                     );
                     break;
 
@@ -2102,6 +2716,163 @@ namespace DutchGame
                     );
                     break;
             }
+        }
+
+        private void RefreshTutorialGuidance()
+        {
+            ClearTutorialCueHighlights();
+
+            if (!_isTutorialActive || _phase == GamePhase.RoundOver || _phase == GamePhase.StartupPrompt)
+            {
+                _hud?.SetTutorialUI(false);
+                return;
+            }
+
+            string stepHint = "";
+
+            switch (_phase)
+            {
+                case GamePhase.Dealing:
+                    stepHint = "TUTORIAL: Rozdawanie 4 zakrytych kart (trening bez utraty żyć)...";
+                    break;
+
+                case GamePhase.InitialPeek:
+                    if (_initialPeekedCards.Count < 2)
+                    {
+                        stepHint = $"TUTORIAL (1/7): Kliknij 2 swoje karty, aby je podejrzeć ({_initialPeekedCards.Count}/2). Polecamy podświetlone!";
+                        if (_playerHand.Count > 0 && !_initialPeekedCards.Contains(_playerHand[0]))
+                            AddTutorialCueCard(_playerHand[0], CyanHighlight);
+                        if (_playerHand.Count > 1 && !_initialPeekedCards.Contains(_playerHand[1]))
+                            AddTutorialCueCard(_playerHand[1], CyanHighlight);
+                    }
+                    else
+                    {
+                        stepHint = "TUTORIAL (1/7): Zapamiętaj swoje karty, a potem kliknij ZAKRYJ KARTY [Spacja].";
+                    }
+                    break;
+
+                case GamePhase.PlayerTurnChoose:
+                    if (_dutchCalled)
+                    {
+                        stepHint = "TUTORIAL: Ostatnia tura przed odkryciem kart!";
+                    }
+                    else if (_turnCount == 1 && !_tutorialMatchDone)
+                    {
+                        CardEntity top = GetTopDiscard();
+                        CardEntity matchCard = null;
+                        if (top != null)
+                        {
+                            for (int i = 0; i < _playerHand.Count; i++)
+                            {
+                                if (_playerHand[i].Data.Rank == top.Data.Rank)
+                                {
+                                    matchCard = _playerHand[i];
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (matchCard != null)
+                        {
+                            stepHint = $"TUTORIAL (2/7): Kliknij LPM podświetloną kartę ({matchCard.Data.GetShortCode()}), aby zrzucić ją na pasujący stos!";
+                            AddTutorialCueCard(matchCard, OrangeHighlight);
+                        }
+                        else
+                        {
+                            stepHint = "TUTORIAL (3/7): Kliknij podświetloną Zakrytą Talię, aby dobrać kartę.";
+                            AddTutorialCueCard(GetTopDeck(), GoldHighlight);
+                        }
+                    }
+                    else if (_turnCount == 1)
+                    {
+                        stepHint = "TUTORIAL (3/7): Świetnie! Teraz kliknij podświetloną Zakrytą Talię, aby dobrać kartę.";
+                        AddTutorialCueCard(GetTopDeck(), GoldHighlight);
+                    }
+                    else if (_turnCount == 2)
+                    {
+                        stepHint = "TUTORIAL (5/7): Kliknij Zakrytą Talię, aby poznać przywilej DAMY.";
+                        AddTutorialCueCard(GetTopDeck(), GoldHighlight);
+                    }
+                    else if (_turnCount == 3)
+                    {
+                        stepHint = "TUTORIAL (6/7): Kliknij Zakrytą Talię, aby poznać przywilej WALETA.";
+                        AddTutorialCueCard(GetTopDeck(), GoldHighlight);
+                    }
+                    else
+                    {
+                        stepHint = "TUTORIAL (7/7): Kliknij mosiężny Dzwonek po prawej (lub naciśnij [D]), aby ogłosić DUTCH!";
+                        _dutchBell?.SetHover(true);
+                    }
+                    break;
+
+                case GamePhase.PlayerHoldingDrawnCard:
+                    if (_heldCard != null && _heldCard.Data.Rank == CardRank.Queen)
+                    {
+                        stepHint = "TUTORIAL (5/7): Kliknij ODRZUĆ NA STOS [Spacja], aby aktywować podgląd DAMY!";
+                        AddTutorialCueCard(GetTopDiscard(), OrangeHighlight);
+                    }
+                    else if (_heldCard != null && _heldCard.Data.Rank == CardRank.Jack)
+                    {
+                        stepHint = "TUTORIAL (6/7): Kliknij ODRZUĆ NA STOS [Spacja], aby aktywować zamianę WALETA!";
+                        AddTutorialCueCard(GetTopDiscard(), OrangeHighlight);
+                    }
+                    else
+                    {
+                        stepHint = "TUTORIAL (3/7): Niska karta! Kliknij jedną ze swoich podświetlonych kart, aby ją podmienić.";
+                        // Suggest swapping out the Black King (or last unknown card)
+                        CardEntity suggested = null;
+                        for (int i = 0; i < _playerHand.Count; i++)
+                        {
+                            if (_playerHand[i].Data.GetDutchValue() >= 10)
+                            {
+                                suggested = _playerHand[i];
+                                break;
+                            }
+                        }
+                        if (suggested == null && _playerHand.Count > 0)
+                            suggested = _playerHand[_playerHand.Count - 1];
+                        AddTutorialCueCard(suggested, CyanHighlight);
+                    }
+                    break;
+
+                case GamePhase.PlayerHoldingDiscardCard:
+                    stepHint = "TUTORIAL: Kliknij jedną ze swoich kart na stole, aby wymienić ją na kartę ze stosu.";
+                    break;
+
+                case GamePhase.PlayerAbilityQueenSelectAny:
+                    stepHint = "TUTORIAL (5/7): Przywilej DAMY — kliknij dowolną zakrytą kartę (swoją lub Dealera), aby ją podejrzeć!";
+                    if (_dealerHand.Count > 0)
+                        AddTutorialCueCard(_dealerHand[0], CyanHighlight);
+                    break;
+
+                case GamePhase.PlayerAbilityQueenViewing:
+                    stepHint = "TUTORIAL (5/7): Zapamiętaj kartę i kliknij SCHOWAJ KARTĘ [Spacja].";
+                    break;
+
+                case GamePhase.PlayerAbilityJackSelectOwn:
+                    stepHint = "TUTORIAL (6/7): Przywilej WALETA (1/2) — kliknij SWOJĄ kartę do zamiany (lub Pomiń).";
+                    if (_playerHand.Count > 0)
+                        AddTutorialCueCard(_playerHand[_playerHand.Count - 1], CyanHighlight);
+                    break;
+
+                case GamePhase.PlayerAbilityJackSelectDealer:
+                    stepHint = "TUTORIAL (6/7): Przywilej WALETA (2/2) — kliknij kartę DEALERA, z którą chcesz się zamienić.";
+                    if (_dealerHand.Count > 0)
+                        AddTutorialCueCard(_dealerHand[0], OrangeHighlight);
+                    break;
+
+                case GamePhase.PlayerTurnEnd:
+                    stepHint = "TUTORIAL: Kliknij ZAKOŃCZ TURĘ [Spacja], aby przekazać ruch Dealerowi.";
+                    break;
+
+                case GamePhase.DealerTurn:
+                    stepHint = _dutchCalled
+                        ? "TUTORIAL (7/7): Dealer wykonuje ostatnią turę — zaraz odkryjemy wszystkie karty!"
+                        : "TUTORIAL (4/7): Tura Dealera — obserwuj, jaką kartę bierze i jaką wyrzuca.";
+                    break;
+            }
+
+            _hud?.SetTutorialUI(true, stepHint);
         }
     }
 }

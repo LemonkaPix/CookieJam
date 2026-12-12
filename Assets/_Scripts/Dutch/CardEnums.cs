@@ -62,6 +62,7 @@ namespace DutchGame
 
     public enum GamePhase
     {
+        StartupPrompt,
         Dealing,
         InitialPeek,
         PlayerTurnChoose,
