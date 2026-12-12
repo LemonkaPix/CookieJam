@@ -1,0 +1,22 @@
+{
+  "meshes": [
+    {
+      "name": "Niunia_Photoreal_4K",
+      "verts": 130533,
+      "dimensions": [
+        0.753,
+        0.391,
+        1.7
+      ],
+      "materials": [
+        "tripo_material_b494c262-3157-4cf1-b7ac-461f6e36fd26",
+        "Photoreal_Eye_4K",
+        "Eyelashes_4K",
+        "Piercing_Silver_4K"
+      ],
+      "vertex_groups": [],
+      "shape_keys": []
+    }
+  ],
+  "armatures": []
+}
