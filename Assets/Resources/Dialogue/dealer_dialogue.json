@@ -149,7 +149,8 @@
       ],
       "intoxicatedLines": [
         "Gość honorowy na miejscu? <i>Świetnie.</i> Zaczynajmy, skarbie.",
-        "Usiądź wygodnie, kochanie. Ta noc należy do nas."
+        "Usiądź wygodnie, kochanie. Ta noc należy do nas.",
+        "Twoje zęb świecą się w tym świetle bardziej na żółto niżgwiazdy... O CHOLERA ALE SPALIŁAM!"
       ]
     },
     {
@@ -180,7 +181,7 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "Ocknąłeś się? Nieźle cię złożyło.\nSiadaj. Może teraz wytrzymasz dłużej.",
+        "Ocknąłeś się? Niesądziłam, że to bedzie taka fajna zabawa, gramy dalej!\nSiadaj. Może teraz wytrzymasz dłużej.",
         "Znowu tu siedzisz.\nMasz słabą pamięć albo naprawdę lubisz przegrywać."
       ],
       "warmedLines": [
@@ -541,7 +542,7 @@
       "tone": "mocking",
       "lines": [
         "<b>Siedem kart.</b> Koniec zgadywania w tej turze.",
-        "Pełny stół. Grasz w Dutch czy układasz pasjansa?"
+        "Pełny stół. Grasz czy układasz pasjansa?"
       ],
       "warmedLines": [
         "Siedem kart, ręce precz.\nLitości, daj sobie szansę przeżyć tę rundę.",
@@ -940,7 +941,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=gold>Dutch.</color></b> Mam jeszcze jedną turę.\nObyś dobrze policzył.",
+        "<b><color=gold>Dzyń!</color></b> Mam jeszcze jedną turę.\nObyś dobrze policzył.",
         "Dzwonisz. Zaraz sprawdzimy, czy było czym."
       ],
       "warmedLines": [
@@ -980,15 +981,15 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "<b><color=gold>Dutch.</color></b> Twoja ostatnia tura. Nie zmarnuj jej.",
+        "<b><color=gold>Koniec.</color></b> Twoja ostatnia tura. Nie zmarnuj jej.",
         "Koniec. Masz jeden ruch, żeby się ratować."
       ],
       "warmedLines": [
-        "<b><color=gold>Dutch.</color></b> Ostatnia szansa.\nDawaj, zrób coś efektownego.",
+        "<b><color=gold>Koniec.</color></b> Ostatnia szansa.\nDawaj, zrób coś efektownego.",
         "Zamykam to. Masz jedną turę, żeby mnie zaskoczyć."
       ],
       "intoxicatedLines": [
-        "<b><color=gold>Dutch,</color></b> kochanie. Jeden ostatni ruch.\n<i>Pokaż mamusi, na co cię jeszcze stać.</i>",
+        "<b><color=gold>Koniec,</color></b> kochanie. Jeden ostatni ruch.\n<i>Pokaż mamusi, na co cię jeszcze stać.</i>",
         "Dzyń-dzyń, skarbie. <b><color=gold>Ostatnia tura.</color></b>\n<i>Modlę się, żebyś to przetrwał.</i>"
       ]
     },
@@ -1356,7 +1357,7 @@
       "cooldown": 8.0,
       "tone": "mocking",
       "lines": [
-        "Nie teraz. <b>Dutch</b> ogłaszasz na początku tury.",
+        "Nie teraz. <b>Dzwonek</b> wciskasz na początku tury.",
         "Zostaw ten dzwonek. Najpierw skończ ruch."
       ],
       "warmedLines": [
@@ -1539,7 +1540,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Mało punktów? Na początku tury ogłoś <b><color=gold>Dutch</color></b>.\nUderz w <b>dzwonek</b> albo <b>[D]</b>. Teraz."
+        "Mało punktów? Na początku tury ogłoś <b><color=gold>Koniec rundy</color></b>.\nUderz w <b>dzwonek</b>. Teraz."
       ]
     },
     {
