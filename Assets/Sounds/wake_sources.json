@@ -1,0 +1,40 @@
+{
+  "purpose": "Assigned in DutchGame.unity; see ARCHITECTURE.md for runtime events and gains.",
+  "format": "mono PCM16 44100 Hz; processing specified per clip",
+  "clips": [
+    {
+      "file": "drug_snort_01.wav",
+      "source": "532864__joma86__longinhale.wav",
+      "source_start_seconds": 1.5,
+      "source_end_seconds": 2.75,
+      "ffmpeg_filters": "atrim=start=1.5:end=2.75,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.05,afade=t=out:st=1.10:d=0.15",
+      "duration_seconds": 1.25,
+      "fade_in_ms": 50,
+      "fade_out_ms": 150,
+      "note": "Original speed, pitch, frequency content and gain; only an excerpt with fade-in/out. No normalization or DC removal."
+    },
+    {
+      "file": "wake_up_bag_01.wav",
+      "source": "721547__dibokucres__bag-over-head-placed-and-removed.mp3",
+      "source_start_seconds": 3.15,
+      "source_end_seconds": 5.65,
+      "source_filters": "highpass=65 Hz; lowpass=7500 Hz; peak -6 dBFS; fade 10/100 ms",
+      "fabric_offset_seconds": 0.25,
+      "fabric_lowpass_sweep_hz": [
+        600,
+        6500
+      ],
+      "duration_seconds": 3.1,
+      "designed_layers": {
+        "muffled_noise": "Python Random seed 721547, 240 Hz lowpass, gain .17, decay (1-n)^1.2",
+        "rumble": "48 Hz, gain .027, decay (1-n)^1.7",
+        "distant_impacts": "78 Hz; onsets .18/.83/1.48 s; gain .045; 110/s attack and 10/s decay",
+        "tinnitus": "2450 to 2330 Hz integrated phase; second partial 1.012x at .18 gain; overall .018; decay (1-n)^1.8"
+      },
+      "note": "Intro-only muffled atmosphere and tinnitus baked into this clip; does not filter other game sounds or provide intoxication ambience.",
+      "fade_in_ms": 15,
+      "fade_out_ms": 200,
+      "master_processing": "DC removal; peak -3 dBFS"
+    }
+  ]
+}

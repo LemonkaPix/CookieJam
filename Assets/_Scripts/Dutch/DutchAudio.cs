@@ -1,72 +1,226 @@
+using System.Collections;
 using UnityEngine;
 
 namespace DutchGame
 {
-    /// <summary>
-    /// Synthesizes tactile procedural sound effects for Dutch (card flick, table tap,
-    /// brass Dutch bell, penalty buzz, ability chime, win/lose stingers).
-    /// </summary>
+    /// <summary>Scene-assigned recordings, ambience and body layers; synthesis for remaining cues.</summary>
     [RequireComponent(typeof(AudioSource))]
     public class DutchAudio : MonoBehaviour
     {
+        [SerializeField] private AudioClip _cardSlideClip;
+        [SerializeField] private AudioClip[] _cardPlaceClips;
+        [SerializeField] private AudioClip _cardPickupClip;
+        [SerializeField] private AudioClip _cardFlipClip;
+        [SerializeField] private AudioClip _shuffleClip;
+        [SerializeField] private AudioClip _rulesPickupClip;
+        [SerializeField] private AudioClip _rulesPlaceClip;
+        [SerializeField] private AudioClip _bellClip;
+        [SerializeField] private AudioClip _drugSnortClip;
+        [SerializeField] private AudioClip _wakeUpClip;
+        [SerializeField] private AudioClip _plasticRustleClip;
+        [SerializeField] private AudioClip _powderPourClip;
+        [SerializeField] private AudioClip _tableHitClip;
+        [SerializeField] private AudioClip _substanceRushClip;
+        [SerializeField] private AudioClip _heavyBreathClip;
+        [SerializeField] private AudioClip _tinnitusClip;
+        [SerializeField] private AudioClip _heartbeatClip;
+        [SerializeField] private AudioClip _hangarClip;
+
         private AudioSource _source;
         private AudioSource _voiceSource;
-        private AudioClip _cardSlideClip;
-        private AudioClip _cardPlaceClip;
-        private AudioClip _bellClip;
+        private AudioSource _wakeSource;
+        private AudioSource _ambienceSource;
+        private AudioSource _breathSource;
+        private AudioSource _tinnitusSource;
+        private AudioSource _heartbeatSource;
         private AudioClip _penaltyClip;
         private AudioClip _abilityClip;
-        private AudioClip _winClip;
-        private AudioClip _loseClip;
         private AudioClip _cheatClip;
-        private AudioClip _drugSnortClip;
-        private AudioClip _wakeUpClip;
         private AudioClip _dealerEmergeClip;
-        private AudioClip _plasticRustleClip;
-        private AudioClip _powderPourClip;
         private AudioClip[] _dealerVoiceClips;
-
+        private Coroutine _wakeRoutine;
+        private Coroutine _breathRoutine;
+        private bool _matchEnded;
+        private int _intoxicationStage;
         private const int SampleRate = 44100;
+        // The generated rush WAV places its bass impact 0.42 s after playback starts.
+        public const float SubstanceRushLeadIn = 0.42f;
+
+        public float ShuffleDuration => _shuffleClip != null ? _shuffleClip.length : 0f;
+        public float PowderPourDuration => _powderPourClip != null ? _powderPourClip.length : 0.4f;
 
         private void Awake()
         {
             _source = GetComponent<AudioSource>();
             _source.spatialBlend = 0f;
             _source.playOnAwake = false;
+            _source.pitch = 1f;
+            _voiceSource = CreateSource();
+            _wakeSource = CreateSource();
+            _ambienceSource = CreateSource();
+            _breathSource = CreateSource();
+            _tinnitusSource = CreateSource();
+            _heartbeatSource = CreateSource();
+            _ambienceSource.clip = _hangarClip;
+            _ambienceSource.loop = true;
+            _ambienceSource.volume = 0f;
 
-            _voiceSource = gameObject.AddComponent<AudioSource>();
-            _voiceSource.spatialBlend = 0f;
-            _voiceSource.playOnAwake = false;
-
-            _cardSlideClip = CreateCardSlideClip();
-            _cardPlaceClip = CreateCardPlaceClip();
-            _bellClip = CreateBellClip();
+            // Keep missing-recording fallbacks for scenes without these assignments.
+            if (_cardSlideClip == null) _cardSlideClip = CreateCardSlideClip();
+            if (_cardPlaceClips == null || _cardPlaceClips.Length == 0)
+                _cardPlaceClips = new[] { CreateCardPlaceClip() };
+            if (_bellClip == null) _bellClip = CreateBellClip();
+            if (_drugSnortClip == null) _drugSnortClip = CreateDrugSnortClip();
+            if (_wakeUpClip == null) _wakeUpClip = CreateWakeUpClip();
+            if (_plasticRustleClip == null) _plasticRustleClip = CreatePlasticRustleClip();
+            if (_powderPourClip == null) _powderPourClip = CreatePowderPourClip();
             _penaltyClip = CreatePenaltyClip();
             _abilityClip = CreateAbilityClip();
-            _winClip = CreateChordClip(new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.65f);
-            _loseClip = CreateChordClip(new[] { 311.13f, 293.66f, 233.08f }, 0.7f);
             _cheatClip = CreateCheatClip();
-            _drugSnortClip = CreateDrugSnortClip();
-            _wakeUpClip = CreateWakeUpClip();
             _dealerEmergeClip = CreateDealerEmergeClip();
-            _plasticRustleClip = CreatePlasticRustleClip();
-            _powderPourClip = CreatePowderPourClip();
             _dealerVoiceClips = CreateDealerVoiceClips();
         }
 
-        public void PlayCardSlide() => Play(_cardSlideClip, 0.35f, Random.Range(0.94f, 1.07f));
-        public void PlayCardPlace() => Play(_cardPlaceClip, 0.45f, Random.Range(0.92f, 1.08f));
-        public void PlayDutchBell() => Play(_bellClip, 0.65f, 1.0f);
-        public void PlayPenalty() => Play(_penaltyClip, 0.45f, 1.0f);
-        public void PlayAbility() => Play(_abilityClip, 0.45f, 1.0f);
-        public void PlayWin() => Play(_winClip, 0.45f, 1.0f);
-        public void PlayLose() => Play(_loseClip, 0.45f, 1.0f);
-        public void PlayDealerCheat() => Play(_cheatClip, 0.60f, 1.0f);
-        public void PlayDrugSnort() => Play(_drugSnortClip, 0.55f, Random.Range(0.95f, 1.05f));
-        public void PlayWakeUpBreath() => Play(_wakeUpClip, 0.45f, 1.0f);
-        public void PlayDealerEmerge() => Play(_dealerEmergeClip, 0.52f, 1.0f);
-        public void PlayPlasticRustle() => Play(_plasticRustleClip, 0.40f, Random.Range(0.93f, 1.08f));
-        public void PlayPowderPour() => Play(_powderPourClip, 0.42f, Random.Range(0.94f, 1.06f));
+        private AudioSource CreateSource()
+        {
+            AudioSource source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            return source;
+        }
+
+        private void OnEnable()
+        {
+            if (_ambienceSource != null && _hangarClip != null)
+                _ambienceSource.Play();
+        }
+
+        private void Update()
+        {
+            float step = Time.unscaledDeltaTime * 0.5f;
+            float ambienceVolume = _matchEnded ? 0f : (_intoxicationStage > 0 ? 0.30f : 0.45f);
+            _ambienceSource.volume = Mathf.MoveTowards(_ambienceSource.volume, ambienceVolume, step);
+            if (!_matchEnded) return;
+            if (_ambienceSource.volume <= 0f) _ambienceSource.Stop();
+            FadeBodySource(_breathSource, step);
+            FadeBodySource(_tinnitusSource, step);
+            FadeBodySource(_heartbeatSource, step);
+        }
+
+        private static void FadeBodySource(AudioSource source, float step)
+        {
+            source.volume = Mathf.MoveTowards(source.volume, 0f, step);
+            if (source.volume <= 0f) source.Stop();
+        }
+
+        public void ResetForMatch()
+        {
+            StopAllCoroutines();
+            _wakeRoutine = null;
+            _breathRoutine = null;
+            _source.Stop();
+            _voiceSource.Stop();
+            _wakeSource.Stop();
+            _breathSource.Stop();
+            _tinnitusSource.Stop();
+            _heartbeatSource.Stop();
+            _matchEnded = false;
+            _intoxicationStage = 0;
+            if (_hangarClip != null && !_ambienceSource.isPlaying) _ambienceSource.Play();
+        }
+
+        public void FadeOutMatchAudio()
+        {
+            _matchEnded = true;
+            if (_breathRoutine != null) StopCoroutine(_breathRoutine);
+            _breathRoutine = null;
+        }
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            foreach (AudioSource source in new[] { _source, _voiceSource, _wakeSource, _ambienceSource,
+                                                  _breathSource, _tinnitusSource, _heartbeatSource })
+                if (source != null) source.Stop();
+            _wakeRoutine = null;
+            _breathRoutine = null;
+        }
+
+        public void PlayCardSlide() => Play(_cardSlideClip, 0.35f);
+        public void PlayCardPlace() => Play(_cardPlaceClips[Random.Range(0, _cardPlaceClips.Length)], 0.45f);
+        public void PlayCardPickup() => Play(_cardPickupClip != null ? _cardPickupClip : _cardSlideClip, 0.35f);
+        public void PlayCardFlip() => Play(_cardFlipClip != null ? _cardFlipClip : _cardSlideClip, 0.35f);
+        public void PlayShuffle() => Play(_shuffleClip, 0.35f);
+        public void PlayRulesPickup() => Play(_rulesPickupClip, 0.4f);
+        public void PlayRulesPlace(float delay = 0f)
+        {
+            if (delay <= 0f) Play(_rulesPlaceClip, 0.4f);
+            else StartCoroutine(DelayedRulesPlace(delay));
+        }
+        private IEnumerator DelayedRulesPlace(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            Play(_rulesPlaceClip, 0.4f);
+        }
+        public void PlayDutchBell() => Play(_bellClip, 0.65f);
+        public void PlayPenalty() => Play(_penaltyClip, 0.45f);
+        public void PlayAbility() => Play(_abilityClip, 0.45f);
+        public void PlayDealerCheat() => Play(_cheatClip, 0.60f);
+        public void PlayDrugSnort() => Play(_drugSnortClip, 1f);
+        public void PlayDealerEmerge() => Play(_dealerEmergeClip, 0.52f);
+        public void PlayPlasticRustle() => Play(_plasticRustleClip, 0.40f);
+        // Three staggered baggies pour together; keep their summed level restrained.
+        public void PlayPowderPour() => Play(_powderPourClip, 0.14f);
+        public void PlayTableHit() => Play(_tableHitClip, 0.4f);
+
+        public void PlayWakeUpBreath(float duration = 3.1f)
+        {
+            if (_wakeRoutine != null) StopCoroutine(_wakeRoutine);
+            _wakeRoutine = StartCoroutine(WakeUpRoutine(duration));
+        }
+        private IEnumerator WakeUpRoutine(float duration)
+        {
+            _wakeSource.clip = _wakeUpClip;
+            _wakeSource.volume = 0.45f;
+            _wakeSource.Play();
+            float fade = Mathf.Min(0.5f, duration);
+            yield return new WaitForSeconds(Mathf.Max(0f, duration - fade));
+            for (float elapsed = 0f; elapsed < fade; elapsed += Time.deltaTime)
+            {
+                _wakeSource.volume = 0.45f * (1f - elapsed / fade);
+                yield return null;
+            }
+            _wakeSource.Stop();
+            _wakeRoutine = null;
+        }
+
+        public void PlaySubstanceRush(int stage)
+        {
+            Play(_substanceRushClip, 0.5f);
+            if (_breathRoutine != null) StopCoroutine(_breathRoutine);
+            _breathRoutine = StartCoroutine(BodyAfterDose(stage));
+        }
+        private IEnumerator BodyAfterDose(int stage)
+        {
+            yield return new WaitForSeconds(SubstanceRushLeadIn);
+            if (_matchEnded)
+            {
+                _breathRoutine = null;
+                yield break;
+            }
+            _intoxicationStage = Mathf.Clamp(stage, 1, 3);
+            PlayBody(_tinnitusSource, _tinnitusClip, 0.05f + _intoxicationStage * 0.02f);
+            PlayBody(_heartbeatSource, _heartbeatClip, 0.30f + _intoxicationStage * 0.10f);
+            yield return new WaitForSeconds(0.35f);
+            if (!_matchEnded) PlayBody(_breathSource, _heavyBreathClip, 0.45f);
+            _breathRoutine = null;
+        }
+        private static void PlayBody(AudioSource source, AudioClip clip, float volume)
+        {
+            source.clip = clip;
+            source.volume = volume;
+            if (clip != null) source.Play();
+        }
 
         /// <summary>
         /// Plays a single low, gravelly Inscryption-inspired syllable tick for the Dealer's typewriter dialogue.
@@ -90,10 +244,9 @@ namespace DutchGame
             _voiceSource.PlayOneShot(clip, volume);
         }
 
-        private void Play(AudioClip clip, float volume, float pitch)
+        private void Play(AudioClip clip, float volume)
         {
             if (_source == null || clip == null) return;
-            _source.pitch = pitch;
             _source.PlayOneShot(clip, volume);
         }
 
@@ -198,26 +351,6 @@ namespace DutchGame
             return clip;
         }
 
-        private AudioClip CreateChordClip(float[] freqs, float duration)
-        {
-            int samples = (int)(SampleRate * duration);
-            float[] data = new float[samples];
-
-            for (int i = 0; i < samples; i++)
-            {
-                float t = i / (float)SampleRate;
-                float env = Mathf.Clamp01(t / 0.02f) * Mathf.Exp(-t * 3.8f);
-                float sum = 0f;
-                for (int k = 0; k < freqs.Length; k++)
-                    sum += Mathf.Sin(2f * Mathf.PI * freqs[k] * t);
-                data[i] = (sum / freqs.Length) * env * 0.65f;
-            }
-
-            AudioClip clip = AudioClip.Create("Stinger", samples, 1, SampleRate, false);
-            clip.SetData(data, 0);
-            return clip;
-        }
-
         private AudioClip CreateCheatClip()
         {
             int samples = (int)(SampleRate * 0.85f);
@@ -299,7 +432,7 @@ namespace DutchGame
 
         private AudioClip CreateDealerEmergeClip()
         {
-            int samples = (int)(SampleRate * 1.75f);
+            int samples = (int)(SampleRate * 5f);
             float[] data = new float[samples];
             System.Random rng = new System.Random(616);
             float lp = 0f;
@@ -309,8 +442,8 @@ namespace DutchGame
                 float norm = i / (float)samples;
                 float t = i / (float)SampleRate;
                 // Low eerie cello-like dark swell + subtle leather/shadow rustle
-                float env = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(norm / 0.35f)) *
-                            Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((norm - 0.55f) / 0.45f));
+                float env = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(norm / 0.2f)) *
+                            Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((norm - 0.2f) / 0.8f));
                 float sub = Mathf.Sin(2f * Mathf.PI * 55f * t) * 0.42f;
                 float fifth = Mathf.Sin(2f * Mathf.PI * 82.41f * t) * 0.25f;
                 float minor = Mathf.Sin(2f * Mathf.PI * 130.81f * t) * 0.14f;

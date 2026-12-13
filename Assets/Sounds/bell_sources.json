@@ -1,0 +1,13 @@
+{
+  "purpose": "Assigned in DutchGame.unity; see ARCHITECTURE.md for runtime events and gains.",
+  "clips": [
+    {
+      "file": "dutch_bell_01.wav",
+      "source": "437333__giddster__bell-ringing.wav",
+      "source_start_seconds": 0.95,
+      "source_end_seconds": 2.5,
+      "duration_seconds": 1.55,
+      "processing": "mono PCM16 44100 Hz; DC removal; 3 ms fade-in; 80 ms fade-out; peak -3 dBFS"
+    }
+  ]
+}

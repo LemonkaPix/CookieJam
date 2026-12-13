@@ -1,0 +1,88 @@
+{
+  "purpose": "Assigned in DutchGame.unity; see ARCHITECTURE.md for runtime events and gains.",
+  "clips": [
+    {
+      "file": "rules_pickup_01.wav",
+      "source": "509878__slamaxu__pickup_paper.wav",
+      "source_start_seconds": 0.12,
+      "source_end_seconds": 1.1,
+      "duration_seconds": 0.98,
+      "fade_in_ms": 5.0,
+      "fade_out_ms": 40.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch"
+    },
+    {
+      "file": "card_pickup_01.wav",
+      "source": "817551__silverdubloons__pickupcard05.wav",
+      "source_start_seconds": 0,
+      "source_end_seconds": 0.19737,
+      "duration_seconds": 0.19736961451247165,
+      "fade_in_ms": 3.0,
+      "fade_out_ms": 15.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch"
+    },
+    {
+      "file": "card_shuffle_01.wav",
+      "source": "217503__vkproduktion__shuffling-cards-riffle-03.wav",
+      "source_start_seconds": 0.08,
+      "source_end_seconds": 2.85,
+      "duration_seconds": 2.77,
+      "fade_in_ms": 10.0,
+      "fade_out_ms": 60.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch"
+    },
+    {
+      "file": "plastic_rustle_01.wav",
+      "source": "foil_bag.mp3",
+      "source_start_seconds": 0,
+      "source_end_seconds": 0.75,
+      "duration_seconds": 0.75,
+      "fade_in_ms": 5.0,
+      "fade_out_ms": 35.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch"
+    },
+    {
+      "file": "powder_pour_01.wav",
+      "source": "sypanie proszku.mp3",
+      "source_start_seconds": 4.2,
+      "source_end_seconds": 5.0,
+      "duration_seconds": 0.8,
+      "fade_in_ms": 20,
+      "fade_out_ms": 70,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch",
+      "edit_note": "Original MP3 unavailable at edit time; cropped 0.72–1.52 s from prior prepared WAV (original source 3.48–6.75 s), preserving tempo/pitch."
+    },
+    {
+      "file": "card_flip_01.wav",
+      "source": "84322__splashdust__flipcard.wav",
+      "source_start_seconds": 0.27,
+      "source_end_seconds": 0.82,
+      "duration_seconds": 0.55,
+      "fade_in_ms": 5,
+      "fade_out_ms": 40,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch"
+    },
+    {
+      "file": "table_hit_01.wav",
+      "source": "340906__passairmangrace__tablehit_mono_bip.wav",
+      "source_start_seconds": 0,
+      "source_end_seconds": 0.66,
+      "duration_seconds": 0.66,
+      "fade_in_ms": 1.0,
+      "fade_out_ms": 50.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch",
+      "usage": "Shared by player and dealer collapse"
+    },
+    {
+      "file": "rules_place_01.wav",
+      "source": "paper put down.mp3",
+      "source_start_seconds": 3.68,
+      "source_end_seconds": 4.28,
+      "duration_seconds": 0.6,
+      "fade_in_ms": 5.0,
+      "fade_out_ms": 40.0,
+      "processing": "mono PCM16 44100 Hz; DC removal; edge fades; peak -3 dBFS; original tempo/pitch",
+      "usage": "Putting down / tossing the rules sheet"
+    }
+  ]
+}

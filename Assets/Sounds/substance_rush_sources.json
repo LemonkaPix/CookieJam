@@ -1,0 +1,17 @@
+{
+  "file": "substance_rush_01.wav",
+  "source": "Original procedural synthesis; no external recordings",
+  "generator": "tools/generate_substance_rush.py",
+  "duration_seconds": 2.8,
+  "impact_seconds": 0.42,
+  "noise_seed": 90421,
+  "layers": [
+    "inward noise swell",
+    "97 to 43 Hz bass drop",
+    "descending modulated tone",
+    "muffled air",
+    "quiet delayed reflections"
+  ],
+  "format": "mono PCM16 44100 Hz; DC removal; fades 20/700 ms; peak -6 dBFS",
+  "status": "Assigned in DutchGame.unity; played on player intoxication rush"
+}

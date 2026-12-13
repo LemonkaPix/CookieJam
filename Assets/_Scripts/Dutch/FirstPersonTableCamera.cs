@@ -120,6 +120,18 @@ namespace DutchGame
         }
 
         /// <summary>
+        /// Cancels the opening head lift and restores the gameplay camera immediately.
+        /// </summary>
+        public void FinishWakeUpImmediate()
+        {
+            _isWakingUp = false;
+            _wakeUpAnimating = false;
+            _wakeUpProgress = 1f;
+            _introPitchTarget = _introPitchCurrent = 0f;
+            _introParallaxTarget = _introParallaxCurrent = 1f;
+        }
+
+        /// <summary>
         /// Smoothly raises the player's head from the table into seated eye-level.
         /// </summary>
         public void PlayWakeUp(float duration = 3.2f)

@@ -1955,6 +1955,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c826a8221037cddb819c76aa06f7392, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DutchGame.DutchAudio
+  _cardSlideClip: {fileID: 8300000, guid: e77b0805431897828b2cce7a5ce0bffb, type: 3}
+  _cardPlaceClips:
+  - {fileID: 8300000, guid: 50d2a36584c694324ae3649c0227dc5f, type: 3}
+  - {fileID: 8300000, guid: 99b38127eb23b5a1f8a9612ef98a4dc7, type: 3}
+  - {fileID: 8300000, guid: f6093afc7e58eac0f94aa3a579f63738, type: 3}
+  _cardPickupClip: {fileID: 8300000, guid: 8d3da3c42189a0e45a2f6e4a6308f371, type: 3}
+  _cardFlipClip: {fileID: 8300000, guid: 2ba294b583e2dec46bd7be0903c7622a, type: 3}
+  _shuffleClip: {fileID: 8300000, guid: a15310d80a6e1d795ad513405a354efe, type: 3}
+  _rulesPickupClip: {fileID: 8300000, guid: 412029ae239bbd1aeb9716684431f08c, type: 3}
+  _rulesPlaceClip: {fileID: 8300000, guid: 0f48724a8d9a05204a3517d0c4f8fca6, type: 3}
+  _bellClip: {fileID: 8300000, guid: abebad65bb2ae1d7e808f3a85284aeca, type: 3}
+  _drugSnortClip: {fileID: 8300000, guid: 02f73448d55b01d3abaf796574369d85, type: 3}
+  _wakeUpClip: {fileID: 8300000, guid: 35e93b72be1475aaf9001959ffa764db, type: 3}
+  _plasticRustleClip: {fileID: 8300000, guid: 6a209cb699d05337faea36dfdd3b7d03, type: 3}
+  _powderPourClip: {fileID: 8300000, guid: 35b58231a65caa8c68c1c582b8b0895a, type: 3}
+  _tableHitClip: {fileID: 8300000, guid: 1e68752fa1feec574be75a2f38a3604e, type: 3}
+  _substanceRushClip: {fileID: 8300000, guid: 7e99116120064cd09986395f35c97831, type: 3}
+  _heavyBreathClip: {fileID: 8300000, guid: a1d917995181b2b2695fe359b608883e, type: 3}
+  _tinnitusClip: {fileID: 8300000, guid: d484406f82d0c95888ec867e69184404, type: 3}
+  _heartbeatClip: {fileID: 8300000, guid: 8c8793eff568ad665ab62fd2d7f4bbca, type: 3}
+  _hangarClip: {fileID: 8300000, guid: 49b5ed98acacd26f3aa92bfdf0190458, type: 3}
 --- !u!82 &591857062
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2376,6 +2397,63 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &693634702
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
+      propertyPath: m_Name
+      value: FactoryRoom
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6ad9be178b9d28d0299e93f1eb23afad, type: 3}
 --- !u!1 &718143050
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,7 +3120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &918289868
 Transform:
   m_ObjectHideFlags: 0
@@ -5657,3 +5735,4 @@ SceneRoots:
   - {fileID: 194952157}
   - {fileID: 1804341761}
   - {fileID: 1247386439}
+  - {fileID: 693634702}

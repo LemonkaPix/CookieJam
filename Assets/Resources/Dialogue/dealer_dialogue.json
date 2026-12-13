@@ -475,7 +475,7 @@
     },
     {
       "id": "PlayerMatchSuccess",
-      "description": "Gracz trafia pasującą kartę [LPM]",
+      "description": "Gracz trafia pasującą kartę ",
       "chance": 0.65,
       "priority": 2,
       "cooldown": 6.0,
@@ -1021,7 +1021,7 @@
       "cooldown": 0.0,
       "tone": "ominous",
       "lines": [
-        "Przegrałeś. Kliknij <b><color=white>swoją kreskę</color></b>.\nSam to pchałeś — teraz spróbuj.",
+        "Przegrałeś. Bierz <b><color=white>swoją kreskę</color></b>.\nSam to pchałeś — teraz spróbuj.",
         "Twoja kolej. Wybierz kreskę ze swojej strony.\nNie każ mi czekać."
       ],
       "warmedLines": [
@@ -1408,12 +1408,12 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b><color=gold>Czerwony król to 0 pkt</color></b>, <b><color=crimson>czarny 13</color></b>.\nZapamiętane? Kliknij <b>ZAKRYJ KARTY [Spacja]</b>."
+        "<b><color=gold>Czerwony król to 0 pkt</color></b>, <b><color=crimson>czarny 13</color></b>.\nZapamiętane? Kliknij <b>ZAKRYJ KARTY</b>."
       ]
     },
     {
       "id": "TutorialMatchThrow",
-      "description": "TUTORIAL Krok 2: Nauka rzucania pasującej karty [LPM]",
+      "description": "TUTORIAL Krok 2: Nauka rzucania pasującej karty ",
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
@@ -1424,13 +1424,13 @@
     },
     {
       "id": "TutorialMatchSuccess",
-      "description": "TUTORIAL Krok 3: Po udanym zrzucie — dobieranie z Zakrytej Talii",
+      "description": "TUTORIAL Krok 3: Wybór źródła karty — zakryta talia lub odkryty stos",
       "chance": 1.0,
       "priority": 5,
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Dobrze. Mniej kart, mniejszy problem.\nTeraz kliknij <b>zakrytą talię</b> i dobierz."
+        "Dobrze. Mniej kart, mniejszy problem.\nW turze możesz dobrać z <b>zakrytej talii</b> albo kliknąć <b>wierzchnią kartę odkrytego stosu</b>. Tam widzisz, co bierzesz.\nKartę z odkrytego stosu <b>musisz wymienić na jedną ze swoich</b>. Nie możesz jej po prostu odrzucić z powrotem.\nTeraz przećwiczmy talię: kliknij <b>zakrytą talię</b> i dobierz."
       ]
     },
     {
@@ -1452,7 +1452,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "Tu możesz jeszcze dorzucić pasującą kartę.\nJak nie, kliknij <b>ZAKOŃCZ TURĘ [Spacja]</b>."
+        "Tu możesz jeszcze dorzucić pasującą kartę.\nJak nie, kliknij <b>ZAKOŃCZ TURĘ</b>."
       ]
     },
     {
@@ -1485,7 +1485,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b>Dama — 12 pkt.</b> Odrzucona daje podgląd karty.\nKliknij <b>ODRZUĆ NA STOS [Spacja]</b>."
+        "<b>Dama — 12 pkt.</b> Odrzucona daje podgląd karty.\nKliknij <b>ODRZUĆ NA STOS</b>."
       ]
     },
     {
@@ -1518,7 +1518,7 @@
       "cooldown": 0.0,
       "tone": "normal",
       "lines": [
-        "<b>Walet — 11 pkt.</b> Odrzuć go <b>[Spacja]</b>.\nZamienia jedną twoją kartę z moją — <b>w ciemno</b>."
+        "<b>Walet — 11 pkt.</b> Odrzuć go.\nZamienia jedną twoją kartę z moją — <b>w ciemno</b>."
       ]
     },
     {
@@ -1574,6 +1574,17 @@
       "tone": "normal",
       "lines": [
         "Spokojnie, rozgrzewka była za darmo. Następna już zaboli.\nŁap <b>kartkę z zasadami</b>. Kliknij, jak skończysz."
+      ]
+    },
+    {
+      "id": "TutorialTakeFromDiscard",
+      "description": "TUTORIAL: Gracz dobiera z odkrytego stosu — obowiązkowa wymiana",
+      "chance": 1.0,
+      "priority": 5,
+      "cooldown": 0.0,
+      "tone": "normal",
+      "lines": [
+        "Bierzesz <b>{card}</b> z <b>odkrytego stosu</b>. Widzisz jej wartość — żadnej niespodzianki.\nTeraz kliknij <b>jedną ze swoich kart</b>, żeby ją wymienić. Karty dobranej ze stosu <b>nie możesz odrzucić z powrotem</b>."
       ]
     }
   ]

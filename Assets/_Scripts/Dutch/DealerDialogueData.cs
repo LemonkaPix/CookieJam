@@ -135,7 +135,8 @@ namespace DutchGame
         IntroPoisonedSupply,
         IntroSuspect,
         IntroCardWager,
-        IntroStakes
+        IntroStakes,
+        TutorialTakeFromDiscard
     }
 
     /// <summary>

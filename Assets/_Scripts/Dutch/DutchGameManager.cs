@@ -5,6 +5,7 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace DutchGame
 {
@@ -52,8 +53,12 @@ namespace DutchGame
         private const int MaxHandSize = 7;
         private const int FailedDutchPenalty = 10;
         private const string TutorialCompletedPrefKey = "Dutch_TutorialCompleted_v1";
+        private const float ProgressResetHoldSeconds = 3f;
+        private float _progressResetHoldTime;
+        // Survives scene reload so one long press cannot repeatedly restart the game.
+        private static bool _progressResetNeedsRelease;
 
-        private bool HasCompletedTutorial => PlayerPrefs.GetInt(TutorialCompletedPrefKey, 0) == 1;
+        private bool _canSkipStory;
         private bool _suppressFirstRoundMatchStartDialogue;
 
         // Runtime card management
@@ -211,6 +216,7 @@ namespace DutchGame
                 _hud.OnStartTutorialClicked += StartTutorialRound;
                 _hud.OnSkipTutorialClicked += StartRealMatchFromScratch;
                 _hud.OnAbortTutorialClicked += StartRealMatchFromScratch;
+                _hud.OnSkipStoryClicked += HandleSkipStory;
             }
 
             SpawnDeckObjects();
@@ -374,17 +380,19 @@ namespace DutchGame
         /// 1) Player wakes up at the table (reverse of pass-out eye-closing effect)
         /// 2) Dealer is hidden in darkness on the other side of the table — only glowing red irises visible + dialogue
         /// 3) Dealer emerges from the darkness into the table light
-        /// 4) If player hasn't played the tutorial yet -> guided tutorial round (without powder lines)
+        /// 4) Guided tutorial round (without powder lines), unless manually skipped
         /// 5) Before Round 1 -> 3 plastic baggies pour out 3 lines for Dealer & 3 lines for Player + dialogue -> Round 1 starts!
         /// </summary>
         private IEnumerator OpeningSequenceRoutine()
         {
+            _audio?.ResetForMatch();
             _phase = GamePhase.IntroSequence;
             _isResolvingAction = true;
             _isTutorialActive = false;
             _suppressFirstRoundMatchStartDialogue = false;
 
-            bool needsTutorial = !HasCompletedTutorial;
+            _canSkipStory = true;
+            _hud?.SetStorySkipVisible(true);
 
             ClearHover();
             ClearTutorialCueHighlights();
@@ -401,10 +409,7 @@ namespace DutchGame
             _matchOver = false;
             _powderLines?.HideAllLinesImmediate();
 
-            if (needsTutorial)
-                _rulesSheet?.SetHiddenForTutorial(true);
-            else
-                _rulesSheet?.EnsureVisibleOnTable();
+            _rulesSheet?.SetHiddenForTutorial(true);
 
             _dealerVisual?.SetLives(MaxLives, snapToIdle: true);
             _dealerVisual?.SetHiddenInDarknessImmediate();
@@ -433,7 +438,7 @@ namespace DutchGame
 
             // 2. Dealer speaks from the darkness — only her red irises are visible
             TriggerDialogue(
-                needsTutorial ? DealerDialogueTrigger.IntroWakeUpDarkFirst : DealerDialogueTrigger.IntroWakeUpDarkReturning,
+                DealerDialogueTrigger.IntroWakeUpDarkFirst,
                 force: true
             );
             yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.10f));
@@ -485,29 +490,33 @@ namespace DutchGame
                     yield return null;
             }
 
-            // 4. First-time player -> guided tutorial; returning player -> straight to pouring lines & Round 1
-            if (needsTutorial)
-            {
-                TriggerDialogue(DealerDialogueTrigger.IntroEmergeTutorial, force: true);
-                yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.25f));
+            // Tutorial is offered on every launch; the player can skip it explicitly.
+            TriggerDialogue(DealerDialogueTrigger.IntroEmergeTutorial, force: true);
+            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.25f));
 
-                _fpCamera?.SetIntroLookOffset(0f, 1.0f);
-                yield return new WaitForSeconds(0.45f);
-                StartTutorialRound();
-                yield break;
-            }
+            _fpCamera?.SetIntroLookOffset(0f, 1.0f);
+            yield return new WaitForSeconds(0.45f);
+            StartTutorialRound();
+        }
 
-            TriggerDialogue(DealerDialogueTrigger.IntroEmergeSkipTutorial, force: true);
-            yield return StartCoroutine(WaitForDialogueTypingToFinish(postTypePause: 1.05f));
+        private void HideStorySkip()
+        {
+            _canSkipStory = false;
+            _hud?.SetStorySkipVisible(false);
+        }
 
-            yield return StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: true));
+        private void HandleSkipStory()
+        {
+            if (!_canSkipStory) return;
+            _fpCamera?.FinishWakeUpImmediate();
+            StartRealMatchFromScratch(skipPresentation: true);
         }
 
         /// <summary>
         /// Pre-Round-1 ritual: pours 3 lines for the Dealer and 3 lines for the Player from 3 translucent plastic baggies,
         /// delivers the kickoff dialogue, and deals Round 1.
         /// </summary>
-        private IEnumerator PourBaggiesAndBeginRealMatchRoutine(bool playIntroGameBeginsDialogue)
+        private IEnumerator PourBaggiesAndBeginRealMatchRoutine(bool playIntroGameBeginsDialogue, bool skipPresentation = false)
         {
             _phase = GamePhase.IntroSequence;
             _isResolvingAction = true;
@@ -545,6 +554,15 @@ namespace DutchGame
             _fpCamera?.SetIntroLookOffset(-2f, 0.35f);
             RefreshUI();
 
+            if (skipPresentation)
+            {
+                _powderLines?.ResetAllLines();
+                _fpCamera?.SetIntroLookOffset(0f, 1f);
+                _suppressFirstRoundMatchStartDialogue = true;
+                StartNextRound();
+                yield break;
+            }
+
             TriggerDialogue(DealerDialogueTrigger.IntroPouringBaggies, force: true);
             yield return new WaitForSeconds(0.55f);
 
@@ -568,6 +586,7 @@ namespace DutchGame
 
         private IEnumerator RematchSequenceRoutine(bool wasPassedOut)
         {
+            _audio?.ResetForMatch();
             _phase = GamePhase.IntroSequence;
             _isResolvingAction = true;
             _isTutorialActive = false;
@@ -590,7 +609,7 @@ namespace DutchGame
                 // Player just passed out on the previous match — wake up smoothly back at the table
                 _fpCamera?.ResetIntoxication();
                 _fpCamera?.SetWakeUpPoseImmediate(introPitchOffset: -10f);
-                _audio?.PlayWakeUpBreath();
+                _audio?.PlayWakeUpBreath(duration: 2f);
                 _fpCamera?.PlayWakeUp(duration: 2.0f);
                 if (_playerIntoxFX != null)
                     yield return _playerIntoxFX.PlayWakeUp(speedScale: 1.45f);
@@ -608,6 +627,8 @@ namespace DutchGame
 
         private void StartTutorialRound()
         {
+            HideStorySkip();
+            _audio?.ResetForMatch();
             _hud?.HideStartupTutorialPrompt();
             _dialogue?.HideImmediately();
             _rulesSheet?.SetHiddenForTutorial(true);
@@ -638,6 +659,13 @@ namespace DutchGame
 
         private void StartRealMatchFromScratch()
         {
+            StartRealMatchFromScratch(skipPresentation: false);
+        }
+
+        private void StartRealMatchFromScratch(bool skipPresentation)
+        {
+            HideStorySkip();
+            _audio?.ResetForMatch();
             MarkTutorialCompleted();
             StopAllCoroutines();
 
@@ -656,7 +684,7 @@ namespace DutchGame
             _playerIntoxFX?.ResetEffects();
             _fpCamera?.ResetIntoxication();
 
-            StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: true));
+            StartCoroutine(PourBaggiesAndBeginRealMatchRoutine(playIntroGameBeginsDialogue: true, skipPresentation: skipPresentation));
         }
 
         private void ClearTutorialCueHighlights()
@@ -750,7 +778,7 @@ namespace DutchGame
             if (nextState)
             {
                 ClearHover();
-                _audio?.PlayCardSlide();
+                _audio?.PlayRulesPickup();
 
                 if (_dealerCheatedThisRound)
                 {
@@ -768,7 +796,7 @@ namespace DutchGame
             }
             else
             {
-                _audio?.PlayCardPlace();
+                _audio?.PlayRulesPlace();
             }
         }
 
@@ -905,7 +933,7 @@ namespace DutchGame
                 dc.MoveTo(liftPos, Quaternion.Euler(58f, 0f, 0f), 0.30f, 0.03f);
             }
             if (_dealerInitialPeekCards.Count > 0)
-                _audio?.PlayCardSlide();
+                _audio?.PlayCardPickup();
 
             // Enter Initial Peek phase (player chooses 2 cards to inspect once!)
             _phase = GamePhase.InitialPeek;
@@ -952,9 +980,42 @@ namespace DutchGame
 
         private void Update()
         {
+            if (HandleProgressResetHold()) return;
             HandleKeyboardShortcuts();
             HandleMouseHoverAndClick();
             UpdateDialogueIdleTimers();
+        }
+
+        private bool HandleProgressResetHold()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (!Application.isFocused || keyboard == null || !keyboard.deleteKey.isPressed)
+            {
+                _progressResetHoldTime = 0f;
+                if (keyboard != null && !keyboard.deleteKey.isPressed)
+                    _progressResetNeedsRelease = false;
+                return false;
+            }
+
+            if (_progressResetNeedsRelease) return false;
+            _progressResetHoldTime += Time.unscaledDeltaTime;
+            if (_progressResetHoldTime < ProgressResetHoldSeconds) return false;
+
+            _progressResetNeedsRelease = true;
+            PlayerPrefs.DeleteKey(TutorialCompletedPrefKey);
+            PlayerPrefs.Save();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return true;
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) _progressResetHoldTime = 0f;
+        }
+
+        private void OnDisable()
+        {
+            _progressResetHoldTime = 0f;
         }
 
         private void UpdateDialogueIdleTimers()
@@ -1338,7 +1399,7 @@ namespace DutchGame
                     {
                         _initialPeekedCards.Add(card);
                         LiftCardForPeek(card);
-                        _audio?.PlayCardSlide();
+                        _audio?.PlayCardFlip();
                         if (_isTutorialActive && _initialPeekedCards.Count == 2)
                         {
                             TriggerTutorialDialogue(DealerDialogueTrigger.TutorialPeekConfirm);
@@ -1485,7 +1546,7 @@ namespace DutchGame
 
             RepositionHand(_playerHand, true, 0.28f);
             RepositionHand(_dealerHand, false, 0.28f);
-            _audio?.PlayCardPlace();
+            _audio?.PlayCardFlip();
             yield return new WaitForSeconds(0.38f);
 
             // Round begins by flipping the top deck card face-up onto the Discard Pile!
@@ -1493,7 +1554,7 @@ namespace DutchGame
             if (starter != null)
             {
                 PushToDiscard(starter, 0.30f);
-                _audio?.PlayCardSlide();
+                _audio?.PlayCardFlip();
                 yield return new WaitForSeconds(0.35f);
             }
 
@@ -1587,7 +1648,7 @@ namespace DutchGame
             Vector3 holdPos = _deckOrigin + Vector3.up * 0.22f;
             Quaternion holdRot = Quaternion.Euler(-50f, 0f, 0f);
             _heldCard.MoveTo(holdPos, holdRot, 0.26f, 0.05f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardPickup();
 
             yield return new WaitForSeconds(0.26f);
 
@@ -1622,13 +1683,20 @@ namespace DutchGame
             Vector3 holdPos = _discardOrigin + Vector3.up * 0.22f;
             Quaternion holdRot = Quaternion.Euler(-50f, 0f, 0f);
             _heldCard.MoveTo(holdPos, holdRot, 0.26f, 0.05f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardPickup();
 
             yield return new WaitForSeconds(0.26f);
 
             _isResolvingAction = false;
             _phase = GamePhase.PlayerHoldingDiscardCard;
             RefreshUI();
+
+            if (_isTutorialActive)
+            {
+                TriggerTutorialDialogue(DealerDialogueTrigger.TutorialTakeFromDiscard,
+                    cardName: top.Data.GetPolishName());
+                yield break;
+            }
 
             int takenVal = top.Data.GetDutchValue();
             TriggerDialogue(
@@ -1782,7 +1850,7 @@ namespace DutchGame
             card.IsFaceUp = true;
             Vector3 revealPos = GetDiscardSlotPosition(_discardPile.Count) + Vector3.up * 0.14f;
             card.MoveTo(revealPos, CardEntity.GetFlatRotation(true, 0f), 0.22f, 0.08f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardFlip();
 
             yield return new WaitForSeconds(0.32f);
 
@@ -1846,6 +1914,7 @@ namespace DutchGame
 
                 card.FlashHighlight(Color.clear, false);
                 card.IsFaceUp = false;
+                _audio?.PlayCardFlip();
                 // Since this card was publicly revealed during the failed match, attentive AI remembers it
                 _dealerAI.NotePlayerPublicCard(card);
 
@@ -2041,7 +2110,7 @@ namespace DutchGame
             Vector3 peekPos = slotPos + Vector3.up * (isPlayerCard ? 0.14f : 0.17f);
             Quaternion peekRot = Quaternion.Euler(isPlayerCard ? -48f : -56f, 0f, 0f);
             targetCard.MoveTo(peekPos, peekRot, 0.28f, 0.03f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardFlip();
 
             yield return new WaitForSeconds(0.28f);
             _isResolvingAction = false;
@@ -2066,7 +2135,7 @@ namespace DutchGame
 
             RepositionHand(_playerHand, true, 0.28f);
             RepositionHand(_dealerHand, false, 0.28f);
-            _audio?.PlayCardPlace();
+            _audio?.PlayCardFlip();
 
             yield return new WaitForSeconds(0.32f);
             _isResolvingAction = false;
@@ -2224,7 +2293,7 @@ namespace DutchGame
                 dealerHeld.Owner = CardOwner.HeldByDealer;
                 dealerHeld.IsFaceUp = true;
                 dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.42f), Quaternion.Euler(-38f, 0f, 0f), 0.28f, 0.06f);
-                _audio?.PlayCardSlide();
+                _audio?.PlayCardPickup();
                 _hud?.ShowToast($"Dealer pobiera ze stosu: {dealerHeld.Data.GetPolishName()}", null, 2.4f);
                 TriggerDialogue(DealerDialogueTrigger.DealerTakeFromDiscard, cardName: dealerHeld.Data.GetPolishName());
             }
@@ -2241,7 +2310,7 @@ namespace DutchGame
                 dealerHeld.IsFaceUp = false;
                 // Dealer peeks at drawn card: front faces Dealer (+Z), back faces Player (-Z)
                 dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.56f), Quaternion.Euler(52f, 0f, 0f), 0.28f, 0.06f);
-                _audio?.PlayCardSlide();
+                _audio?.PlayCardPickup();
                 _dealerVisual?.ShowHoldingCard(1.1f);
             }
 
@@ -2317,6 +2386,7 @@ namespace DutchGame
                         Vector3 liftPos = target.transform.position + Vector3.up * 0.12f;
                         Quaternion tiltToDealer = Quaternion.Euler(50f, 0f, 0f);
                         target.MoveTo(liftPos, tiltToDealer, 0.28f, 0.04f);
+                        _audio?.PlayCardPickup();
 
                         string whose = target.Owner == CardOwner.DealerHand ? "swoją kartę" : "TWOJĄ kartę";
                         _hud?.ShowToast($"DEALER UŻYWA DAMY! Podgląda {whose}...", new Color(0.48f, 0.18f, 0.44f, 0.95f), 2.8f);
@@ -2329,7 +2399,7 @@ namespace DutchGame
                         target.FlashHighlight(Color.clear, false);
                         RepositionHand(_playerHand, true, 0.25f);
                         RepositionHand(_dealerHand, false, 0.25f);
-                        _audio?.PlayCardPlace();
+                        _audio?.PlayCardFlip();
                         yield return new WaitForSeconds(0.32f);
                         _isResolvingAction = false;
                     }
@@ -2649,7 +2719,7 @@ namespace DutchGame
                 _playerHand[i].SetHover(false);
             }
             RepositionHand(_playerHand, true, 0.35f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardFlip();
             yield return new WaitForSeconds(0.40f);
 
             // Flip all Dealer cards face-up
@@ -2660,7 +2730,7 @@ namespace DutchGame
                 _dealerHand[i].SetHover(false);
             }
             RepositionHand(_dealerHand, false, 0.35f);
-            _audio?.PlayCardSlide();
+            _audio?.PlayCardFlip();
             yield return new WaitForSeconds(1.15f);
 
             int playerRaw = SumHand(_playerHand);
@@ -2715,17 +2785,12 @@ namespace DutchGame
                 if (_rulesSheet != null)
                 {
                     _rulesSheet.TossOntoTable();
-                    _audio?.PlayCardSlide();
+                    _audio?.PlayRulesPlace(delay: 0.62f);
                 }
 
                 string tutTitle = playerWonRound
                     ? "TUTORIAL UKOŃCZONY — WYGRAŁEŚ! (BEZ UTRATY ŻYĆ)"
                     : "TUTORIAL UKOŃCZONY (BEZ UTRATY ŻYĆ)";
-
-                if (playerWonRound)
-                    _audio?.PlayWin();
-                else
-                    _audio?.PlayAbility();
 
                 string tutCallerStr = _dutchCalledByPlayer ? "Gracz" : "Dealer";
                 string tutPDisp = (failedDutch && _dutchCalledByPlayer) ? $"{playerRaw}+{FailedDutchPenalty}={playerRoundPts}" : $"{playerRoundPts}";
@@ -2739,6 +2804,7 @@ namespace DutchGame
                 AppendCardList(tutSb, _dealerHand);
                 tutSb.Append($"\nŻycia pozostały nietknięte ({_playerLives}/{MaxLives}). Gotowy na prawdziwą rozgrywkę?");
 
+                yield return CollectRoundCardsRoutine();
                 _isResolvingAction = false;
                 RefreshUI();
                 _hud?.SetHoverHint("Kliknij dowolne miejsce na ekranie, aby zacząć prawdziwą grę");
@@ -2788,7 +2854,7 @@ namespace DutchGame
                     _dealerVisual?.PlayCollapseUnderTable();
                     yield return new WaitForSeconds(2.48f);
                     _fpCamera?.TriggerShake(0.032f);
-                    _audio?.PlayPenalty();
+                    _audio?.PlayTableHit();
                     yield return new WaitForSeconds(0.45f);
                 }
                 else
@@ -2831,10 +2897,12 @@ namespace DutchGame
                 _fpCamera?.PlayPlayerDrugPenaltyAnimation(linePos.x, duration: 1.95f);
                 yield return new WaitForSeconds(0.28f);
                 _audio?.PlayDrugSnort();
-                yield return new WaitForSeconds(1.05f);
-
-                // Intoxication rush hits right as the player finishes inhaling!
+                yield return new WaitForSeconds(1.25f - DutchAudio.SubstanceRushLeadIn);
                 int newPlayerStage = MaxLives - _playerLives;
+                _audio?.PlaySubstanceRush(newPlayerStage);
+                yield return new WaitForSeconds(DutchAudio.SubstanceRushLeadIn);
+
+                // Align visual intoxication with the generated cue's bass impact and end of inhale.
                 _playerIntoxFX?.TriggerSnortRush(newPlayerStage);
                 _fpCamera?.TriggerSnortRush(newPlayerStage);
 
@@ -2845,7 +2913,7 @@ namespace DutchGame
                     _fpCamera?.TriggerPassOut();
                     yield return new WaitForSeconds(1.30f);
                     _fpCamera?.TriggerShake(0.028f);
-                    _audio?.PlayPenalty();
+                    _audio?.PlayTableHit();
                     _playerIntoxFX?.TriggerPassOut();
                     yield return new WaitForSeconds(1.45f);
                 }
@@ -2861,12 +2929,10 @@ namespace DutchGame
                 if (_dealerLives <= 0)
                 {
                     title = "ZWYCIĘSTWO W MECZU!";
-                    _audio?.PlayWin();
                 }
                 else
                 {
                     title = "PORAŻKA W MECZU!";
-                    _audio?.PlayLose();
                 }
             }
             else if (playerWonRound)
@@ -2874,7 +2940,6 @@ namespace DutchGame
                 title = failedDutch
                     ? "WYGRAŁEŚ! NIEUDANY DUTCH DEALERA (+10 KARY)"
                     : "WYGRAŁEŚ RUNDĘ! (DEALER TRACI ŻYCIE)";
-                _audio?.PlayWin();
             }
             else
             {
@@ -2886,11 +2951,9 @@ namespace DutchGame
                     _audio?.PlayPenalty();
                     _fpCamera?.TriggerShake(0.025f);
                 }
-                else
-                {
-                    _audio?.PlayLose();
-                }
             }
+
+            if (_matchOver) _audio?.FadeOutMatchAudio();
 
             string callerStr = _dutchCalledByPlayer ? "Gracz" : "Dealer";
             string pScoreDisp = (failedDutch && _dutchCalledByPlayer) ? $"{playerRaw}+{FailedDutchPenalty}={playerRoundPts}" : $"{playerRoundPts}";
@@ -2911,6 +2974,7 @@ namespace DutchGame
                 sb.Append($"\nŻycia: Gracz {_playerLives}/{MaxLives}  |  Dealer {_dealerLives}/{MaxLives}  |  Suma pkt: {_playerTotalScore} vs {_dealerTotalScore}");
             }
 
+            yield return CollectRoundCardsRoutine();
             _isResolvingAction = false;
             RefreshUI();
             _hud?.SetHoverHint(_matchOver
@@ -2919,6 +2983,43 @@ namespace DutchGame
 
             _dialogue?.SetElevatedForRoundOver(true);
             TriggerRoundOrMatchOverDialogue(playerWonRound, failedDutch, playerRaw, dealerRaw);
+        }
+
+        private IEnumerator CollectRoundCardsRoutine()
+        {
+            // Keep the scored hands intact until the next round; only their visuals move.
+            _hud?.SetPrompt("ZBIERANIE KART", "Karty wracają na stos...");
+            ClearHover();
+            float duration = Mathf.Max(1f, _audio != null ? _audio.ShuffleDuration : 0f);
+            float flightDuration = Mathf.Min(0.65f, duration * 0.35f);
+            float stagger = (duration - flightDuration) / Mathf.Max(1, _allCards.Count - 1);
+            int nextCard = 0;
+            _audio?.PlayShuffle();
+
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                while (nextCard < _allCards.Count && elapsed >= nextCard * stagger)
+                {
+                    CardEntity card = _allCards[nextCard];
+                    card.IsFaceUp = false;
+                    card.SetHover(false);
+                    card.SetSelected(false);
+                    card.SetLevitating(false);
+                    card.FlashHighlight(Color.clear, false);
+                    card.MoveTo(GetDeckSlotPosition(nextCard), CardEntity.GetFlatRotation(false, 0f),
+                        flightDuration / CardEntity.AnimationDurationScale, 0.14f);
+                    nextCard++;
+                }
+                yield return null;
+            }
+
+            // Finish on exact stack positions, including any last frame's interpolation.
+            for (int i = 0; i < _allCards.Count; i++)
+            {
+                _allCards[i].IsFaceUp = false;
+                _allCards[i].SetLevitating(false);
+                _allCards[i].SnapTo(GetDeckSlotPosition(i), CardEntity.GetFlatRotation(false, 0f));
+            }
         }
 
         private void TriggerRoundOrMatchOverDialogue(bool playerWonRound, bool failedDutch, int playerRaw, int dealerRaw)
@@ -3390,7 +3491,7 @@ namespace DutchGame
                     break;
 
                 case GamePhase.PlayerHoldingDiscardCard:
-                    stepHint = "TUTORIAL: Kliknij jedną ze swoich kart na stole, aby wymienić ją na kartę ze stosu.";
+                    stepHint = "TUTORIAL: Kartę z odkrytego stosu musisz wymienić na swoją. Kliknij jedną ze swoich kart — tej dobranej nie możesz odrzucić z powrotem.";
                     break;
 
                 case GamePhase.PlayerAbilityQueenSelectAny:

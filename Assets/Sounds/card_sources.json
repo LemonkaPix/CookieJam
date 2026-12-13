@@ -1,0 +1,37 @@
+{
+  "purpose": "Assigned in DutchGame.unity; see ARCHITECTURE.md for runtime events and gains.",
+  "clips": [
+    {
+      "file": "card_slide_01.wav",
+      "source": "817579__silverdubloons__slidecard04.wav",
+      "source_start_seconds": 0.06,
+      "source_end_seconds": 0.315,
+      "duration_seconds": 0.25501133786848074,
+      "processing": "mono PCM16 44100 Hz; DC removal; 3 ms fade-in; 12 ms fade-out; peak -3 dBFS"
+    },
+    {
+      "file": "card_place_01.wav",
+      "source": "423769__someonecool15__playing-cards-being-delt.mp3",
+      "source_start_seconds": 0.88,
+      "source_end_seconds": 1.16,
+      "duration_seconds": 0.28,
+      "processing": "mono PCM16 44100 Hz; DC removal; 3 ms fade-in; 12 ms fade-out; peak -3 dBFS"
+    },
+    {
+      "file": "card_place_02.wav",
+      "source": "423769__someonecool15__playing-cards-being-delt.mp3",
+      "source_start_seconds": 1.42,
+      "source_end_seconds": 1.7,
+      "duration_seconds": 0.28,
+      "processing": "mono PCM16 44100 Hz; DC removal; 3 ms fade-in; 12 ms fade-out; peak -3 dBFS"
+    },
+    {
+      "file": "card_place_03.wav",
+      "source": "423769__someonecool15__playing-cards-being-delt.mp3",
+      "source_start_seconds": 3.15,
+      "source_end_seconds": 3.43,
+      "duration_seconds": 0.28,
+      "processing": "mono PCM16 44100 Hz; DC removal; 3 ms fade-in; 12 ms fade-out; peak -3 dBFS"
+    }
+  ]
+}

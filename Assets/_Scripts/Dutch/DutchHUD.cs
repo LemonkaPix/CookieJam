@@ -24,6 +24,7 @@ namespace DutchGame
         public event Action OnStartTutorialClicked;
         public event Action OnSkipTutorialClicked;
         public event Action OnAbortTutorialClicked;
+        public event Action OnSkipStoryClicked;
 
         private Font _uiFont;
         private Canvas _canvas;
@@ -65,6 +66,7 @@ namespace DutchGame
         // Startup Tutorial Prompt & Active Tutorial UI
         private GameObject _startupTutorialOverlay;
         private Button _btnAbortTutorial;
+        private Button _btnSkipStory;
 
         private static readonly Color PanelBg = new Color(0.06f, 0.065f, 0.08f, 0.86f);
         private static readonly Color GoldAccent = new Color(0.86f, 0.69f, 0.30f, 1f);
@@ -233,6 +235,12 @@ namespace DutchGame
                 _startupTutorialOverlay.SetActive(false);
         }
 
+        public void SetStorySkipVisible(bool visible)
+        {
+            if (_btnSkipStory != null)
+                _btnSkipStory.gameObject.SetActive(visible);
+        }
+
         public void SetTutorialUI(bool active, string stepInstruction = "")
         {
             if (_btnAbortTutorial != null)
@@ -314,6 +322,10 @@ namespace DutchGame
             _btnAbortTutorial = CreateButton(root, "BtnAbortTutorial", "POMIŃ TUTORIAL", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(210f, 44f), new Color(0.20f, 0.16f, 0.16f, 0.92f), TextLight, () => OnAbortTutorialClicked?.Invoke());
             AddOutline(_btnAbortTutorial.gameObject, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.45f));
             _btnAbortTutorial.gameObject.SetActive(false);
+
+            _btnSkipStory = CreateButton(root, "BtnSkipStory", "POMIŃ FABUŁĘ", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(210f, 44f), new Color(0.20f, 0.16f, 0.16f, 0.92f), TextLight, () => OnSkipStoryClicked?.Invoke());
+            AddOutline(_btnSkipStory.gameObject, new Color(GoldAccent.r, GoldAccent.g, GoldAccent.b, 0.45f));
+            _btnSkipStory.gameObject.SetActive(false);
 
             // 7. STARTUP TUTORIAL CHOICE MODAL
             _startupTutorialOverlay = new GameObject("StartupTutorialOverlay", typeof(RectTransform), typeof(Image));
