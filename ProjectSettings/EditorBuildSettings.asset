@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Scenes/StartMenu.unity
+    guid: 4dfd0a6fdb924874b48f6151c7f196d2
+  - enabled: 1
+    path: Assets/_Scenes/IntroCutscene.unity
+    guid: e6a692e70a1e461d8510a80ad6f47849
+  - enabled: 1
     path: Assets/_Scenes/DutchGame.unity
     guid: b0b563ffff0fc6e5fa65ac2289ef5e41
   m_configObjects:

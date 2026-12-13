@@ -105,16 +105,17 @@ namespace DutchGame
         /// <summary>
         /// Immediately positions the camera slumped over the table (reverse of pass-out pose)
         /// ready to wake up and lift the gaze toward the opposite side of the table.
+        /// The cinematic pitch is absolute, independent of the seated gameplay pitch.
         /// </summary>
-        public void SetWakeUpPoseImmediate(float introPitchOffset = -23f)
+        public void SetWakeUpPoseImmediate(float lookPitch = 18f)
         {
             _isPassingOut = false;
             _passOutProgress = 0f;
             _isWakingUp = true;
             _wakeUpAnimating = false;
             _wakeUpProgress = 0f;
-            _introPitchTarget = introPitchOffset;
-            _introPitchCurrent = introPitchOffset;
+            _introPitchTarget = lookPitch - _baseEuler.x;
+            _introPitchCurrent = _introPitchTarget;
             _introParallaxTarget = 0.22f;
             _introParallaxCurrent = 0f;
         }

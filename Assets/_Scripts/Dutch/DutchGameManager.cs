@@ -414,16 +414,9 @@ namespace DutchGame
             _dealerVisual?.SetLives(MaxLives, snapToIdle: true);
             _dealerVisual?.SetHiddenInDarknessImmediate();
 
-            // Dim table lamp while Dealer sits hidden in the shadows
-            if (_tableSpotLight != null)
-            {
-                _tableSpotLight.color = _spotNormalColor;
-                _tableSpotLight.intensity = _spotNormalIntensity * 0.28f;
-            }
-
             // Start completely pitch-black with eyelids shut and camera slumped over the table
             _playerIntoxFX?.SetEyesClosedImmediate();
-            _fpCamera?.SetWakeUpPoseImmediate(introPitchOffset: -23f);
+            _fpCamera?.SetWakeUpPoseImmediate(lookPitch: 18f);
             RefreshUI();
 
             // 1. Wake up at the table (eyes struggle open, camera lifts toward the glowing red irises in darkness)
@@ -451,24 +444,9 @@ namespace DutchGame
             _audio?.PlayDealerEmerge();
             _dealerVisual?.PlayEmergeFromDarkness(emergeDuration);
 
-            if (_tableSpotLight != null)
-            {
-                float startInt = _tableSpotLight.intensity;
-                float elapsed = 0f;
-                while (elapsed < emergeDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    float u = Mathf.Clamp01(elapsed / emergeDuration);
-                    float smooth = u * u * (3f - 2f * u);
-                    _tableSpotLight.intensity = Mathf.Lerp(startInt, _spotNormalIntensity, smooth);
-                    yield return null;
-                }
-                RestoreLampLighting();
-            }
-            else
-            {
-                yield return new WaitForSeconds(emergeDuration);
-            }
+            // DealerVisualController restores all room lighting and fog with the same reveal blend.
+            yield return new WaitForSeconds(emergeDuration);
+            RestoreLampLighting();
 
             yield return new WaitForSeconds(0.28f);
 
@@ -608,7 +586,7 @@ namespace DutchGame
             {
                 // Player just passed out on the previous match — wake up smoothly back at the table
                 _fpCamera?.ResetIntoxication();
-                _fpCamera?.SetWakeUpPoseImmediate(introPitchOffset: -10f);
+                _fpCamera?.SetWakeUpPoseImmediate(lookPitch: 31f);
                 _audio?.PlayWakeUpBreath(duration: 2f);
                 _fpCamera?.PlayWakeUp(duration: 2.0f);
                 if (_playerIntoxFX != null)

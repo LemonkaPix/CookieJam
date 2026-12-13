@@ -202,7 +202,7 @@ namespace DutchGame
             {
                 if (_highlightMpb == null) _highlightMpb = new MaterialPropertyBlock();
                 _outlineRenderer.GetPropertyBlock(_highlightMpb);
-                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.6f);
+                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.15f);
                 _outlineRenderer.SetPropertyBlock(_highlightMpb);
             }
         }

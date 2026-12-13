@@ -41,6 +41,9 @@ namespace DutchGame
         [SerializeField] private float _leanInScaleMultiplier = 1.07f;
         [SerializeField] private float _leanInZOffset = -0.06f;
 
+        [Header("Darkness Eyes")]
+        [SerializeField] private Material _eyesMaterial;
+
         [Header("Atmospheric Lighting Tint")]
         [SerializeField] private Color _ambientTint = new Color(0.84f, 0.80f, 0.76f, 1f);
         [SerializeField] private Color _cheatTint = new Color(1.0f, 0.62f, 0.58f, 1f);
@@ -52,6 +55,8 @@ namespace DutchGame
         private readonly List<Material> _runtimeCreatedMaterials = new List<Material>();
 
         // Darkness-intro glowing red irises & subtle shadow veil
+        private DealerDarknessLighting _darknessLighting;
+        private MaterialPropertyBlock _eyeProperties;
         private SpriteRenderer _leftIrisRenderer;
         private SpriteRenderer _rightIrisRenderer;
         private SpriteRenderer _darknessVeilRenderer;
@@ -65,7 +70,7 @@ namespace DutchGame
 
         private static readonly Vector3 LeftIrisLocalPos = new Vector3(-0.0365f, 0.7088f, -0.004f);
         private static readonly Vector3 RightIrisLocalPos = new Vector3(0.0390f, 0.7090f, -0.004f);
-        private static readonly Vector3 IrisBaseScale = new Vector3(0.072f, 0.072f, 1f);
+        private static readonly Vector3 IrisBaseScale = new Vector3(0.12f, 0.12f, 1f);
 
         public bool IsHiddenInDarkness => _emergeBlend < 0.99f;
         public bool IsEmerging => _isEmerging;
@@ -100,6 +105,8 @@ namespace DutchGame
             _currentColor = _ambientTint;
             EnsureSpriteRenderer();
             BuildDarknessEyesVisuals();
+            _darknessLighting = GetComponent<DealerDarknessLighting>();
+            if (_darknessLighting == null) _darknessLighting = gameObject.AddComponent<DealerDarknessLighting>();
             LoadAllPoseSprites();
 
             transform.position = _standingPosition;
@@ -188,8 +195,15 @@ namespace DutchGame
             Sprite irisSprite = Sprite.Create(irisTex, new Rect(0f, 0f, irisTex.width, irisTex.height), new Vector2(0.5f, 0.5f), irisTex.width);
             _runtimeCreatedSprites.Add(irisSprite);
 
-            _leftIrisRenderer = CreateIrisChild("RedIrisLeft", LeftIrisLocalPos, flipX: false, irisSprite, sharedOverlayMat);
-            _rightIrisRenderer = CreateIrisChild("RedIrisRight", RightIrisLocalPos, flipX: true, irisSprite, sharedOverlayMat);
+            Shader eyeShader = Shader.Find("Dutch/Dealer Eyes") ?? spriteShader;
+            Material eyeMaterial = _eyesMaterial;
+            if (eyeMaterial == null && eyeShader != null)
+            {
+                eyeMaterial = new Material(eyeShader) { name = "DealerGlowingEyesMat" };
+                _runtimeCreatedMaterials.Add(eyeMaterial);
+            }
+            _leftIrisRenderer = CreateIrisChild("RedIrisLeft", LeftIrisLocalPos, flipX: false, irisSprite, eyeMaterial);
+            _rightIrisRenderer = CreateIrisChild("RedIrisRight", RightIrisLocalPos, flipX: true, irisSprite, eyeMaterial);
         }
 
         private SpriteRenderer CreateIrisChild(string goName, Vector3 localPos, bool flipX, Sprite irisSprite, Material mat)
@@ -214,6 +228,7 @@ namespace DutchGame
         /// </summary>
         public void SetHiddenInDarknessImmediate()
         {
+            _darknessLighting?.BeginDarkness();
             _emergeBlend = 0f;
             _isEmerging = false;
             _emergeElapsed = 0f;
@@ -242,6 +257,7 @@ namespace DutchGame
         /// </summary>
         public void SetFullyVisibleImmediate()
         {
+            _darknessLighting?.RestoreRoom();
             _emergeBlend = 1f;
             _isEmerging = false;
             _emergeElapsed = 0f;
@@ -259,13 +275,13 @@ namespace DutchGame
             bool showEyes = emergeBlend < 0.98f;
 
             // Keep eyes bright in shadow and during silhouette reveal, then dissolve smoothly into real sprite eyes
-            float irisAlpha = 1f - Mathf.SmoothStep(0.58f, 0.96f, emergeBlend);
+            float irisAlpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.58f, 0.96f, emergeBlend));
             float voiceBoost = 1f + _talkBounce * 0.24f;
             float idlePulse = 0.92f + 0.08f * Mathf.Sin(Time.time * 2.4f);
             Color irisCol = new Color(
-                Mathf.Clamp01(1.0f * voiceBoost),
-                Mathf.Clamp01(0.88f * idlePulse),
-                Mathf.Clamp01(0.88f * idlePulse),
+                3.5f * voiceBoost * idlePulse,
+                0.14f,
+                0.035f,
                 irisAlpha
             );
 
@@ -304,7 +320,7 @@ namespace DutchGame
                 _leftIrisRenderer.gameObject.SetActive(showEyes);
                 if (showEyes)
                 {
-                    _leftIrisRenderer.color = irisCol;
+                    ApplyEyeColor(_leftIrisRenderer, irisCol);
                     _leftIrisRenderer.transform.localScale = eyeScale;
                 }
             }
@@ -313,19 +329,28 @@ namespace DutchGame
                 _rightIrisRenderer.gameObject.SetActive(showEyes);
                 if (showEyes)
                 {
-                    _rightIrisRenderer.color = irisCol;
+                    ApplyEyeColor(_rightIrisRenderer, irisCol);
                     _rightIrisRenderer.transform.localScale = eyeScale;
                 }
             }
 
             if (_darknessVeilRenderer != null)
             {
-                float veilAlpha = (1f - Mathf.SmoothStep(0.15f, 0.90f, emergeBlend)) * 0.86f;
+                float veilAlpha = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 0.90f, emergeBlend))) * 0.86f;
                 bool showVeil = veilAlpha > 0.005f;
                 _darknessVeilRenderer.gameObject.SetActive(showVeil);
                 if (showVeil)
                     _darknessVeilRenderer.color = new Color(0.01f, 0.008f, 0.012f, veilAlpha);
             }
+        }
+
+        private void ApplyEyeColor(SpriteRenderer renderer, Color color)
+        {
+            renderer.color = color;
+            if (_eyeProperties == null) _eyeProperties = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(_eyeProperties);
+            _eyeProperties.SetColor("_EyeColor", color);
+            renderer.SetPropertyBlock(_eyeProperties);
         }
 
         private Texture2D CreateRedIrisTexture()
@@ -825,6 +850,7 @@ namespace DutchGame
                 }
             }
             UpdateDarknessOverlays(_emergeBlend);
+            _darknessLighting?.SetReveal(_emergeBlend);
 
             float emergeRemain = 1f - _emergeBlend;
             float hiddenZ = emergeRemain * 0.30f;
@@ -888,8 +914,8 @@ namespace DutchGame
                 Color baseTarget = _currentPose == DealerPose.S2_Cheat_Unhinged ? _cheatTint : _ambientTint;
                 if (_emergeBlend < 0.999f)
                 {
-                    float bodyAlpha = Mathf.SmoothStep(0.04f, 0.48f, _emergeBlend);
-                    float lightReveal = Mathf.SmoothStep(0.32f, 1.0f, _emergeBlend);
+                    float bodyAlpha = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.04f, 0.48f, _emergeBlend));
+                    float lightReveal = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.32f, 1.0f, _emergeBlend));
                     Color silhouette = new Color(0.03f, 0.025f, 0.035f, bodyAlpha);
                     Color litTarget = new Color(
                         Mathf.Lerp(silhouette.r, baseTarget.r, lightReveal),
