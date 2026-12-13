@@ -1,4 +1,4 @@
-{
+﻿{
   "entries": [
     {
       "id": "IntroWakeUpDarkFirst",
@@ -149,7 +149,8 @@
       ],
       "intoxicatedLines": [
         "Gość honorowy na miejscu? <i>Świetnie.</i> Zaczynajmy, skarbie.",
-        "Usiądź wygodnie, kochanie. Ta noc należy do nas."
+        "Usiądź wygodnie, kochanie. Ta noc należy do nas.",
+        "Twoje zęb świecą się w tym świetle bardziej na żółto niżgwiazdy... O CHOLERA ALE SPALIŁAM!"
       ]
     },
     {
@@ -180,7 +181,7 @@
       "cooldown": 0.0,
       "tone": "mocking",
       "lines": [
-        "Ocknąłeś się? Nieźle cię złożyło.\nSiadaj. Może teraz wytrzymasz dłużej.",
+        "Ocknąłeś się? Niesądziłam, że to bedzie taka fajna zabawa, gramy dalej!\nSiadaj. Może teraz wytrzymasz dłużej.",
         "Znowu tu siedzisz.\nMasz słabą pamięć albo naprawdę lubisz przegrywać."
       ],
       "warmedLines": [
