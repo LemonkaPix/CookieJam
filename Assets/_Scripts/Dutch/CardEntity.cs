@@ -131,7 +131,8 @@ namespace DutchGame
             transform.rotation = rot;
         }
 
-        private const float AnimationDurationScale = 1.45f;
+        // Audio-timed sequences use this to request an exact wall-clock flight duration.
+        public const float AnimationDurationScale = 1.45f;
 
         public void MoveTo(Vector3 pos, Quaternion rot, float duration = 0.28f, float arcHeight = 0.06f)
         {
@@ -201,7 +202,7 @@ namespace DutchGame
             {
                 if (_highlightMpb == null) _highlightMpb = new MaterialPropertyBlock();
                 _outlineRenderer.GetPropertyBlock(_highlightMpb);
-                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.6f);
+                _highlightMpb.SetColor(OutlineColorId, _highlightColor * 1.15f);
                 _outlineRenderer.SetPropertyBlock(_highlightMpb);
             }
         }

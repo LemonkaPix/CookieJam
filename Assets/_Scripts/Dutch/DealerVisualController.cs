@@ -110,6 +110,7 @@ namespace DutchGame
         private readonly List<int> _visemeIndicesToZero = new List<int>();
 
         // Darkness-intro emergence state
+        private DealerDarknessLighting _darknessLighting;
         private float _emergeBlend = 1f;
         private bool _isEmerging;
         private float _emergeElapsed;
@@ -265,6 +266,8 @@ namespace DutchGame
             CleanupLegacy2DSprites();
             SpawnDealer3DModel();
             EnsureFaceFillLight();
+            _darknessLighting = GetComponent<DealerDarknessLighting>();
+            if (_darknessLighting == null) _darknessLighting = gameObject.AddComponent<DealerDarknessLighting>();
 
             transform.position = _modelRootPosition;
             transform.rotation = Quaternion.Euler(_modelRootEuler);
@@ -496,6 +499,7 @@ namespace DutchGame
 
         public void SetHiddenInDarknessImmediate()
         {
+            _darknessLighting?.BeginDarkness();
             ClearAllHandReaches(immediate: true);
             _emergeBlend = 0f;
             _isEmerging = false;
@@ -516,6 +520,7 @@ namespace DutchGame
 
         public void SetFullyVisibleImmediate()
         {
+            _darknessLighting?.RestoreRoom();
             _emergeBlend = 1f;
             _isEmerging = false;
             _emergeElapsed = 0f;
@@ -1250,6 +1255,7 @@ namespace DutchGame
             transform.localScale = Vector3.one * _modelScale;
 
             ApplyVisualShading(_emergeBlend, forceImmediate: false);
+            _darknessLighting?.SetReveal(_emergeBlend);
         }
 
         private Vector3 ComputeReachFocusTarget()

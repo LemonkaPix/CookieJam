@@ -191,7 +191,7 @@ namespace DutchGame
             if (lines == null || lines.Length == 0)
                 return false;
 
-            float now = Time.unscaledTime;
+            float now = Time.time;
 
             if (!force)
             {
@@ -256,7 +256,7 @@ namespace DutchGame
             if (available && !_blockSkipping && !_advanceHintShown && _advanceHint != null)
             {
                 _advanceHintShown = true;
-                _advanceHintHideAt = Time.unscaledTime + AdvanceHintDuration;
+                _advanceHintHideAt = Time.time + AdvanceHintDuration;
                 _advanceHint.gameObject.SetActive(true);
             }
         }
@@ -377,7 +377,7 @@ namespace DutchGame
             float startAlpha = _panelGroup != null ? _panelGroup.alpha : 0f;
             while (fadeT < _fadeDuration)
             {
-                fadeT += Time.unscaledDeltaTime;
+                fadeT += Time.deltaTime;
                 if (_panelGroup != null)
                     _panelGroup.alpha = Mathf.Lerp(startAlpha, 1f, Mathf.Clamp01(fadeT / _fadeDuration));
                 yield return null;
@@ -432,8 +432,8 @@ namespace DutchGame
                     else if (ch == ',' || ch == ';' || ch == ':' || ch == '—' || ch == '-')
                         delay += 0.08f;
 
-                    float delayUntil = Time.unscaledTime + delay;
-                    while (Time.unscaledTime < delayUntil && !_revealPageRequested)
+                    float delayUntil = Time.time + delay;
+                    while (Time.time < delayUntil && !_revealPageRequested)
                         yield return null;
                 }
 
@@ -459,7 +459,7 @@ namespace DutchGame
                 float holdElapsed = 0f;
                 while (!_advancePageRequested && ((!_hasRemainingPages && persistUntilNext) || holdElapsed < holdTime))
                 {
-                    holdElapsed += Time.unscaledDeltaTime;
+                    holdElapsed += Time.deltaTime;
                     if (!_hasRemainingPages && _queue.Count > 0 && holdElapsed >= MinHoldWhenQueued)
                         break;
                     yield return null;
@@ -476,7 +476,7 @@ namespace DutchGame
             float fadeOutDur = _queue.Count > 0 ? _fadeDuration * 0.85f : _fadeDuration * 1.4f;
             while (fadeT < fadeOutDur)
             {
-                fadeT += Time.unscaledDeltaTime;
+                fadeT += Time.deltaTime;
                 if (_panelGroup != null)
                     _panelGroup.alpha = Mathf.Lerp(1f, 0f, Mathf.Clamp01(fadeT / fadeOutDur));
                 yield return null;
@@ -507,9 +507,10 @@ namespace DutchGame
 
         private void Update()
         {
+            if (DutchPauseMenu.BlocksGameplayInput) return;
             if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
                 AdvanceDialogue();
-            if (_advanceHint != null && _advanceHint.gameObject.activeSelf && Time.unscaledTime >= _advanceHintHideAt)
+            if (_advanceHint != null && _advanceHint.gameObject.activeSelf && Time.time >= _advanceHintHideAt)
                 _advanceHint.gameObject.SetActive(false);
             if (_isShowing && _bodyText != null && _shakeEffect != null && _shakeEffect.HasActiveShake)
             {

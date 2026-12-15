@@ -509,7 +509,7 @@ namespace DutchGame
             audio?.PlayPowderPour();
 
             // 2. Sweep baggie left -> right while powder pours out and line forms on the table
-            float pourDur = 0.40f;
+            float pourDur = audio != null ? audio.PowderPourDuration : 0.40f;
             t = 0f;
             while (t < pourDur)
             {

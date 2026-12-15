@@ -5,7 +5,7 @@ namespace DutchGame
     /// <summary>
     /// Physical 3D paper Rules Sheet lying on the table.
     /// Click it (or press [H]) to smoothly pick it up in front of the First-Person camera and read the rules;
-    /// click anywhere (or press [H] / [Esc] / [Space]) to place it back onto the table.
+    /// click anywhere (or press [H] / [Space]) to place it back onto the table.
     /// Local +Y = printed front normal, Local +Z = top of sheet.
     /// </summary>
     public class RulesSheet : MonoBehaviour
