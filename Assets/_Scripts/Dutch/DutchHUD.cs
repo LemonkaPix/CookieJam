@@ -28,6 +28,7 @@ namespace DutchGame
 
         private Font _uiFont;
         private Canvas _canvas;
+        private CanvasGroup _interactionGroup;
 
         // Scoreboard
         private Text _roundTitleText;
@@ -81,6 +82,12 @@ namespace DutchGame
                 _uiFont = Font.CreateDynamicFontFromOSFont(new[] { "Liberation Sans", "DejaVu Sans", "Arial" }, 18);
 
             BuildUI();
+        }
+
+        public void SetPaused(bool paused)
+        {
+            _interactionGroup.interactable = !paused;
+            _interactionGroup.blocksRaycasts = !paused;
         }
 
         private void Update()
@@ -254,6 +261,7 @@ namespace DutchGame
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             _canvas.sortingOrder = 10;
+            _interactionGroup = canvasGo.AddComponent<CanvasGroup>();
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;

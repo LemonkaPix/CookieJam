@@ -2514,6 +2514,7 @@ MonoBehaviour:
   _tinnitusClip: {fileID: 8300000, guid: d484406f82d0c95888ec867e69184404, type: 3}
   _heartbeatClip: {fileID: 8300000, guid: 8c8793eff568ad665ab62fd2d7f4bbca, type: 3}
   _hangarClip: {fileID: 8300000, guid: 49b5ed98acacd26f3aa92bfdf0190458, type: 3}
+  _musicClip: {fileID: 8300000, guid: 0807b21c2bc750289bed8152418bbada, type: 3}
 --- !u!82 &591857062
 AudioSource:
   m_ObjectHideFlags: 0

@@ -369,7 +369,7 @@ namespace DutchGame
                 return;
 
             int quadCount = vh.currentVertCount / 4;
-            float time = Time.unscaledTime;
+            float time = Time.time;
             // Quantize time slightly for snappy Inscryption-style jitter (~30 Hz)
             float step = Mathf.Floor(time * 32f);
 

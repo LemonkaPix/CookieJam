@@ -178,6 +178,7 @@ namespace DutchGame
 
         private void LateUpdate()
         {
+            if (DutchPauseMenu.IsPaused) return;
             Vector2 targetOffset = Vector2.zero;
             if (Mouse.current != null && Screen.width > 0 && Screen.height > 0)
             {

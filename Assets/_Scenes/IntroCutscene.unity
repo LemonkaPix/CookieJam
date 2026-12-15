@@ -164,6 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _introVideo: {fileID: 32900000, guid: ca05bf8e238fe992699afccd23774f52, type: 3}
+  _introVoiceover: {fileID: 8300000, guid: f5dfd83942e1e826ca33accff5823295, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

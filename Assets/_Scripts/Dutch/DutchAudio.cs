@@ -25,6 +25,7 @@ namespace DutchGame
         [SerializeField] private AudioClip _tinnitusClip;
         [SerializeField] private AudioClip _heartbeatClip;
         [SerializeField] private AudioClip _hangarClip;
+        [SerializeField] private AudioClip _musicClip;
 
         private AudioSource _source;
         private AudioSource _voiceSource;
@@ -33,6 +34,7 @@ namespace DutchGame
         private AudioSource _breathSource;
         private AudioSource _tinnitusSource;
         private AudioSource _heartbeatSource;
+        private AudioSource _musicSource;
         private AudioClip _penaltyClip;
         private AudioClip _abilityClip;
         private AudioClip _cheatClip;
@@ -61,6 +63,11 @@ namespace DutchGame
             _breathSource = CreateSource();
             _tinnitusSource = CreateSource();
             _heartbeatSource = CreateSource();
+            _musicSource = CreateSource();
+            _musicSource.clip = _musicClip;
+            _musicSource.loop = true;
+            _musicSource.ignoreListenerPause = true;
+            _musicSource.volume = GameAudioSettings.MusicVolume;
             _ambienceSource.clip = _hangarClip;
             _ambienceSource.loop = true;
             _ambienceSource.volume = 0f;
@@ -91,13 +98,15 @@ namespace DutchGame
 
         private void OnEnable()
         {
+            if (_musicClip != null) _musicSource.Play();
             if (_ambienceSource != null && _hangarClip != null)
                 _ambienceSource.Play();
         }
 
         private void Update()
         {
-            float step = Time.unscaledDeltaTime * 0.5f;
+            _musicSource.volume = GameAudioSettings.MusicVolume;
+            float step = Time.deltaTime * 0.5f;
             float ambienceVolume = _matchEnded ? 0f : (_intoxicationStage > 0 ? 0.30f : 0.45f);
             _ambienceSource.volume = Mathf.MoveTowards(_ambienceSource.volume, ambienceVolume, step);
             if (!_matchEnded) return;
@@ -140,7 +149,7 @@ namespace DutchGame
         {
             StopAllCoroutines();
             foreach (AudioSource source in new[] { _source, _voiceSource, _wakeSource, _ambienceSource,
-                                                  _breathSource, _tinnitusSource, _heartbeatSource })
+                                                  _breathSource, _tinnitusSource, _heartbeatSource, _musicSource })
                 if (source != null) source.Stop();
             _wakeRoutine = null;
             _breathRoutine = null;

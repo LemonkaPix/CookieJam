@@ -139,6 +139,7 @@ namespace DutchGame
 
         private void Start()
         {
+            if (GetComponent<DutchPauseMenu>() == null) gameObject.AddComponent<DutchPauseMenu>();
             if (_mainCamera == null) _mainCamera = Camera.main;
             if (_fpCamera == null && _mainCamera != null) _fpCamera = _mainCamera.GetComponent<FirstPersonTableCamera>();
             if (_audio == null) _audio = GetComponent<DutchAudio>() ?? gameObject.AddComponent<DutchAudio>();
@@ -958,6 +959,11 @@ namespace DutchGame
 
         private void Update()
         {
+            if (DutchPauseMenu.BlocksGameplayInput)
+            {
+                _progressResetHoldTime = 0f;
+                return;
+            }
             if (HandleProgressResetHold()) return;
             HandleKeyboardShortcuts();
             HandleMouseHoverAndClick();
@@ -1051,7 +1057,7 @@ namespace DutchGame
 
             if (_rulesSheet != null && _rulesSheet.IsReading)
             {
-                if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
+                if (Keyboard.current.spaceKey.wasPressedThisFrame)
                     ToggleRulesSheet();
                 return;
             }

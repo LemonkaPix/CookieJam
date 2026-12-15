@@ -10,6 +10,9 @@ namespace DutchGame
     {
         [Tooltip("Zaimportowany film intro. Bez filmu przejście do gry nastąpi po załadowaniu sceny.")]
         [SerializeField] private VideoClip _introVideo;
+        [SerializeField] private AudioClip _introVoiceover;
+
+        private const double VoiceoverStartSeconds = 18d;
 
         private VideoPlayer _videoPlayer;
         private bool _videoFinished;
@@ -34,6 +37,11 @@ namespace DutchGame
             var audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
+
+            var voiceoverSource = gameObject.AddComponent<AudioSource>();
+            voiceoverSource.playOnAwake = false;
+            voiceoverSource.spatialBlend = 0f;
+            voiceoverSource.clip = _introVoiceover;
 
             _videoPlayer = gameObject.AddComponent<VideoPlayer>();
             _videoPlayer.playOnAwake = false;
@@ -77,11 +85,18 @@ namespace DutchGame
             aspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
             aspect.aspectRatio = (float)_videoPlayer.width / Mathf.Max(1f, _videoPlayer.height);
 
+            bool voiceoverPlayed = false;
             _videoPlayer.Play();
             while (!_videoFinished)
             {
                 image.texture = _videoPlayer.texture;
                 image.enabled = image.texture != null;
+                if (!voiceoverPlayed && _introVoiceover != null && _videoPlayer.isPlaying
+                    && _videoPlayer.time >= VoiceoverStartSeconds)
+                {
+                    voiceoverPlayed = true;
+                    voiceoverSource.Play();
+                }
                 yield return null;
             }
 

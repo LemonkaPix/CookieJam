@@ -43,6 +43,17 @@ Nie ma kopii w Resources ani ładowania przez ścieżkę w buildzie.
 | Końcowy upadek gracza i dealerki | Ten sam `table_hit_01.wav`, gain 0,4 |
 | Działanie dawki na gracza | `substance_rush_01.wav`, pisk, serce oraz ciężki oddech po 0,35 s |
 | Tło gry | `hangar_ambience_01.wav`, pętla stereo; gain 0,45, po dawce 0,30 |
+| Muzyka w scenie gry | `the_tick_beneath_the.mp3` (The Tick Beneath the), pętla, domyślnie 35%; gra także w pauzie |
+
+ESC otwiera menu pauzy: Wznów, Restart gry i Wyjdź z gry oraz suwaki Muzyka
+i Cała gra (0–100%). Muzyka ma osobne źródło; Cała gra skaluje cały miks,
+w tym muzykę. Ustawienia zapisują się w PlayerPrefs przy zamknięciu pauzy,
+także przez restart lub wyjście, i obowiązują po kolejnym uruchomieniu.
+Pauza zatrzymuje rozgrywkę, dialogi i efekty dźwiękowe; muzyka pozostaje
+aktywna do odsłuchu ustawień. Restart przeładowuje DutchGame bez filmu MP4.
+Nagranie muzyki skopiowano bez obróbki z dostarczonego `The Tick Beneath the.mp3`.
+Jest importowane jako strumieniowany AudioClip. Katalog pokazuje poziom
+domyślny 35%, bez odczytu ustawień użytkownika z Unity.
 
 Pisk (8 s), serce (10 s) i oddech (3,72 s) są osobnymi jednorazowymi warstwami.
 Uderzenie substancji zaczyna narastać po 0,83 s wciągania, a jego basowy akcent,

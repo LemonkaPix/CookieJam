@@ -115,9 +115,10 @@ PREPARED = {
     "Pisk / szum w uszach": ("tinnitus_01.wav",),
     "Bicie serca": ("heartbeat_01.wav",),
     "Uderzenie substancji": ("substance_rush_01.wav",),
+    "Podkład napięcia": ("the_tick_beneath_the.mp3",),
 }
 
-LOOP_PREVIEWS = {"hangar_ambience_01.wav"}
+LOOP_PREVIEWS = {"hangar_ambience_01.wav", "the_tick_beneath_the.mp3"}
 
 # Unity call-site/source gains; body layers show the first-dose level.
 RUNTIME_GAINS = {
@@ -125,6 +126,7 @@ RUNTIME_GAINS = {
     "plastic_rustle_01.wav": .40, "powder_pour_01.wav": .14, "drug_snort_01.wav": 1.0,
     "substance_rush_01.wav": .50, "hangar_ambience_01.wav": .45,
     "heavy_breath_01.wav": .45, "tinnitus_01.wav": .07, "heartbeat_01.wav": .40,
+    "the_tick_beneath_the.mp3": .35,
 }
 
 
@@ -230,7 +232,7 @@ EXTRAS = [
     ("Wnętrze hangaru", "Tło całej rozgrywki.", "Opcjonalne tło — brak", (), "Zapętlony szum dużej pustej hali, wiatr i rezonans."),
     ("Brzęczenie lampy", "Tło elektryczne przy stole.", "Opcjonalne tło — brak", (), "Ciche brzęczenie; trzaski oszustwa są już w dealer_cheat."),
     ("Odgłosy budynku", "Sporadyczne akcenty otoczenia.", "Opcjonalne tło — brak", (), "Skrzypnięcia metalu, stuki konstrukcji i podmuchy."),
-    ("Podkład napięcia", "Gra i opcjonalnie ostatnie życie.", "Opcjonalna muzyka — brak", (), "Oszczędna pętla napięcia, ewentualnie drugi intensywniejszy wariant."),
+    ("Podkład napięcia", "Tło sceny gry i menu pauzy.", "Muzyka podłączona", (), "The Tick Beneath the; osobna regulacja głośności muzyki pod ESC."),
 ]
 
 
@@ -247,7 +249,8 @@ def prepared_preview(key, volume=1):
     for filename in filenames:
         path = ROOT / "Assets/Sounds" / filename
         if path.is_file():
-            uri = "data:audio/wav;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+            mime = "audio/mpeg" if path.suffix.lower() == ".mp3" else "audio/wav"
+            uri = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
             loop = filename in LOOP_PREVIEWS
             label = f"W grze · {filename}" + (" · pętla" if loop else "")
             preview += player(uri, label, RUNTIME_GAINS.get(filename, volume), loop)
