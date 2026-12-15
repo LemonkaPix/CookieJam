@@ -871,25 +871,36 @@ namespace DutchGame
             );
 
             yield return new WaitForSeconds(0.35f);
+            _dealerVisual?.SetDealingCards(true);
 
             for (int i = 0; i < 4; i++)
             {
+                Vector3 pDeckPos = GetDeckSlotPosition(Mathf.Max(0, _deck.Count - 1));
                 CardEntity pCard = PopFromDeck();
                 pCard.Owner = CardOwner.PlayerHand;
                 pCard.IsFaceUp = false;
                 _playerHand.Add(pCard);
-                RepositionHand(_playerHand, true, 0.24f);
+                Vector3 pDestPos = GetHandSlotPosition(_playerHand, _playerHand.Count - 1, true);
+                _dealerVisual?.PlayDealSingleCard(pDeckPos, pDestPos, reachToDeckDuration: 0.17f, slideDuration: 0.24f);
+                yield return new WaitForSeconds(0.15f);
+                RepositionHand(_playerHand, true, 0.36f);
                 _audio?.PlayCardSlide();
-                yield return new WaitForSeconds(0.23f);
+                yield return new WaitForSeconds(0.34f);
 
+                Vector3 dDeckPos = GetDeckSlotPosition(Mathf.Max(0, _deck.Count - 1));
                 CardEntity dCard = PopFromDeck();
                 dCard.Owner = CardOwner.DealerHand;
                 dCard.IsFaceUp = false;
                 _dealerHand.Add(dCard);
-                RepositionHand(_dealerHand, false, 0.24f);
+                Vector3 dDestPos = GetHandSlotPosition(_dealerHand, _dealerHand.Count - 1, false);
+                _dealerVisual?.PlayDealSingleCard(dDeckPos, dDestPos, reachToDeckDuration: 0.17f, slideDuration: 0.24f);
+                yield return new WaitForSeconds(0.15f);
+                RepositionHand(_dealerHand, false, 0.36f);
                 _audio?.PlayCardSlide();
-                yield return new WaitForSeconds(0.23f);
+                yield return new WaitForSeconds(0.34f);
             }
+
+            _dealerVisual?.SetDealingCards(false);
 
             // Dealer memorizes its starting peek cards and visibly lifts them toward its side
             _dealerInitialPeekCards.Clear();
@@ -1996,6 +2007,8 @@ namespace DutchGame
                 }
 
                 _audio?.PlayCardSlide();
+                if (!isPlayerInitiated)
+                    _dealerVisual?.PlayCheatGrabCards(playerCard.transform.position, dealerCard.transform.position, 0.42f);
                 RepositionHand(_playerHand, true, 0.44f);
                 RepositionHand(_dealerHand, false, 0.44f);
 
@@ -2145,6 +2158,11 @@ namespace DutchGame
 
                 done++;
                 _isResolvingAction = true;
+                Vector3 matchStartPos = match.transform.position;
+                Vector3 matchDiscardPos = GetDiscardSlotPosition(_discardPile.Count);
+                _dealerVisual?.PlayGrabCardAndDiscard(matchStartPos, matchDiscardPos, match.transform, grabDuration: 0.16f, carryDuration: 0.28f);
+                yield return new WaitForSeconds(0.15f);
+
                 _dealerHand.Remove(match);
                 _dealerAI.ForgetCard(match);
                 PushToDiscard(match, 0.28f);
@@ -2200,6 +2218,9 @@ namespace DutchGame
                 _dutchCalledByPlayer = false;
                 _finalTurnPending = true;
 
+                Vector3 bellPos = _dutchBell != null ? _dutchBell.transform.position : new Vector3(-0.66f, 0.78f, -0.18f);
+                _dealerVisual?.PlayRingBellAt(bellPos);
+                yield return new WaitForSeconds(0.22f);
                 _dutchBell?.Ring();
                 _audio?.PlayDutchBell();
                 _fpCamera?.TriggerShake(0.016f);
@@ -2221,9 +2242,14 @@ namespace DutchGame
             if (takeDiscard)
             {
                 dealerHeld = PopFromDiscard();
+                Vector3 takeFromPos = dealerHeld.transform.position;
+                Vector3 holdPos = new Vector3(0f, _tableTopY + 0.18f, 0.42f);
+                _dealerVisual?.PlayDrawCardFromTable(takeFromPos, holdPos, dealerHeld.transform, reachDuration: 0.20f, liftDuration: 0.28f, holdDuration: 0.90f);
+                yield return new WaitForSeconds(0.18f);
+
                 dealerHeld.Owner = CardOwner.HeldByDealer;
                 dealerHeld.IsFaceUp = true;
-                dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.42f), Quaternion.Euler(-38f, 0f, 0f), 0.28f, 0.06f);
+                dealerHeld.MoveTo(holdPos, Quaternion.Euler(-38f, 0f, 0f), 0.28f, 0.06f);
                 _audio?.PlayCardSlide();
                 _hud?.ShowToast($"Dealer pobiera ze stosu: {dealerHeld.Data.GetPolishName()}", null, 2.4f);
                 TriggerDialogue(DealerDialogueTrigger.DealerTakeFromDiscard, cardName: dealerHeld.Data.GetPolishName());
@@ -2237,12 +2263,16 @@ namespace DutchGame
                     FinishDealerTurn();
                     yield break;
                 }
+                Vector3 deckFromPos = dealerHeld.transform.position;
+                Vector3 holdPos = new Vector3(0f, _tableTopY + 0.18f, 0.56f);
+                _dealerVisual?.PlayDrawCardFromTable(deckFromPos, holdPos, dealerHeld.transform, reachDuration: 0.20f, liftDuration: 0.28f, holdDuration: 0.90f);
+                yield return new WaitForSeconds(0.18f);
+
                 dealerHeld.Owner = CardOwner.HeldByDealer;
                 dealerHeld.IsFaceUp = false;
                 // Dealer peeks at drawn card: front faces Dealer (+Z), back faces Player (-Z)
-                dealerHeld.MoveTo(new Vector3(0f, _tableTopY + 0.18f, 0.56f), Quaternion.Euler(52f, 0f, 0f), 0.28f, 0.06f);
+                dealerHeld.MoveTo(holdPos, Quaternion.Euler(52f, 0f, 0f), 0.28f, 0.06f);
                 _audio?.PlayCardSlide();
-                _dealerVisual?.ShowHoldingCard(1.1f);
             }
 
             yield return new WaitForSeconds(0.75f);
@@ -2255,6 +2285,9 @@ namespace DutchGame
             if (swapSlot >= 0 && swapSlot < _dealerHand.Count)
             {
                 CardEntity oldCard = _dealerHand[swapSlot];
+                Vector3 oldSlotPos = oldCard.transform.position;
+                Vector3 discardDestPos = GetDiscardSlotPosition(_discardPile.Count);
+
                 _dealerHand[swapSlot] = dealerHeld;
                 dealerHeld.Owner = CardOwner.DealerHand;
                 dealerHeld.IsFaceUp = false;
@@ -2262,14 +2295,25 @@ namespace DutchGame
                 _dealerAI.ForgetCard(oldCard);
                 _dealerAI.MemorizeCard(dealerHeld);
 
-                RepositionHand(_dealerHand, false, 0.30f);
-                PushToDiscard(oldCard, 0.30f);
+                // Beat 1: Hand carries held card directly onto the chosen Dealer hand slot
+                Vector3 newSlotPos = GetHandSlotPosition(_dealerHand, swapSlot, false);
+                _dealerVisual?.PlayPlaceCardAt(newSlotPos, dealerHeld.transform, moveDuration: 0.26f, settleDuration: 0.04f, useLastDrawnHand: true);
+                RepositionHand(_dealerHand, false, 0.26f);
+                _audio?.PlayCardSlide();
+                yield return new WaitForSeconds(0.24f);
+
+                // Beat 2: Hand grabs oldCard from that exact slot and sweeps it straight onto the Discard Pile!
+                _dealerVisual?.PlayGrabCardAndDiscard(oldSlotPos, discardDestPos, oldCard.transform, grabDuration: 0.12f, carryDuration: 0.28f);
+                yield return new WaitForSeconds(0.10f);
+                PushToDiscard(oldCard, 0.28f);
                 _audio?.PlayCardPlace();
                 discardedByDealer = oldCard;
                 _hud?.ShowToast($"Dealer wymienił kartę i odrzucił: {oldCard.Data.GetPolishName()}", null, 2.5f);
             }
             else
             {
+                Vector3 discardDestPos = GetDiscardSlotPosition(_discardPile.Count);
+                _dealerVisual?.PlayPlaceCardAt(discardDestPos, dealerHeld.transform, moveDuration: 0.28f, settleDuration: 0.10f, useLastDrawnHand: true);
                 PushToDiscard(dealerHeld, 0.28f);
                 _audio?.PlayCardPlace();
                 discardedByDealer = dealerHeld;
@@ -2316,6 +2360,7 @@ namespace DutchGame
                         target.FlashHighlight(OrangeHighlight, true);
                         Vector3 liftPos = target.transform.position + Vector3.up * 0.12f;
                         Quaternion tiltToDealer = Quaternion.Euler(50f, 0f, 0f);
+                        _dealerVisual?.PlayTouchTablePoint(target.transform.position, reachDuration: 0.20f, holdDuration: 0.85f, trackedCard: target.transform);
                         target.MoveTo(liftPos, tiltToDealer, 0.28f, 0.04f);
 
                         string whose = target.Owner == CardOwner.DealerHand ? "swoją kartę" : "TWOJĄ kartę";
@@ -2444,6 +2489,7 @@ namespace DutchGame
                 );
 
                 // 2) Lift both cards shamelessly in front of the player, then swap them across the table
+                _dealerVisual?.PlayCheatGrabCards(dealerWorst.transform.position, playerBest.transform.position, 0.65f);
                 dealerWorst.MoveTo(dealerWorst.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 180f), 0.30f, 0.04f);
                 playerBest.MoveTo(playerBest.transform.position + Vector3.up * 0.16f, CardEntity.GetFlatRotation(false, 0f), 0.30f, 0.04f);
                 _audio?.PlayCardSlide();
@@ -2499,6 +2545,7 @@ namespace DutchGame
                 );
 
                 // 2) Shove Dealer's worst card to the bottom of the deck and pull the lowest card into Dealer's hand
+                _dealerVisual?.PlayCheatGrabCards(dealerWorst.transform.position, _deckOrigin, 0.70f);
                 _deck.RemoveAt(bestDeckIdx);
                 dealerWorst.Owner = CardOwner.Deck;
                 dealerWorst.IsFaceUp = false;
@@ -2538,6 +2585,10 @@ namespace DutchGame
                 );
 
                 // 2) Dump Dealer's worst card illegally onto discard
+                Vector3 illegalStart = dealerWorst.transform.position;
+                Vector3 illegalDiscard = GetDiscardSlotPosition(_discardPile.Count);
+                _dealerVisual?.PlayGrabCardAndDiscard(illegalStart, illegalDiscard, dealerWorst.transform, grabDuration: 0.16f, carryDuration: 0.34f);
+                yield return new WaitForSeconds(0.14f);
                 _dealerHand.Remove(dealerWorst);
                 _dealerAI.ForgetCard(dealerWorst);
                 PushToDiscard(dealerWorst, 0.36f);
