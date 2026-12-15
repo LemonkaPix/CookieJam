@@ -1,0 +1,173 @@
+{
+  "fps": 30,
+  "clips": [
+    {
+      "name": "S0_Idle_Neutral",
+      "firstFrame": 0,
+      "lastFrame": 120,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "S0_Mocking_Smirk",
+      "firstFrame": 128,
+      "lastFrame": 248,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "S0_Ominous_LeanIn",
+      "firstFrame": 256,
+      "lastFrame": 376,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "S0_Annoyed_Glare",
+      "firstFrame": 384,
+      "lastFrame": 504,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "S1_Idle_Buzzed",
+      "firstFrame": 512,
+      "lastFrame": 620,
+      "loopTime": true,
+      "duration": 3.6
+    },
+    {
+      "name": "S1_Mocking_Manic",
+      "firstFrame": 628,
+      "lastFrame": 724,
+      "loopTime": true,
+      "duration": 3.2
+    },
+    {
+      "name": "S1_Ominous_Intense",
+      "firstFrame": 732,
+      "lastFrame": 840,
+      "loopTime": true,
+      "duration": 3.6
+    },
+    {
+      "name": "S1_Annoyed_Twitch",
+      "firstFrame": 848,
+      "lastFrame": 944,
+      "loopTime": true,
+      "duration": 3.2
+    },
+    {
+      "name": "S2_Idle_High",
+      "firstFrame": 952,
+      "lastFrame": 1048,
+      "loopTime": true,
+      "duration": 3.2
+    },
+    {
+      "name": "S2_Cheat_Unhinged",
+      "firstFrame": 1056,
+      "lastFrame": 1146,
+      "loopTime": true,
+      "duration": 3.0
+    },
+    {
+      "name": "S2_Ominous_Paranoid",
+      "firstFrame": 1154,
+      "lastFrame": 1244,
+      "loopTime": true,
+      "duration": 3.0
+    },
+    {
+      "name": "S2_Laugh_LostIt",
+      "firstFrame": 1252,
+      "lastFrame": 1336,
+      "loopTime": true,
+      "duration": 2.8
+    },
+    {
+      "name": "Dealer_Bored_Impatient",
+      "firstFrame": 1344,
+      "lastFrame": 1464,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "Dealer_HoldCard",
+      "firstFrame": 1472,
+      "lastFrame": 1580,
+      "loopTime": true,
+      "duration": 3.6
+    },
+    {
+      "name": "Dealer_Penalty_SnortTable",
+      "firstFrame": 1588,
+      "lastFrame": 1654,
+      "loopTime": false,
+      "duration": 2.2
+    },
+    {
+      "name": "Dealer_Penalty_TakeDrug",
+      "firstFrame": 1662,
+      "lastFrame": 1716,
+      "loopTime": false,
+      "duration": 1.8
+    },
+    {
+      "name": "Dealer_Defeated_Overdosed",
+      "firstFrame": 1724,
+      "lastFrame": 1832,
+      "loopTime": true,
+      "duration": 3.6
+    },
+    {
+      "name": "Dealer_Victory_Boss",
+      "firstFrame": 1840,
+      "lastFrame": 1960,
+      "loopTime": true,
+      "duration": 4.0
+    },
+    {
+      "name": "Dealer_PlaceCard",
+      "firstFrame": 1968,
+      "lastFrame": 2004,
+      "loopTime": false,
+      "duration": 1.2
+    },
+    {
+      "name": "Dealer_DrawCard",
+      "firstFrame": 2012,
+      "lastFrame": 2048,
+      "loopTime": false,
+      "duration": 1.2
+    },
+    {
+      "name": "Dealer_DealCards",
+      "firstFrame": 2056,
+      "lastFrame": 2104,
+      "loopTime": true,
+      "duration": 1.6
+    },
+    {
+      "name": "Dealer_RingBell",
+      "firstFrame": 2112,
+      "lastFrame": 2142,
+      "loopTime": false,
+      "duration": 1.0
+    },
+    {
+      "name": "Dealer_CheatSwipe",
+      "firstFrame": 2150,
+      "lastFrame": 2195,
+      "loopTime": false,
+      "duration": 1.5
+    },
+    {
+      "name": "Dealer_CollapseUnderTable",
+      "firstFrame": 2203,
+      "lastFrame": 2287,
+      "loopTime": false,
+      "duration": 2.8
+    }
+  ]
+}
